@@ -9,6 +9,6 @@
    ========================================================================== */
 window.GD_MY_CONFIG = {
   API: 'https://script.google.com/macros/s/AKfycbzTIwCxRQpxZORcSBhrNkrQX_8u4W_xTGBNr_7hJsM_XD8M_klWfAvabLShRJh8XXdo/exec',
-  GOOGLE_CLIENT_ID: '',
+  GOOGLE_CLIENT_ID: '175226560731-7spv21e5kr8nnbals2k4c67haip9vfak.apps.googleusercontent.com',
   SITE: 'https://conellion.github.io/primalmorph'
 };
