@@ -325,7 +325,7 @@ function clutchSheet_() { return sheet_().getSheetByName(CONFIG.SHEET_CLUTCH); }
 /** 시트별 설정: 헤더 행, 데이터 시작 행 */
 function srcConfig(source) {
   if (source === 'hatch') return { sheet: hatchSheet_(), headerRow: 1, firstRow: 2, key: 'hatch', label: '2027해칭' };
-  return { sheet: ownSheet_(), headerRow: 2, firstRow: 3, key: 'own', label: '개체 보유 현황' };
+  return { sheet: ownSheet_(), headerRow: 1, firstRow: 2, key: 'own', label: '개체리스트' };
 }
 
 function norm(v) { return v === null || v === undefined ? '' : String(v).trim(); }
@@ -892,7 +892,7 @@ function setupSheets() {
   }
   logSheet_(); crmSheet_(); transferSheet_();
   var own = ownSheet_();
-  own.getRange(2, 17, 1, 2).setValues([['최종수정자', '최종수정일시']]);
+  own.getRange(1, 17, 1, 2).setValues([['최종수정자', '최종수정일시']]);
   var hatch = hatchSheet_();
   hatch.getRange(1, 17, 1, 2).setValues([['최종수정자', '최종수정일시']]);
   return 'setupSheets 완료 · 직원 ' + (staff.getLastRow() - 1) + '명';
