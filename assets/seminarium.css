@@ -425,12 +425,12 @@ body::before{
 .p-crew .tabs button.on{color:var(--ivory)}
 .p-crew .tabs button.on svg{stroke:var(--amber)}
 .p-crew .hello,.p-crew .d-hero{
-  background:linear-gradient(158deg,rgba(29,43,33,.95),rgba(10,16,12,.95));
-  background-image:radial-gradient(500px 240px at 100% 0,rgba(224,138,60,.20),transparent 60%);
+  background:radial-gradient(500px 240px at 100% 0,rgba(224,138,60,.20),rgba(224,138,60,0) 62%),
+    linear-gradient(158deg,rgba(29,43,33,.96),rgba(10,16,12,.96));
   border:1px solid rgba(243,235,216,.14);color:var(--ivory);
 }
 .p-crew .hello p{color:var(--ivory-3)}
-.p-crew .kpi{background:rgba(243,235,216,.06);border-color:rgba(243,235,216,.10)}
+.p-crew .kpi{background:rgba(8,14,10,.45);border-color:rgba(243,235,216,.12)}
 .p-crew .kpi span{color:var(--ivory-3)}
 .p-crew .btn-primary{background:linear-gradient(158deg,#F0A559,#D67C2C);color:#17100A}
 .p-crew .btn-dark{background:var(--amber);color:#17100A}
@@ -488,12 +488,25 @@ body::before{
 .p-store .lock-meta,.p-breeders .lock-meta{color:var(--ivory-4);border-top-color:var(--line-soft)}
 .p-store .lock-meta a,.p-breeders .lock-meta a{color:var(--ivory-2);border-color:var(--line)}
 .p-store .lock-badge,.p-breeders .lock-badge{background:var(--amber);color:#17100A}
+.p-store .lock-card::after,.p-breeders .lock-card::after{
+  background:radial-gradient(circle,rgba(224,138,60,.22),rgba(224,138,60,0) 70%)
+}
+.p-store .btn--light,.p-breeders .btn--light,.p-staff .btn--light{
+  background:transparent;border:1px solid rgba(243,235,216,.3);color:var(--ivory);box-shadow:none
+}
+.p-store .btn--light:hover,.p-breeders .btn--light:hover{background:rgba(243,235,216,.08)}
+.p-store .btn--lime,.p-breeders .btn--lime{
+  background:linear-gradient(158deg,#F0A559,#D67C2C);border:1px solid rgba(240,178,104,.7);
+  color:#17100A;box-shadow:none
+}
+.p-store .btn--lime:hover,.p-breeders .btn--lime:hover{background:linear-gradient(158deg,#F6B77A,#E08A3C)}
 
 /* ---------- app-shell sizing for the seal lockup ---------- */
 .p-home .sh-in{height:80px}
 @media (max-width:760px){ .p-home .sh-in{height:68px} }
 .p-my .brand img.gk{height:34px;width:auto}
-.p-my .my-foot img{height:24px;width:auto}
+.p-my .my-foot img{height:26px;width:auto}
+.p-my .gate-hero::after{opacity:.45}
 .p-crew .brand .gk{height:28px;width:auto}
 .p-g .brand .gk{height:30px;width:auto}
 .p-consult .brand .gk{width:176px;height:auto}
