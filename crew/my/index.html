@@ -171,7 +171,7 @@ header .back{margin-left:auto;font-size:12px;font-weight:800;color:rgba(255,255,
 (function(){
   'use strict';
   var LS_TOKEN='gd_staff_token', LS_API='gd_api';
-  var API=(new URLSearchParams(location.search).get('api')||localStorage.getItem(LS_API)||'__API_URL__').replace(/\/+$/,'');
+  var API=(new URLSearchParams(location.search).get('api')||localStorage.getItem(LS_API)||'https://script.google.com/macros/s/AKfycbzTIwCxRQpxZORcSBhrNkrQX_8u4W_xTGBNr_7hJsM_XD8M_klWfAvabLShRJh8XXdo/exec').replace(/\/+$/,'');
   var TOKEN=localStorage.getItem(LS_TOKEN)||'';
   var $=function(id){return document.getElementById(id)};
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}

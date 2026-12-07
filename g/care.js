@@ -6,7 +6,7 @@
 (function () {
   "use strict";
 
-  var API = '__API_URL__';
+  var API = 'https://script.google.com/macros/s/AKfycbzTIwCxRQpxZORcSBhrNkrQX_8u4W_xTGBNr_7hJsM_XD8M_klWfAvabLShRJh8XXdo/exec';
   var LS_WHO = 'gd_care_who';
 
   var FOODS = ['슈퍼푸드', '귀뚜라미', '밀웜', '두비아', '기타'];

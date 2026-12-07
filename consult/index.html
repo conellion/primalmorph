@@ -1242,7 +1242,7 @@
    - JSONP(읽기 가능) → 실패 시 no-cors POST(전송만) 로 폴백.
    ========================================================== */
 window.gdClientResponse = function (payload) {
-  var API = '__API_URL__';
+  var API = 'https://script.google.com/macros/s/AKfycbzTIwCxRQpxZORcSBhrNkrQX_8u4W_xTGBNr_7hJsM_XD8M_klWfAvabLShRJh8XXdo/exec';
   payload = Object.assign({ action: 'client_response' }, payload || {});
   return new Promise(function (resolve, reject) {
     var qs = Object.keys(payload).map(function (k) {

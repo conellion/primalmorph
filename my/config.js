@@ -8,7 +8,7 @@
    2) API : 프라이멀모프 Apps Script 웹앱 /exec 주소 (기존 크루 포털과 같은 주소)
    ========================================================================== */
 window.GD_MY_CONFIG = {
-  API: '__API_URL__',
+  API: 'https://script.google.com/macros/s/AKfycbzTIwCxRQpxZORcSBhrNkrQX_8u4W_xTGBNr_7hJsM_XD8M_klWfAvabLShRJh8XXdo/exec',
   GOOGLE_CLIENT_ID: '',
   SITE: 'https://conellion.github.io/primalmorph'
 };
