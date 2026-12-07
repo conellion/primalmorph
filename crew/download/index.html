@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Install Crew | PRIMALMORPH</title>
+<meta name="theme-color" content="#0A100C">
+<meta name="description" content="Install the Primalmorph Crew app: Android APK, or add the web portal on iPhone.">
+<meta property="og:title" content="Install Crew">
+<meta property="og:description" content="Specimens, husbandry, labels. Android app or iPhone web portal.">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png?v=2">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#F3EBD8;
+  --ivory-2:rgba(243,235,216,.80);
+  --ivory-3:rgba(243,235,216,.62);
+  --ivory-4:rgba(243,235,216,.42);
+  --amber:#E08A3C;
+  --amber-2:#F0B273;
+  --line:rgba(243,235,216,.16);
+  --line-soft:rgba(243,235,216,.09);
+  --glass:linear-gradient(158deg,rgba(26,38,29,.72),rgba(12,19,14,.62));
+  --glass-shadow:0 28px 60px -42px #000, inset 0 1px 0 rgba(243,235,216,.07);
+  --sans:"Noto Sans KR","Apple SD Gothic Neo",-apple-system,system-ui,sans-serif;
+  --display:"Cormorant Garamond","Noto Serif KR",Georgia,serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{color:var(--ivory);font-family:var(--sans);font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+a{color:inherit;text-decoration:none}
+.btn-reset{border:0;background:none;font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:600px;margin:0 auto;padding:0 18px 46px}
+
+/* hero */
+.hero{padding:22px 0 30px;border-bottom:1px solid var(--line-soft)}
+.hero .wrap{padding-bottom:0}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand img{width:clamp(150px,42vw,176px);height:auto}
+.collab{text-align:right;white-space:nowrap}
+.collab b{display:block;font-family:var(--display);font-size:12px;font-weight:600;letter-spacing:.24em;line-height:1;text-transform:uppercase;color:var(--ivory)}
+.collab i{display:block;font-style:normal;font-family:var(--display);font-size:9px;letter-spacing:.16em;color:var(--ivory-4);margin-top:5px;text-transform:uppercase}
+.eyebrow{display:flex;align-items:center;gap:9px;margin-top:28px;font-family:var(--display);font-size:11px;font-weight:600;letter-spacing:.3em;color:var(--amber-2);text-transform:uppercase}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 4px rgba(224,138,60,.18)}
+.hero h1{margin:12px 0 0;font-family:var(--display);font-size:clamp(26px,6.4vw,34px);line-height:1.18;font-weight:500;letter-spacing:.01em;color:var(--ivory)}
+.hero p{margin:10px 0 0;font-size:12.5px;line-height:1.8;font-weight:300;color:var(--ivory-3);word-break:keep-all}
+
+/* cards */
+.card{
+  margin-top:14px;padding:20px 18px;border-radius:3px;
+  background:var(--glass);border:1px solid rgba(243,235,216,.15);
+  box-shadow:var(--glass-shadow);
+  -webkit-backdrop-filter:blur(14px) saturate(125%);backdrop-filter:blur(14px) saturate(125%);
+}
+.card:first-of-type{margin-top:20px}
+.card h2{margin:0;display:flex;align-items:center;gap:10px;font-family:var(--display);font-size:21px;font-weight:500;letter-spacing:.02em;color:var(--ivory)}
+.card h2 .n{
+  display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;
+  border:1px solid rgba(240,178,104,.5);color:var(--amber-2);
+  font-family:var(--display);font-size:13px;font-weight:600;
+}
+.card p{margin:9px 0 0;font-size:12.5px;line-height:1.85;font-weight:300;color:var(--ivory-3);word-break:keep-all}
+.plat{
+  display:inline-flex;align-items:center;gap:5px;margin-left:2px;
+  font-family:var(--display);font-size:9.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+  border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--ivory-3);
+}
+
+/* buttons */
+.cta{
+  display:block;margin-top:15px;padding:16px 18px;border-radius:8px;
+  border:1px solid rgba(240,178,104,.7);
+  background:linear-gradient(158deg,#F0A559,#D67C2C);color:#17100A;
+  transition:background .18s ease,box-shadow .18s ease,transform .06s ease;
+}
+.cta:active{transform:scale(.995)}
+.cta:hover{background:linear-gradient(158deg,#F6B77A,#E08A3C);box-shadow:0 12px 26px -18px rgba(224,138,60,.9)}
+.cta b{display:block;padding-right:24px;font-family:var(--display);font-size:16px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.cta small{display:block;margin-top:5px;font-size:11px;font-weight:500;letter-spacing:.02em;color:rgba(23,16,10,.72)}
+.cta .arw{float:right;font-size:18px;line-height:1;margin-top:2px}
+.cta.ghost{background:rgba(243,235,216,.04);border-color:rgba(243,235,216,.32);color:var(--ivory)}
+.cta.ghost:hover{background:rgba(243,235,216,.1);box-shadow:none}
+.cta.ghost small{color:var(--ivory-4)}
+
+/* steps */
+.steps{margin:14px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{position:relative;padding:0 0 0 28px;margin:0 0 10px;font-size:12.5px;line-height:1.8;font-weight:300;color:var(--ivory-3);word-break:keep-all}
+.steps li:last-child{margin-bottom:0}
+.steps li::before{
+  counter-increment:s;content:counter(s);position:absolute;left:0;top:2px;
+  width:19px;height:19px;border-radius:50%;display:grid;place-items:center;
+  border:1px solid var(--line);background:rgba(243,235,216,.06);
+  font-family:var(--display);font-size:11px;font-weight:600;color:var(--ivory-2);
+}
+.steps b{color:var(--ivory);font-weight:600}
+
+/* notes */
+.note{margin-top:13px;padding:12px 13px;border-radius:6px;font-size:11.5px;line-height:1.8;font-weight:300;word-break:keep-all;
+  border:1px solid var(--line-soft);background:rgba(243,235,216,.05);color:var(--ivory-3)}
+.note b{color:var(--ivory);font-weight:600}
+.warn{margin-top:13px;padding:12px 13px;border-radius:6px;font-size:11.5px;line-height:1.8;font-weight:300;word-break:keep-all;
+  border:1px solid rgba(240,178,104,.4);background:rgba(224,138,60,.13);color:var(--ivory-2)}
+.warn b{color:var(--amber-2);font-weight:600}
+.hint{margin:16px 0 0;padding:11px 14px;border-radius:999px;font-size:12px;font-weight:500;line-height:1.6;word-break:keep-all;
+  border:1px solid rgba(240,178,104,.42);background:rgba(224,138,60,.12);color:var(--ivory-2)}
+.hint b{color:var(--ivory);font-weight:600}
+
+/* footer */
+footer{margin-top:28px;padding-top:18px;border-top:1px solid var(--line-soft)}
+footer .co{font-family:var(--display);font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--ivory)}
+footer .tel{font-size:12.5px;font-weight:300;color:var(--ivory-3);margin-top:5px}
+footer .tel a{font-weight:600;color:var(--ivory)}
+footer .legal{font-size:11px;line-height:1.8;font-weight:300;color:var(--ivory-4);margin-top:11px}
+footer .tag{margin-top:11px;font-family:var(--display);font-size:9px;font-weight:600;letter-spacing:.26em;color:var(--ivory-4);text-transform:uppercase}
+footer .links{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:11.5px;font-weight:500;color:var(--ivory-3)}
+footer .links a{border-bottom:1px solid var(--line);padding-bottom:1px}
+footer .links a:hover{color:var(--amber-2)}
+[hidden]{display:none !important}
+@media (min-width:560px){
+  .hero{padding:26px 0 36px}
+  .card{padding:22px}
+}
+</style>
+<link rel="stylesheet" href="../../assets/seminarium.css?v=14">
+</head>
+<body class="p-crewdl">
+
+<div class="hero">
+  <div class="wrap">
+    <div class="brand">
+      <img src="../../assets/lockup-seal.png" alt="PRIMAL MORPH · THE SEMINARIUM" width="176" height="58">
+      <div class="collab"><b>Crew</b><i>The seminarium</i></div>
+    </div>
+    <div class="eyebrow"><span class="dot" aria-hidden="true"></span>Crew · Install</div>
+    <h1>Crew app, on your phone</h1>
+    <p>Specimens, husbandry, labels. Nemonic printing works in the Android app only.</p>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <p class="hint" id="hint" hidden></p>
+
+  <section class="card" id="android">
+    <h2><span class="n">1</span> Android <span class="plat">APK</span></h2>
+    <p>Download the APK, install, open from the home screen.</p>
+    <a class="cta" id="apkBtn" href="primalmorph-crew.apk" download="primalmorph-crew.apk" rel="noopener">
+      <span class="arw">↓</span><b>Download Crew APK</b>
+      <small>primalmorph-crew.apk v1.1.1 · about 106 KB</small>
+    </a>
+    <ol class="steps">
+      <li>Open the file. If prompted, allow installs from this browser.</li>
+      <li>If Play Protect warns, choose <b>Install anyway</b>. The app is built in-house.</li>
+      <li>Sign in with your <b>name and PIN</b>. Approved crew only.</li>
+      <li>Allow Bluetooth when printing labels — <b>Nemonic direct print</b> appears in the app only.</li>
+    </ol>
+    <div class="warn">No install screen? Open <b>primalmorph-crew.apk</b> from Files → Downloads.</div>
+  </section>
+
+  <section class="card" id="iphone">
+    <h2><span class="n">2</span> iPhone · PC <span class="plat">Web</span></h2>
+    <p>No install. Open the crew portal and add it to the home screen. Label printing stays in the app.</p>
+    <a class="cta ghost" href="https://conellion.github.io/primalmorph/crew/" rel="noopener">
+      <span class="arw">→</span><b>Open Crew Portal</b>
+      <small>conellion.github.io/primalmorph/crew</small>
+    </a>
+    <ol class="steps">
+      <li>Open in <b>Safari</b>. (In-app browsers cannot add to the home screen.)</li>
+      <li>Tap <b>Share</b>.</li>
+      <li>Choose <b>Add to Home Screen</b>.</li>
+    </ol>
+    <div class="note">Crew accounts are registered and approved in <b>staff rights</b>. Ask the director if your PIN is lost.</div>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">3</span> If install fails</h2>
+    <p>Check the notes below. Send a screenshot if it still fails.</p>
+    <div class="note">
+      · iPhone cannot open .apk — use the web portal in step 2.<br>
+      · “Cannot open file” usually means a partial download. Download again.<br>
+      · Blocked on office or school Wi-Fi? Try mobile data.<br>
+      · No label coming out? Check Nemonic power and Bluetooth, then reopen the app.
+    </div>
+  </section>
+
+  <footer>
+    <div class="co">Primalmorph · Seminarium</div>
+    <div class="tel">Call <a href="tel:01081036240">010-8103-6240</a> · Daily 10:00–21:00</div>
+    <div class="links">
+      <a href="https://conellion.github.io/primalmorph/crew/">Open Crew Portal</a>
+      <a href="https://conellion.github.io/primalmorph/links/">All app links</a>
+      <a href="https://conellion.github.io/primalmorph/">Primalmorph home</a>
+    </div>
+    <div class="legal">Provided for approved Primalmorph crew. The installer is available only on this page.</div>
+    <div class="tag">Primal Morph · The seminarium</div>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var ua=navigator.userAgent||'';
+  var isAndroid=/Android/i.test(ua);
+  var isIOS=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+  var hint=document.getElementById('hint');
+  if(isAndroid){
+    hint.innerHTML='Android · install the crew app in <b>step 1</b>.';
+    hint.hidden=false;
+  }else if(isIOS){
+    hint.innerHTML='iPhone · use <b>step 2</b>, then add to the home screen.';
+    hint.hidden=false;
+  }else{
+    hint.innerHTML='On PC, use the web portal in <b>step 2</b>.';
+    hint.hidden=false;
+  }
+})();
+</script>
+</body>
+</html>

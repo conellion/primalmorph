@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>App Links · PRIMALMORPH</title>
+<meta name="theme-color" content="#0A100C">
+<meta name="description" content="Primalmorph app links — My Collection and Crew: Android APK downloads and iPhone web addresses.">
+<meta property="og:title" content="App Links · PRIMAL MORPH">
+<meta property="og:description" content="My Collection · Crew — Android APK / iPhone web, in one place.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://conellion.github.io/primalmorph/assets/og-image.jpg">
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png?v=6">
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png?v=6">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/seminarium.css?v=14">
+<style>
+  /* ---------- app links board ---------- */
+  .pl{padding:clamp(30px,5vw,58px) 0 clamp(46px,7vw,86px)}
+  .pl-wrap{max-width:1020px;margin:0 auto;padding:0 22px}
+
+  .pl-head{display:flex;align-items:center;gap:16px;min-height:76px;max-width:1020px;margin:0 auto;padding:0 22px}
+  .pl-head .lockup img{width:clamp(150px,24vw,190px);height:auto}
+  .pl-head nav{display:flex;gap:24px;margin-left:auto;font-family:var(--font-display);font-size:11.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--ivory-3)}
+  .pl-head nav a{padding-bottom:3px;border-bottom:1px solid transparent;transition:border-color .2s ease,color .2s ease}
+  .pl-head nav a:hover{border-color:var(--amber);color:var(--ivory)}
+  @media (max-width:720px){ .pl-head nav{display:none} .pl-head{min-height:66px} }
+
+  .pl-eyebrow{font-family:var(--font-display);font-size:11px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--amber-2)}
+  .pl h1{margin:12px 0 0;font-family:var(--font-display);font-weight:400;font-size:clamp(38px,7vw,60px);line-height:1;letter-spacing:.01em}
+  .pl h1 em{font-style:italic;color:var(--amber)}
+  .pl-lead{margin-top:16px;max-width:600px;font-size:13.5px;font-weight:300;line-height:1.9;color:var(--ivory-2);word-break:keep-all}
+  .pl-lead b{font-weight:600;color:var(--ivory)}
+
+  .pl-hint{
+    display:inline-flex;align-items:center;gap:9px;margin-top:20px;
+    padding:9px 15px;border-radius:999px;
+    border:1px solid rgba(240,178,104,.42);background:rgba(224,138,60,.12);
+    font-size:12px;font-weight:500;color:var(--ivory-2);
+  }
+  .pl-hint[hidden]{display:none !important}
+  .pl-hint .d{width:6px;height:6px;border-radius:50%;background:var(--amber-2);flex:none}
+  .pl-hint b{color:var(--ivory);font-weight:600}
+
+  .pl-sec{padding-top:clamp(28px,4.4vw,44px)}
+  .pl-sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px}
+  .pl-sec-head h2{display:flex;align-items:center;gap:12px;font-family:var(--font-display);font-size:clamp(21px,3vw,27px);font-weight:500;letter-spacing:.02em}
+  .pl-sec-head h2 .n{
+    font-family:var(--font-display);font-size:11px;font-weight:600;letter-spacing:.16em;
+    border:1px solid rgba(240,178,104,.5);border-radius:999px;padding:3px 10px;color:var(--amber-2);
+  }
+  .pl-sec-head .sub{font-family:var(--font-display);font-size:10px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--ivory-4)}
+
+  .pl-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px}
+  @media (min-width:800px){ .pl-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px} }
+
+  .pl-card{
+    position:relative;display:flex;flex-direction:column;gap:12px;
+    padding:22px 20px 20px;border-radius:var(--radius);
+    background:var(--glass);border:1px solid rgba(243,235,216,.15);box-shadow:var(--glass-shadow);
+    -webkit-backdrop-filter:blur(14px) saturate(125%);backdrop-filter:blur(14px) saturate(125%);
+    transition:border-color .2s ease,transform .2s ease;
+  }
+  .pl-card::before{
+    content:"";position:absolute;top:0;left:20px;right:20px;height:1px;
+    background:linear-gradient(90deg,rgba(224,138,60,0),rgba(240,178,104,.65),rgba(224,138,60,0));
+  }
+  .pl-card:hover{border-color:rgba(240,178,104,.38);transform:translateY(-2px)}
+  .pl-card .tag{font-family:var(--font-display);font-size:10px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--ivory-4)}
+  .pl-card .tag b{color:var(--amber-2);font-weight:600}
+  .pl-card h3{margin-top:8px;font-family:var(--font-display);font-size:23px;font-weight:500;letter-spacing:.02em;color:var(--ivory)}
+  .pl-card .desc{margin-top:7px;font-size:12.5px;font-weight:300;line-height:1.8;color:var(--ivory-3);word-break:keep-all}
+
+  .pl-meta{display:flex;flex-wrap:wrap;gap:6px}
+  .pl-meta span{
+    font-family:var(--font-display);font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+    padding:5px 9px;border:1px solid var(--line);border-radius:999px;color:var(--ivory-3);background:rgba(243,235,216,.05);
+  }
+  .pl-meta span.k{background:rgba(224,138,60,.9);border-color:rgba(240,178,104,.7);color:#17100A}
+
+  .pl-btn{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:15px 17px;border-radius:8px;border:1px solid rgba(240,178,104,.7);
+    background:linear-gradient(158deg,#F0A559,#D67C2C);color:#17100A;
+    font-family:var(--font-display);font-size:14px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+    transition:background .18s ease,box-shadow .18s ease;
+  }
+  .pl-btn:hover{background:linear-gradient(158deg,#F6B77A,#E08A3C);box-shadow:0 12px 26px -18px rgba(224,138,60,.9)}
+  .pl-btn .ar{font-family:var(--font-display);font-size:16px;line-height:1}
+  .pl-btn--ghost{
+    background:transparent;border:1px solid rgba(243,235,216,.32);color:var(--ivory);
+  }
+  .pl-btn--ghost:hover{background:rgba(243,235,216,.08);box-shadow:none}
+
+  .pl-url{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 12px;border:1px solid var(--line);border-radius:8px;background:rgba(6,11,8,.5)}
+  .pl-url code{
+    flex:1 1 auto;min-width:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:10.5px;line-height:1.5;letter-spacing:0;color:var(--ivory-3);
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .pl-copy{
+    flex:none;padding:7px 11px;border-radius:6px;border:1px solid rgba(243,235,216,.28);
+    background:rgba(243,235,216,.06);color:var(--ivory-2);
+    font-family:var(--font-display);font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+    transition:background .18s ease,color .18s ease,border-color .18s ease;
+  }
+  .pl-copy:hover{background:rgba(243,235,216,.14);color:var(--ivory)}
+  .pl-copy.done{background:var(--amber);border-color:var(--amber-2);color:#17100A}
+  .pl-more{align-self:flex-start;font-family:var(--font-display);font-size:10.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ivory-4);border-bottom:1px solid var(--line);padding-bottom:2px}
+  .pl-more:hover{color:var(--amber-2);border-color:rgba(240,178,104,.6)}
+
+  .pl-foot{margin-top:clamp(30px,4.4vw,46px);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+    padding:15px 18px;border:1px solid var(--line);border-radius:var(--radius);background:rgba(10,16,12,.4)}
+  .pl-foot span{font-size:12px;font-weight:300;color:var(--ivory-3)}
+  .pl-foot a{font-family:var(--font-display);font-size:11.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--amber-2);border-bottom:1px solid rgba(240,178,104,.4);padding-bottom:2px}
+  .pl-tip{margin-top:14px;font-size:11px;font-weight:300;line-height:1.85;color:var(--ivory-4);word-break:keep-all}
+
+  .pl-toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);z-index:140;
+    padding:11px 20px;border-radius:999px;border:1px solid var(--line);
+    background:rgba(8,14,10,.94);color:var(--ivory);font-size:12px;font-weight:500;letter-spacing:.02em;
+    opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;
+  }
+  .pl-toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body class="p-links" id="top">
+
+<header class="sh">
+  <div class="pl-head">
+    <a class="lockup" href="../" aria-label="PRIMAL MORPH · THE SEMINARIUM">
+      <img src="../assets/lockup-seal.png" alt="PRIMAL MORPH · THE SEMINARIUM" width="190" height="62">
+    </a>
+    <nav>
+      <a href="../">Home</a>
+      <a href="../my/">Collection</a>
+      <a href="../crew/">Crew</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="pl">
+    <div class="pl-wrap">
+
+      <p class="pl-eyebrow">App Links · The seminarium</p>
+      <h1>App Links<em>.</em></h1>
+      <p class="pl-lead">
+        <b>My Collection</b> for clients, <b>Crew</b> for approved staff. Android installs from the APK;
+        on iPhone open the web address in Safari and add it to the home screen.
+      </p>
+      <p class="pl-hint" id="plHint" hidden><span class="d" aria-hidden="true"></span><span id="plHintText"></span></p>
+
+      <!-- 01 · Android -->
+      <section class="pl-sec" aria-labelledby="pl-android">
+        <div class="pl-sec-head">
+          <h2 id="pl-android"><span class="n">01</span> Android · APK</h2>
+          <span class="sub">Download &amp; install</span>
+        </div>
+        <div class="pl-grid">
+
+          <article class="pl-card">
+            <div>
+              <p class="tag">Client <b>· My Collection</b></p>
+              <h3>My Collection</h3>
+              <p class="desc">Feeding, weight, shed, clutch. Google sign-in; the collection opens after crew approval.</p>
+            </div>
+            <div class="pl-meta">
+              <span class="k">APK</span><span>v1.0.1</span><span>About 70 KB</span>
+            </div>
+            <a class="pl-btn" href="https://conellion.github.io/primalmorph/my/download/primalmorph-my.apk" download="primalmorph-my.apk" rel="noopener">
+              <span>Download Collection APK</span><span class="ar" aria-hidden="true">↓</span>
+            </a>
+            <div class="pl-url">
+              <code title="https://conellion.github.io/primalmorph/my/download/primalmorph-my.apk">conellion.github.io/primalmorph/my/download/primalmorph-my.apk</code>
+              <button class="pl-copy" type="button" data-copy="https://conellion.github.io/primalmorph/my/download/primalmorph-my.apk">Copy</button>
+            </div>
+            <a class="pl-more" href="../my/download/">Install guide →</a>
+          </article>
+
+          <article class="pl-card">
+            <div>
+              <p class="tag">Crew <b>· Seminarium</b></p>
+              <h3>Crew</h3>
+              <p class="desc">Specimens, husbandry, labels. Nemonic direct printing works in the app only.</p>
+            </div>
+            <div class="pl-meta">
+              <span class="k">APK</span><span>v1.1.2</span><span>About 106 KB</span>
+            </div>
+            <a class="pl-btn" href="https://conellion.github.io/primalmorph/crew/download/primalmorph-crew.apk" download="primalmorph-crew.apk" rel="noopener">
+              <span>Download Crew APK</span><span class="ar" aria-hidden="true">↓</span>
+            </a>
+            <div class="pl-url">
+              <code title="https://conellion.github.io/primalmorph/crew/download/primalmorph-crew.apk">conellion.github.io/primalmorph/crew/download/primalmorph-crew.apk</code>
+              <button class="pl-copy" type="button" data-copy="https://conellion.github.io/primalmorph/crew/download/primalmorph-crew.apk">Copy</button>
+            </div>
+            <a class="pl-more" href="../crew/download/">Install guide →</a>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- 02 · iPhone -->
+      <section class="pl-sec" aria-labelledby="pl-ios">
+        <div class="pl-sec-head">
+          <h2 id="pl-ios"><span class="n">02</span> iPhone · Web</h2>
+          <span class="sub">Open &amp; add to home</span>
+        </div>
+        <div class="pl-grid">
+
+          <article class="pl-card">
+            <div>
+              <p class="tag">Client <b>· My Collection</b></p>
+              <h3>Collection Web</h3>
+              <p class="desc">No install. Open in Safari, then Share → Add to Home Screen.</p>
+            </div>
+            <div class="pl-meta">
+              <span class="k">Web</span><span>Home screen</span><span>PC</span>
+            </div>
+            <a class="pl-btn pl-btn--ghost" href="https://conellion.github.io/primalmorph/my/" rel="noopener">
+              <span>Open Collection</span><span class="ar" aria-hidden="true">→</span>
+            </a>
+            <div class="pl-url">
+              <code title="https://conellion.github.io/primalmorph/my/">conellion.github.io/primalmorph/my/</code>
+              <button class="pl-copy" type="button" data-copy="https://conellion.github.io/primalmorph/my/">Copy</button>
+            </div>
+          </article>
+
+          <article class="pl-card">
+            <div>
+              <p class="tag">Crew <b>· Seminarium</b></p>
+              <h3>Crew Portal Web</h3>
+              <p class="desc">Name and PIN. Approved crew only.</p>
+            </div>
+            <div class="pl-meta">
+              <span class="k">Web</span><span>Home screen</span><span>PC</span>
+            </div>
+            <a class="pl-btn pl-btn--ghost" href="https://conellion.github.io/primalmorph/crew/" rel="noopener">
+              <span>Open Crew Portal</span><span class="ar" aria-hidden="true">→</span>
+            </a>
+            <div class="pl-url">
+              <code title="https://conellion.github.io/primalmorph/crew/">conellion.github.io/primalmorph/crew/</code>
+              <button class="pl-copy" type="button" data-copy="https://conellion.github.io/primalmorph/crew/">Copy</button>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <div class="pl-foot">
+        <span>The seminarium · consult, archive, store</span>
+        <a href="https://conellion.github.io/primalmorph/">conellion.github.io/primalmorph →</a>
+      </div>
+      <p class="pl-tip">
+        iPhone cannot open .apk files — use the web address and add it to the home screen.
+        If install fails, send a screenshot to 010-8103-6240.
+      </p>
+
+    </div>
+  </section>
+</main>
+
+<footer class="sf">
+  <div class="sem" style="max-width:1020px;margin:0 auto;padding:0 22px">
+    <div class="row" style="display:flex;flex-wrap:wrap;gap:24px 48px;justify-content:space-between;padding:34px 0 40px">
+      <div class="biz" style="font-size:11.5px;line-height:1.9">
+        <b>프라이멀모프렙타일</b> · 대표 지은석<br>
+        사업자등록번호 302-60-00628<br>
+        경기도 용인시 기흥구 동백죽전대로 283, 104동 1201호
+      </div>
+      <div class="links" style="display:flex;flex-direction:column;gap:6px;font-size:12px">
+        <a href="tel:01081036240">Call 010-8103-6240</a>
+        <a href="https://www.instagram.com/primalmorphreptile/" target="_blank" rel="noopener">Instagram @primalmorphreptile ↗</a>
+        <a href="../my/privacy.html">Privacy</a>
+      </div>
+    </div>
+    <div class="fine" style="padding-bottom:26px;font-family:var(--font-display);font-size:10px;letter-spacing:.22em;text-transform:uppercase">© <span id="year">2026</span> PRIMAL MORPH · THE SEMINARIUM</div>
+  </div>
+</footer>
+
+<div class="pl-toast" id="plToast" role="status" aria-live="polite">Link copied</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var y = document.getElementById("year");
+  if (y) y.textContent = String(new Date().getFullYear());
+
+  var ua = navigator.userAgent || "";
+  var isAndroid = /Android/i.test(ua);
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var hint = document.getElementById("plHint");
+  var hintText = document.getElementById("plHintText");
+  if (hint && hintText) {
+    if (isAndroid) hintText.innerHTML = "Android · install from the <b>APK</b> above.";
+    else if (isIOS) hintText.innerHTML = "iPhone · open the <b>web address</b> below, then add to the home screen.";
+    else hintText.innerHTML = "On PC, use the <b>web address</b> directly.";
+    hint.hidden = false;
+  }
+
+  var toast = document.getElementById("plToast");
+  var timer = null;
+  function showToast(msg){
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add("on");
+    clearTimeout(timer);
+    timer = setTimeout(function(){ toast.classList.remove("on"); }, 1600);
+  }
+  function legacyCopy(text){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length);
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  document.addEventListener("click", function(e){
+    var btn = e.target.closest ? e.target.closest(".pl-copy") : null;
+    if (!btn) return;
+    e.preventDefault();
+    var text = btn.getAttribute("data-copy") || "";
+    var done = function(ok){
+      if (ok) {
+        btn.classList.add("done");
+        btn.textContent = "Copied";
+        setTimeout(function(){ btn.classList.remove("done"); btn.textContent = "Copy"; }, 1600);
+        showToast("Link copied");
+      } else {
+        showToast("Copy failed — press and hold the address");
+      }
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(legacyCopy(text)); });
+    } else {
+      done(legacyCopy(text));
+    }
+  });
+})();
+</script>
+</body>
+</html>
