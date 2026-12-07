@@ -219,7 +219,7 @@
     box.innerHTML =
       '<svg viewBox="0 0 ' + W + ' ' + H + '" class="care-svg" role="img" aria-label="체중 추이">' +
       '<line x1="' + padL + '" y1="' + (H - padB) + '" x2="' + (W - padR) + '" y2="' + (H - padB) + '" stroke="#D9D9D4" stroke-width="1"/>' +
-      '<polygon points="' + area + '" fill="rgba(119,240,82,.22)"/>' +
+      '<polygon points="' + area + '" fill="rgba(184,80,28,.22)"/>' +
       '<polyline points="' + pts + '" fill="none" stroke="#0B0B0B" stroke-width="1.8" stroke-linejoin="round"/>' +
       dots +
       '<text x="4" y="' + (y(max) + 3).toFixed(1) + '" font-size="9" font-weight="700" fill="#6B6B6B">' + max + 'g</text>' +

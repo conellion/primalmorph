@@ -17,8 +17,8 @@
   --cream:#FFF6F0;
   --paper:#FFFFFF;
   --paper-soft:#F5F5F2;
-  --lime:#77F052;
-  --lime-deep:#5EDB38;
+  --lime:#B8501C;
+  --lime-deep:#8C3A12;
   --lime-ink:#2F7A1D;
   --red:#D6402F;
   --font-sans:"Noto Sans KR","Apple SD Gothic Neo","Pretendard",-apple-system,BlinkMacSystemFont,"Malgun Gothic",system-ui,sans-serif;
@@ -42,7 +42,7 @@ h1,h2,h3,h4{margin:0;font-weight:900;line-height:1.24;letter-spacing:-0.035em}
 p{margin:0}
 ul,ol{margin:0;padding:0;list-style:none}
 button{font:inherit;color:inherit}
-:focus-visible{outline:3px solid rgba(119,240,82,.65);outline-offset:2px;border-radius:4px}
+:focus-visible{outline:3px solid rgba(184,80,28,.65);outline-offset:2px;border-radius:4px}
 
 .wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 24px}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
@@ -112,7 +112,7 @@ button{font:inherit;color:inherit}
   font-family:var(--font-display);font-size:10.5px;font-weight:800;
   letter-spacing:.24em;text-transform:uppercase;color:var(--gray-600);
 }
-.kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(119,240,82,.2)}
+.kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(184,80,28,.2)}
 .kicker--lime{color:var(--lime)}
 .kicker--lime::before{background:var(--lime);box-shadow:none}
 .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:10px}
@@ -140,8 +140,8 @@ button{font:inherit;color:inherit}
 .btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.2}
 .btn--lime{background:var(--lime);color:var(--black);box-shadow:4px 4px 0 var(--black)}
 .btn--lime:hover{box-shadow:6px 6px 0 var(--black)}
-.btn--dark{background:var(--black);color:#fff;box-shadow:4px 4px 0 rgba(119,240,82,.55)}
-.btn--dark:hover{box-shadow:6px 6px 0 rgba(119,240,82,.7)}
+.btn--dark{background:var(--black);color:#fff;box-shadow:4px 4px 0 rgba(184,80,28,.55)}
+.btn--dark:hover{box-shadow:6px 6px 0 rgba(184,80,28,.7)}
 .btn--ghost{background:transparent;color:var(--black)}
 .btn--ghost:hover{background:rgba(11,11,11,.05)}
 .btn--light{background:var(--paper);color:var(--black);border-color:var(--paper)}

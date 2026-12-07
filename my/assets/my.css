@@ -1,12 +1,12 @@
 /* ==========================================================================
    PRIMALMORPH 내 개체함 (/my/) — 손님용 사육·번식 포털
-   BX: #77F052 라임 + 블랙/화이트 · 모바일 우선
+   BX: #B8501C 라임 + 블랙/화이트 · 모바일 우선
    ========================================================================== */
 :root{
   --black:#0B0B0B; --black-soft:#141414; --ink:#111111;
   --gray-900:#222; --gray-700:#3A3A3A; --gray-600:#6B6B6B; --gray-400:#9A9A9A;
   --line:#E2E2DF; --line-soft:#EAE6E0; --cream:#FFF6F0; --paper:#fff; --paper-soft:#F5F5F2;
-  --lime:#77F052; --lime-deep:#5EDB38; --lime-ink:#2F7A1D; --red:#D6402F; --amber:#C98A00;
+  --lime:#B8501C; --lime-deep:#8C3A12; --lime-ink:#2F7A1D; --red:#D6402F; --amber:#C98A00;
   --font-sans:"Noto Sans KR","Apple SD Gothic Neo","Pretendard",-apple-system,BlinkMacSystemFont,"Malgun Gothic",system-ui,sans-serif;
   --font-display:"Archivo","Noto Sans KR",sans-serif;
   --radius:14px;
@@ -26,7 +26,7 @@ p{margin:0}
 ul,ol{margin:0;padding:0;list-style:none}
 button{font:inherit;color:inherit;cursor:pointer}
 input,textarea,select{font:inherit}
-:focus-visible{outline:3px solid rgba(119,240,82,.7);outline-offset:2px;border-radius:6px}
+:focus-visible{outline:3px solid rgba(184,80,28,.7);outline-offset:2px;border-radius:6px}
 
 .wrap{width:100%;max-width:760px;margin:0 auto;padding:0 16px}
 
@@ -60,13 +60,13 @@ input,textarea,select{font:inherit}
 .gate-hero{background:var(--black);color:#fff;border-radius:18px;padding:26px 20px 24px;position:relative;overflow:hidden}
 .gate-hero::after{
   content:"";position:absolute;inset:0;pointer-events:none;
-  background-image:radial-gradient(460px 220px at 88% -30%,rgba(119,240,82,.28),transparent 62%),
+  background-image:radial-gradient(460px 220px at 88% -30%,rgba(184,80,28,.28),transparent 62%),
     linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
   background-size:auto,54px 54px,54px 54px;
 }
 .gate-hero>*{position:relative;z-index:1}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-display);font-size:10px;font-weight:900;letter-spacing:.22em;text-transform:uppercase;color:var(--lime)}
-.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(119,240,82,.2)}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(184,80,28,.2)}
 .gate-hero h1{font-family:var(--font-display);font-size:clamp(30px,9vw,44px);font-weight:900;letter-spacing:-.03em;margin-top:10px;line-height:.98}
 .gate-hero h1 em{font-style:normal;color:var(--lime)}
 .gate-hero p{margin-top:10px;font-size:13px;color:rgba(255,255,255,.74);font-weight:300;word-break:keep-all}

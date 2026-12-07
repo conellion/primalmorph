@@ -1135,10 +1135,10 @@
         if (x < -20 || y < -20 || x > cw + 20 || y > ch + 20) continue;
         m.beginPath();
         m.arc(x, y, 8, 0, Math.PI * 2);
-        m.fillStyle = 'rgba(119,240,82,.18)';
+        m.fillStyle = 'rgba(184,80,28,.18)';
         m.fill();
         m.lineWidth = 1.6;
-        m.strokeStyle = 'rgba(119,240,82,.95)';
+        m.strokeStyle = 'rgba(184,80,28,.95)';
         m.stroke();
         m.beginPath();
         m.arc(x, y, 1.7, 0, Math.PI * 2);
@@ -1146,7 +1146,7 @@
         m.fill();
         if (n <= 16) {
           m.font = '600 8.5px "JetBrains Mono", monospace';
-          m.fillStyle = 'rgba(119,240,82,.92)';
+          m.fillStyle = 'rgba(184,80,28,.92)';
           m.fillText(String(i + 1), x + 10, y - 8);
         }
       }

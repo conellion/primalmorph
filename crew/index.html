@@ -22,7 +22,7 @@
     --gray-900:#222222; --gray-700:#3A3A3A; --gray-600:#6B6B6B; --gray-400:#9A9A9A;
     --line:#E2E2DF; --line-dark:#2A2A2A;
     --paper:#FFFFFF; --paper-soft:#F5F5F2; --paper-dim:#EFEFEB;
-    --lime:#77F052; --lime-deep:#5EDB38; --lime-ink:#1C3A12;
+    --lime:#B8501C; --lime-deep:#8C3A12; --lime-ink:#1C3A12;
     --red:#D6402F; --amber:#C98A00; --blue:#2E6BD6;
     --radius:6px;
     --font-sans:"Noto Sans KR","Apple SD Gothic Neo","Pretendard",-apple-system,BlinkMacSystemFont,"Malgun Gothic",system-ui,sans-serif;
@@ -73,7 +73,7 @@
 
   /* 로그인 */
   .login{min-height:100dvh;display:grid;place-items:center;background:
-    radial-gradient(1000px 500px at 80% -10%,rgba(119,240,82,.16),transparent 60%),var(--black);color:#fff;padding:24px}
+    radial-gradient(1000px 500px at 80% -10%,rgba(184,80,28,.16),transparent 60%),var(--black);color:#fff;padding:24px}
   .login-card{width:100%;max-width:400px;background:var(--black-soft);border:1px solid var(--line-dark);
     border-radius:14px;padding:26px 22px 22px}
   .login-eyebrow{font-family:var(--font-display);font-size:10.5px;font-weight:700;letter-spacing:.24em;
@@ -86,7 +86,7 @@
   .fld .hint{font-weight:400;color:var(--gray-400);font-size:11px;margin-left:4px}
   .inp{width:100%;background:#0F0F0F;border:1px solid #333;border-radius:8px;padding:12px 13px;
     color:#fff;font-size:15px;outline:none;transition:border-color .15s}
-  .inp:focus{border-color:var(--lime);box-shadow:0 0 0 3px rgba(119,240,82,.14)}
+  .inp:focus{border-color:var(--lime);box-shadow:0 0 0 3px rgba(184,80,28,.14)}
   .inp::placeholder{color:#5E5E5E}
   textarea.inp{resize:vertical;min-height:72px;line-height:1.5}
   select.inp{appearance:none;-webkit-appearance:none;background-color:#0F0F0F;
@@ -124,7 +124,7 @@
 
   /* 홈 */
   .hello{background:var(--black);color:#fff;border-radius:14px;padding:18px 18px 16px;margin-bottom:14px;
-    background-image:radial-gradient(500px 240px at 100% 0,rgba(119,240,82,.22),transparent 60%)}
+    background-image:radial-gradient(500px 240px at 100% 0,rgba(184,80,28,.22),transparent 60%)}
   .hello .eyebrow{font-family:var(--font-display);font-size:10px;font-weight:700;letter-spacing:.22em;color:var(--lime)}
   .hello h2{font-size:20px;margin:8px 0 3px;font-weight:900}
   .hello p{margin:0;font-size:12.5px;color:#C9C9C9}
@@ -161,7 +161,7 @@
   .mi .tx{min-width:0;flex:1}
   .mi .tx b{display:block;font-size:14.5px;font-weight:700}
   .mi .tx span{display:block;font-size:11.5px;color:var(--gray-600);margin-top:1px}
-  .mi .tag{font-size:10px;font-weight:800;color:var(--lime-ink);background:rgba(119,240,82,.3);
+  .mi .tag{font-size:10px;font-weight:800;color:var(--lime-ink);background:rgba(184,80,28,.3);
     border-radius:999px;padding:3px 8px;white-space:nowrap}
   .mi .tag.gray{background:var(--paper-dim);color:var(--gray-600)}
   .mi .tag.warn{background:rgba(201,138,0,.16);color:#8A5F00}
@@ -190,7 +190,7 @@
   .card-nm{font-family:var(--font-display);font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .card-sub{font-size:12px;color:var(--gray-600);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .pill{flex:0 0 auto;font-size:11px;font-weight:800;border-radius:999px;padding:4px 9px;line-height:1.3;white-space:nowrap}
-  .p-available{background:rgba(119,240,82,.2);color:#2F7A17}
+  .p-available{background:rgba(184,80,28,.2);color:#2F7A17}
   .p-pending{background:rgba(201,138,0,.16);color:#8A5F00}
   .p-soldout{background:#111;color:#fff}
   .p-heaven{background:rgba(214,64,47,.13);color:#A32C1E}
@@ -222,7 +222,7 @@
   @media(max-width:420px){ .grid2{grid-template-columns:1fr} }
   .fld--light label{color:var(--gray-700)}
   .fld--light .inp{background-color:#fff;border-color:var(--line);color:var(--ink)}
-  .fld--light .inp:focus{border-color:var(--lime-deep);box-shadow:0 0 0 3px rgba(119,240,82,.18)}
+  .fld--light .inp:focus{border-color:var(--lime-deep);box-shadow:0 0 0 3px rgba(184,80,28,.18)}
   .fld--light .inp::placeholder{color:#A9A9A0}
   .fld--light select.inp{background-color:#fff;
     background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238A8A82' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E")}
@@ -258,7 +258,7 @@
   .log-row .b{min-width:0;flex:1}
   .log-row .b b{font-weight:700}
   .act{display:inline-block;font-size:10.5px;font-weight:800;color:var(--lime-ink);
-    background:rgba(119,240,82,.28);border-radius:4px;padding:2px 6px;margin-right:6px}
+    background:rgba(184,80,28,.28);border-radius:4px;padding:2px 6px;margin-right:6px}
   .act.gray{background:var(--paper-dim);color:var(--gray-700)}
   .act.red{background:rgba(214,64,47,.12);color:#A32C1E}
   .log-row .b .chg{display:block;color:var(--gray-600);margin-top:3px;word-break:break-all;line-height:1.5}
