@@ -785,7 +785,7 @@ var MY_APP = {
   WEB: 'https://conellion.github.io/primalmorph/my/',
   PHONE: '010-8103-6240',
   TEL: '01081036240',
-  CO: '프라이멀모프 · 프라이멀모프 세미나리움',
+  CO: '프라이멀모프 세미나리움',
   FROM: 'conellion@gmail.com'
 };
 
