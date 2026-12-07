@@ -1,0 +1,14 @@
+{
+  "name": "PRIMALMORPH CREW",
+  "short_name": "프라이멀모프 크루",
+  "description": "프라이멀모프 크루 포털 — 개체관리리스트·허스번드리·코칭 CRM·위탁·계약서.",
+  "lang": "ko",
+  "start_url": "/primalmorph/crew/",
+  "display": "standalone",
+  "theme_color": "#0B0B0B",
+  "background_color": "#0B0B0B",
+  "icons": [
+    { "src": "/primalmorph/assets/crew-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/primalmorph/assets/crew-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

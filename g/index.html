@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>개체 프로필 | PRIMALMORPH SEMINARIUM</title>
+<meta name="description" content="프라이멀모프 개체 프로필 — 모프·혈통·사육 수첩·QR 라벨. QR로 바로 확인하세요.">
+<meta name="theme-color" content="#0B0B0B">
+<meta name="robots" content="noindex,follow">
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="프라이멀모프">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/collab.css">
+<style>
+  body{background:var(--paper-soft)}
+  .g-wrap{max-width:760px;margin:0 auto;padding:0 16px 48px}
+  .g-hero{background:var(--black);color:#fff;padding:clamp(22px,4vw,34px) 0 clamp(24px,4vw,34px);position:relative;overflow:hidden}
+  .g-hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:radial-gradient(600px 300px at 85% -20%,rgba(119,240,82,.18),transparent 65%),
+      linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+    background-size:auto,64px 64px,64px 64px;
+    mask-image:radial-gradient(100% 70% at 80% 0%,#000,transparent 70%);
+    -webkit-mask-image:radial-gradient(100% 70% at 80% 0%,#000,transparent 70%)}
+  .g-hero .g-wrap{position:relative;z-index:1;padding-bottom:0}
+  .g-eyebrow{font-family:var(--font-display);font-size:10.5px;font-weight:800;letter-spacing:.24em;color:var(--lime);text-transform:uppercase;display:flex;align-items:center;gap:8px}
+  .g-eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(119,240,82,.18)}
+  .g-code{font-family:var(--font-display);font-size:clamp(34px,8vw,56px);font-weight:900;letter-spacing:-.03em;line-height:1;margin:12px 0 0;color:#fff;word-break:break-all}
+  .g-sub{margin-top:10px;font-size:13px;color:rgba(255,255,255,.72);font-weight:300;word-break:keep-all}
+  .g-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .g-badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:-.01em;
+    padding:6px 12px;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);color:#fff;background:rgba(255,255,255,.06)}
+  .g-badge.on{background:var(--lime);color:var(--lime-ink);border-color:var(--lime)}
+  .g-badge.dim{color:rgba(255,255,255,.62);border-color:rgba(255,255,255,.18)}
+
+  .g-sec{margin-top:16px;background:var(--paper);border:1.5px solid var(--black);border-radius:10px;padding:18px 18px 20px}
+  .g-sec--flat{border-style:solid}
+  .g-sec-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+  .g-sec-h h2{font-size:14px;font-weight:900;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+  .g-sec-h h2 .idx{font-family:var(--font-display);font-size:10px;font-weight:900;letter-spacing:.16em;color:var(--gray-400)}
+  .g-sec-h .hint{font-size:11px;color:var(--gray-600)}
+
+  .kv{display:grid;grid-template-columns:78px minmax(0,1fr);gap:9px 14px;margin:0}
+  .kv dt{font-size:11.5px;font-weight:800;color:var(--gray-600);letter-spacing:.02em;padding-top:2px}
+  .kv dd{margin:0;font-size:14.5px;font-weight:700;color:var(--ink);letter-spacing:-.01em;word-break:break-word}
+  .kv dd .dim{color:var(--gray-400);font-weight:500}
+  .kv dd.big{font-size:16px}
+
+  .g-line{margin:0;font-size:13.5px;line-height:1.75;color:var(--gray-900);font-weight:400;word-break:keep-all}
+  .g-line b{font-weight:800;color:var(--black)}
+  .g-line .x{color:var(--lime-deep);font-weight:900;padding:0 4px}
+  .g-origin{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:12px;font-weight:800;
+    padding:5px 11px;border-radius:999px;background:var(--paper-soft);border:1px solid var(--line);color:var(--ink)}
+
+  .g-photo{position:relative;border-radius:10px;overflow:hidden;border:1.5px solid var(--black);background:var(--paper-soft);aspect-ratio:4/3}
+  .g-photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .g-photo-none{display:grid;place-items:center;text-align:center;gap:6px;height:100%;padding:22px;
+    background:repeating-linear-gradient(135deg,#F3F3EF,#F3F3EF 10px,#EDEDE8 10px,#EDEDE8 20px)}
+  .g-photo-none .ic{font-size:26px;line-height:1}
+  .g-photo-none b{font-size:13px;font-weight:800;color:var(--gray-900)}
+  .g-photo-none span{font-size:11.5px;color:var(--gray-600);font-weight:400;line-height:1.6}
+
+  .parents{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:520px){.parents{grid-template-columns:1fr}}
+  .pcard{border:1.5px solid var(--line);border-radius:9px;padding:13px 14px;background:#FCFCFA}
+  .pcard .role{font-family:var(--font-display);font-size:9.5px;font-weight:900;letter-spacing:.2em;color:var(--gray-400)}
+  .pcard .nm{font-family:var(--font-display);font-size:17px;font-weight:900;letter-spacing:-.01em;margin-top:3px;color:var(--black);word-break:break-all}
+  .pcard .sp{font-size:12.5px;font-weight:700;color:var(--gray-900);margin-top:4px}
+  .pcard .meta{font-size:11.5px;color:var(--gray-600);margin-top:3px;line-height:1.6}
+  .pcard.none .nm{color:var(--gray-400);font-family:var(--font-sans);font-size:12.5px;font-weight:600}
+
+  .g-actions{display:grid;gap:10px;margin-top:16px}
+  .g-btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:15px 18px;border-radius:10px;
+    font-size:15.5px;font-weight:800;letter-spacing:-.01em;border:1.5px solid var(--black);background:#fff;color:var(--black);
+    transition:transform .12s ease,box-shadow .15s ease;text-decoration:none;font-family:inherit;cursor:pointer}
+  .g-btn:active{transform:translateY(1px)}
+  .g-btn--primary{background:var(--lime);box-shadow:5px 5px 0 rgba(11,11,11,.9)}
+  .g-btn--primary:hover{box-shadow:7px 7px 0 rgba(11,11,11,1)}
+  .g-btn--dark{background:var(--black);color:#fff;border-color:var(--black)}
+  .g-btn--dark:hover{background:#1a1a1a}
+  .g-btn--ghost{background:transparent;border-color:var(--line);color:var(--gray-900);font-weight:700;font-size:14px}
+  .g-note{text-align:center;font-size:11.5px;color:var(--gray-600);margin-top:2px;line-height:1.6}
+
+  /* 탭 */
+  .g-tabs{position:sticky;top:var(--head-h);z-index:40;display:flex;gap:4px;align-items:center;overflow-x:auto;
+    background:var(--black);border-bottom:1.5px solid #1d1d1d;padding:8px 12px;scrollbar-width:none}
+  .g-tabs::-webkit-scrollbar{display:none}
+  .g-tabs button,.g-tabs a{flex:0 0 auto;appearance:none;border:1.5px solid rgba(255,255,255,.18);background:transparent;
+    color:rgba(255,255,255,.72);font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:-.01em;
+    padding:9px 14px;border-radius:999px;text-decoration:none;cursor:pointer;white-space:nowrap}
+  .g-tabs button.on{background:var(--lime);border-color:var(--lime);color:var(--lime-ink)}
+  .g-tabs a{margin-left:auto;border-color:rgba(119,240,82,.5);color:var(--lime)}
+  .g-tabs a+a{margin-left:0}
+
+  /* 크루 패널 */
+  .crew-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:20px;
+    padding-top:16px;border-top:1px dashed var(--line)}
+  .crew-bar .t{font-size:11.5px;color:var(--gray-600);font-weight:600}
+  .crew-toggle{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--ink);
+    padding:8px 13px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-family:inherit;cursor:pointer}
+  .crew-toggle.on{background:var(--black);color:var(--lime);border-color:var(--black)}
+  .crew-panel{display:none;margin-top:14px;border:1.5px solid var(--black);border-radius:10px;padding:16px;background:#fff}
+  .crew-panel.on{display:block}
+  .crew-panel h3{font-size:13.5px;font-weight:900;display:flex;align-items:center;gap:8px;margin:0 0 4px}
+  .crew-panel .who{font-size:11.5px;color:var(--gray-600);margin-bottom:14px}
+  .crew-panel .who b{color:var(--ink)}
+  .fldrow{margin-bottom:12px}
+  .fldrow label{display:block;font-size:11.5px;font-weight:800;color:var(--gray-700);margin-bottom:6px}
+  .inp{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:8px;font:inherit;font-size:14.5px;background:#fff;outline:none}
+  .inp:focus{border-color:var(--black);box-shadow:0 0 0 3px rgba(119,240,82,.25)}
+  textarea.inp{min-height:74px;resize:vertical;line-height:1.55}
+  .statpick{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:6px}
+  .statpick button{padding:9px 6px;border:1.5px solid var(--line);border-radius:8px;background:#fff;font-size:12px;font-weight:800;color:var(--gray-700);font-family:inherit;cursor:pointer}
+  .statpick button.on{background:var(--black);color:var(--lime);border-color:var(--black)}
+  .crew-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+  .crew-acts .g-btn{width:auto;flex:1 1 140px;padding:11px 14px;font-size:13.5px;border-radius:9px;box-shadow:none}
+  .crew-msg{font-size:12px;font-weight:700;margin-top:10px;min-height:1em}
+  .crew-msg.err{color:#C0392B}
+  .crew-msg.ok{color:#2E7D32}
+  .mini-login{display:grid;gap:9px;margin-top:4px}
+
+  /* ── 사육 수첩 ── */
+  .care-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:18px 0 4px;flex-wrap:wrap}
+  .care-title{font-family:var(--font-display);font-size:26px;font-weight:900;letter-spacing:-.03em;margin:6px 0 0;color:var(--black)}
+  .care-who{font-size:12.5px;color:var(--gray-600);margin-top:5px}
+  .care-call{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:900;
+    padding:10px 14px;border-radius:999px;background:var(--black);color:var(--lime);text-decoration:none;border:1.5px solid var(--black)}
+  .care-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+  @media(max-width:560px){.care-stats{grid-template-columns:repeat(2,1fr)}}
+  .care-stat{background:var(--paper);border:1.5px solid var(--black);border-radius:9px;padding:11px 12px}
+  .care-stat span{display:block;font-size:10.5px;font-weight:800;color:var(--gray-600);letter-spacing:.01em}
+  .care-stat b{display:block;font-family:var(--font-display);font-size:20px;font-weight:900;letter-spacing:-.03em;margin-top:5px;color:var(--black)}
+  .care-stat i{display:block;font-style:normal;font-size:10.5px;color:var(--gray-600);margin-top:3px}
+  .care-alert{display:flex;gap:12px;margin-top:16px;padding:15px 16px;border-radius:10px;
+    border:1.5px solid var(--black);background:#FFF7E6}
+  .care-alert[hidden]{display:none}
+  .care-alert .ca-ic{font-size:20px;line-height:1.2}
+  .care-alert .ca-tx b{font-size:13.5px;font-weight:900;display:block;margin-bottom:4px}
+  .care-alert ul{margin:0 0 6px;padding-left:16px}
+  .care-alert li{font-size:12px;font-weight:700;color:#8A5A00;line-height:1.7}
+  .care-alert p{font-size:11.5px;color:var(--gray-700);line-height:1.6;margin:0 0 10px}
+  .care-alert .ca-btn{display:inline-flex;align-items:center;gap:6px;background:var(--black);color:var(--lime);
+    font-size:12.5px;font-weight:900;padding:9px 13px;border-radius:999px;text-decoration:none}
+  .care-form{margin-top:16px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+  .c-chip-btn{appearance:none;font-family:inherit;font-size:12.5px;font-weight:800;color:var(--gray-700);
+    background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:8px 13px;cursor:pointer}
+  .c-chip-btn.on{background:var(--black);border-color:var(--black);color:var(--lime)}
+  .chips--sub .c-chip-btn{font-size:12px;padding:7px 11px}
+  .care-inline{margin-bottom:8px}
+  .care-who-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:520px){.care-who-row{grid-template-columns:1fr}}
+  .care-item{border-top:1px solid var(--line);padding:13px 0}
+  .care-item:first-child{border-top:0;padding-top:0}
+  .care-item-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .care-item-h b{font-family:var(--font-display);font-size:13.5px;font-weight:900;letter-spacing:-.01em}
+  .care-item-h span{font-size:11px;color:var(--gray-400);font-weight:700}
+  .care-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+  .c-chip{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;color:var(--ink);
+    background:var(--paper-soft);border:1px solid var(--line);border-radius:999px;padding:4px 9px}
+  .care-memo{font-size:12.5px;color:var(--gray-700);line-height:1.65;margin:7px 0 0;word-break:keep-all}
+  .care-svg{width:100%;height:auto;display:block}
+  .care-chart-cap{font-size:11px;color:var(--gray-600);margin:6px 0 0;font-weight:700}
+  .empty{border:1.5px dashed var(--line);border-radius:9px;padding:22px 16px;text-align:center;
+    font-size:12px;color:var(--gray-600);line-height:1.7}
+  .empty b{display:block;font-size:13px;font-weight:900;color:var(--ink);margin-bottom:4px}
+
+  /* ── 라벨 ── */
+  .lbl-sizes{display:grid;gap:8px}
+  .lbl-chip{display:flex;flex-direction:column;gap:3px;align-items:flex-start;text-align:left;
+    border:1.5px solid var(--line);border-radius:9px;background:#fff;padding:11px 13px;cursor:pointer;font-family:inherit}
+  .lbl-chip b{font-size:13.5px;font-weight:900;color:var(--black)}
+  .lbl-chip span{font-size:11.5px;color:var(--gray-600);font-weight:600}
+  .lbl-chip.on{border-color:var(--black);background:var(--lime)}
+  .lbl-custom{display:flex;gap:10px;margin-top:10px}
+  .lbl-custom[hidden]{display:none}
+  .lbl-custom label{flex:1;font-size:11.5px;font-weight:800;color:var(--gray-700);display:flex;flex-direction:column;gap:5px}
+  .lbl-row{display:flex;align-items:center;gap:11px;border-top:1px solid var(--line);padding:11px 0}
+  .lbl-row:first-child{border-top:0}
+  .lbl-row.on{background:#FAFFF5}
+  .lbl-ck{flex:0 0 auto;width:26px;height:26px;border-radius:8px;border:1.5px solid var(--line);background:#fff;
+    font-size:13px;font-weight:900;color:var(--lime-ink);cursor:pointer;font-family:inherit}
+  .lbl-row.on .lbl-ck{background:var(--lime);border-color:var(--black)}
+  .lbl-tx{flex:1;min-width:0}
+  .lbl-tx b{display:block;font-size:13.5px;font-weight:900;letter-spacing:-.01em;color:var(--black);word-break:break-all}
+  .lbl-tx span{display:block;font-size:11px;color:var(--gray-600);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .lbl-cp{flex:0 0 auto;font-size:10.5px;font-weight:800;color:var(--gray-600);display:flex;align-items:center;gap:5px}
+  .lbl-cp input{width:48px;padding:6px 6px;border:1.5px solid var(--line);border-radius:6px;font:inherit;font-size:12.5px;text-align:center}
+  .lbl-prev-wrap{margin:0 auto;border:1px solid var(--line);background:#fff;padding:4px}
+  .lbl-prev-wrap svg{display:block}
+  .lbl-prev-cap{text-align:center;font-size:11px;color:var(--gray-600);font-weight:700;margin-top:8px}
+  .lbl-acts{display:grid;grid-template-columns:1.4fr 1fr;gap:8px;margin-top:14px}
+  .lb-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,14px);background:var(--black);color:#fff;
+    font-size:12.5px;font-weight:800;padding:11px 18px;border-radius:999px;opacity:0;pointer-events:none;
+    transition:opacity .18s ease,transform .18s ease;z-index:80;max-width:90vw;text-align:center}
+  .lb-toast.on{opacity:1;transform:translate(-50%,0)}
+
+  .g-state{max-width:520px;margin:52px auto;text-align:center;padding:0 16px}
+  .g-state .ic{font-size:34px;margin-bottom:12px}
+  .g-state h1{font-size:20px;font-weight:900;margin-bottom:8px}
+  .g-state p{font-size:13px;color:var(--gray-700);line-height:1.75;font-weight:300;word-break:keep-all}
+  .g-state .acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+  .skl{height:76px;border-radius:10px;background:linear-gradient(90deg,#EFEFEB 25%,#F7F7F4 37%,#EFEFEB 63%);background-size:400% 100%;animation:sh 1.3s ease infinite;margin-top:12px}
+  @keyframes sh{0%{background-position:100% 0}100%{background-position:0 0}}
+
+  /* 인쇄 (라벨) */
+  .lb-print-area{display:none}
+  @media print{
+    body{background:#fff}
+    body>*{display:none !important}
+    body>.lb-print-area{display:block !important}
+    .lb-print-area .lb-page{break-after:page;page-break-after:always;width:100%}
+    .lb-print-area .lb-page:last-child{break-after:auto;page-break-after:auto}
+    .lb-print-area svg{display:block;width:100%;height:auto}
+  }
+  /* ---- 내 개체함(/my/) 연결 ---- */
+  .my-bar{display:block;background:var(--black);color:#fff;border-top:1px solid rgba(255,255,255,.1)}
+  .my-bar .wrap{display:flex;align-items:center;gap:11px;padding-top:11px;padding-bottom:11px}
+  .my-bar .ic{width:30px;height:30px;border-radius:9px;background:var(--lime);color:#0B0B0B;display:grid;place-items:center;font-size:15px;flex:none}
+  .my-bar .t{font-size:12.5px;font-weight:800;line-height:1.35;min-width:0}
+  .my-bar .t span{display:block;font-size:10.5px;font-weight:500;color:rgba(255,255,255,.62)}
+  .my-bar .ar{margin-left:auto;flex:none;font-family:var(--font-display);font-weight:900;font-size:12px;color:var(--lime)}
+  .my-cta{display:flex;align-items:center;gap:12px;margin-top:18px;padding:15px 16px;border-radius:12px;background:var(--black);color:#fff}
+  .my-cta .ic{width:34px;height:34px;border-radius:10px;background:var(--lime);color:#0B0B0B;display:grid;place-items:center;font-size:17px;flex:none}
+  .my-cta b{display:block;font-size:14px;font-weight:900;letter-spacing:-.02em}
+  .my-cta span{display:block;font-size:11.5px;color:rgba(255,255,255,.66);margin-top:1px}
+  .my-cta .ar{margin-left:auto;color:var(--lime);font-family:var(--font-display);font-weight:900;font-size:18px}
+</style>
+<link rel="stylesheet" href="/primalmorph/assets/seminarium.css">
+</head>
+<body id="top">
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../" aria-label="프라이멀모프 PRIMALMORPH in 프라이멀모프 세미나리움">
+      <img class="gk" src="../assets/pm_black_t.png" alt="PRIMALMORPH 프라이멀모프" width="76">
+      <span class="divider" aria-hidden="true"></span>
+      <span class="pt">
+        <img class="pk" src="../assets/petko_symbol_red.png" alt="PETKODONIA 프라이멀모프" width="86">
+        <span class="in"><b>IN</b> 프라이멀모프 세미나리움</span>
+      </span>
+    </a>
+    <a class="head-tel" href="tel:01081036240" style="margin-left:auto">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5Z" stroke-linejoin="round"/></svg>
+      010-8103-6240
+    </a>
+  </div>
+</header>
+
+<a class="my-bar" href="../my/" aria-label="내 개체함에서 관리하기">
+  <div class="wrap">
+    <span class="ic">🦎</span>
+    <span class="t">내 개체함에서 관리하기<span>사육 기록 · 메이팅·산란 · 3종 라벨 · 크루 공유</span></span>
+    <span class="ar">열기 →</span>
+  </div>
+</a>
+
+<div id="printArea" class="lb-print-area" aria-hidden="true"></div>
+<style id="printStyle"></style>
+
+<main id="main">
+  <div id="loading" class="g-wrap"><div class="skl"></div><div class="skl"></div><div class="skl"></div></div>
+
+  <div id="notfound" class="g-state" hidden>
+    <div class="ic">🔍</div>
+    <h1>개체를 찾을 수 없습니다</h1>
+    <p id="nfText">QR 코드에 담긴 개체 코드를 확인해 주세요. 라벨이 오래되었다면 센터로 문의해 주시면 최신 코드를 안내드립니다.</p>
+    <div class="acts">
+      <a class="g-btn g-btn--primary" style="width:auto;padding:12px 18px" href="../consult/">상담 문의하기</a>
+      <a class="g-btn g-btn--ghost" style="width:auto;padding:12px 18px" href="register/">내 개체 등록</a>
+    </div>
+  </div>
+
+  <div id="profile" hidden>
+    <section class="g-hero">
+      <div class="g-wrap">
+        <p class="g-eyebrow" id="gEyebrow">Primalmorph · Individual Profile</p>
+        <h1 class="g-code" id="gCode">—</h1>
+        <p class="g-sub" id="gSub">프라이멀모프 개체 프로필</p>
+        <div class="g-badges" id="gBadges"></div>
+      </div>
+    </section>
+
+    <nav class="g-tabs" id="gTabs" aria-label="개체 화면">
+      <button type="button" data-tab="profile" class="on">프로필</button>
+      <button type="button" data-tab="care">사육 수첩</button>
+      <button type="button" data-tab="label">QR 라벨</button>
+      <a href="register/">＋ 내 개체 등록</a>
+      <a href="../my/">🦎 내 개체함</a>
+    </nav>
+
+    <div class="g-wrap">
+
+      <!-- ================= 프로필 ================= -->
+      <div id="tab-profile">
+        <section class="g-sec">
+          <div class="g-sec-h">
+            <h2><span class="idx">01</span> 기본정보</h2>
+            <span class="hint" id="gNoHint"></span>
+          </div>
+          <dl class="kv" id="kvBase"></dl>
+        </section>
+
+        <section class="g-sec">
+          <div class="g-sec-h">
+            <h2><span class="idx">02</span> 혈통</h2>
+            <span class="hint">Lineage</span>
+          </div>
+          <p class="g-line" id="gLine">—</p>
+          <div id="gOriginWrap"></div>
+        </section>
+
+        <section class="g-sec">
+          <div class="g-sec-h">
+            <h2><span class="idx">03</span> 사진</h2>
+            <span class="hint">Photo</span>
+          </div>
+          <div id="gPhotoWrap"></div>
+        </section>
+
+        <section class="g-sec">
+          <div class="g-sec-h">
+            <h2><span class="idx">04</span> 부모정보</h2>
+            <span class="hint">Sire · Dam</span>
+          </div>
+          <div class="parents" id="gParents"></div>
+        </section>
+
+        <section class="g-sec" style="border:none;background:transparent;padding:0;margin-top:18px">
+          <div class="g-actions" id="gActions"></div>
+          <p class="g-note" id="gNote"></p>
+
+          <div class="crew-bar" id="crewBar">
+            <span class="t">프라이멀모프 크루 전용</span>
+            <button type="button" class="crew-toggle" id="crewToggle">🔒 크루 로그인</button>
+          </div>
+
+          <div class="crew-panel" id="crewPanel">
+            <h3 id="crewTitle">크루 관리</h3>
+            <p class="who" id="crewWho"></p>
+
+            <div class="mini-login" id="crewLogin">
+              <div class="fldrow"><label for="crName">이름</label><input class="inp" id="crName" placeholder="예) 지은석" autocomplete="name"></div>
+              <div class="fldrow"><label for="crPin">개인 PIN</label><input class="inp" id="crPin" type="password" inputmode="numeric" placeholder="숫자 4자리" autocomplete="off"></div>
+              <div class="crew-acts"><button type="button" class="g-btn g-btn--dark" id="crLoginBtn">로그인</button></div>
+              <p class="crew-msg" id="crewLoginMsg"></p>
+            </div>
+
+            <div id="crewPanelBody" hidden>
+              <div class="fldrow">
+                <label>분양상태</label>
+                <div class="statpick" id="crStatus"></div>
+              </div>
+              <div class="fldrow"><label for="crPrice">판매가치 (원)</label><input class="inp" id="crPrice" inputmode="numeric" placeholder="예) 800000"></div>
+              <div class="fldrow"><label for="crMemo">메모 (내부 전용)</label><textarea class="inp" id="crMemo" placeholder="사내 메모 — 손님 화면에는 절대 노출되지 않습니다"></textarea></div>
+              <div class="crew-acts">
+                <button type="button" class="g-btn g-btn--primary" id="crSave">저장</button>
+                <a class="g-btn g-btn--ghost" id="crLabel" href="#">🏷️ 이 개체 라벨</a>
+                <a class="g-btn g-btn--ghost" id="crPore" href="#" target="_blank" rel="noopener">🔍 천공확인</a>
+                <a class="g-btn g-btn--ghost" href="../crew/">크루 포털 →</a>
+              </div>
+              <p class="crew-msg" id="crewMsg"></p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================= 사육 수첩 ================= -->
+      <div id="tab-care" hidden>
+        <div class="care-top">
+          <div>
+            <p class="g-eyebrow" style="color:var(--black)">VESTIGE · Care Log</p>
+            <h2 class="care-title">사육 수첩</h2>
+            <p class="care-who" id="careWho">—</p>
+          </div>
+          <a class="care-call" id="careConsult" href="../consult/">건강상담·호텔링 →</a>
+        </div>
+
+        <div id="careAlert" class="care-alert" hidden></div>
+        <div class="care-stats" id="careStats"></div>
+
+        <form class="g-sec care-form" id="careForm" novalidate>
+          <div class="g-sec-h">
+            <h2><span class="idx">NEW</span> 오늘 기록</h2>
+            <span class="hint">기록하면 바로 시트에 저장됩니다</span>
+          </div>
+
+          <div class="fldrow"><label for="cfDate">기록일</label><input class="inp" type="date" id="cfDate"></div>
+
+          <div class="fldrow">
+            <label>급여 <span style="font-weight:600;color:var(--gray-400)">먹이 종류 · 양 · 반응</span></label>
+            <div class="chips" id="cfFood"></div>
+            <div class="care-inline"><input class="inp" id="cfAmount" placeholder="급여량 (예: 3마리 / 2g)" maxlength="20"></div>
+            <div class="chips chips--sub" id="cfReaction"></div>
+          </div>
+
+          <div class="fldrow">
+            <label for="cfWeight">체중 (g)</label>
+            <input class="inp" id="cfWeight" inputmode="decimal" placeholder="예: 42.5" maxlength="8">
+          </div>
+
+          <div class="fldrow">
+            <label>탈피 <span style="font-weight:600;color:var(--gray-400)">유무 · 상태</span></label>
+            <div class="chips" id="cfShed"></div>
+            <div class="chips chips--sub" id="cfShedState" hidden></div>
+          </div>
+
+          <div class="fldrow"><label for="cfMemo">메모</label><textarea class="inp" id="cfMemo" rows="3" maxlength="500" placeholder="예: 오늘 처음으로 손 위에서 먹음"></textarea></div>
+
+          <div class="care-who-row">
+            <div class="fldrow"><label for="cfName">보호자 이름 <span style="font-weight:600;color:var(--gray-400)">선택</span></label><input class="inp" id="cfName" maxlength="30" placeholder="예: 김승현"></div>
+            <div class="fldrow"><label for="cfPhone">연락처 <span style="font-weight:600;color:var(--gray-400)">선택</span></label><input class="inp" id="cfPhone" inputmode="tel" maxlength="20" placeholder="010-0000-0000"></div>
+          </div>
+
+          <button class="g-btn g-btn--primary" id="cfSave" type="submit">기록 저장</button>
+          <p class="crew-msg" id="cfMsg"></p>
+        </form>
+
+        <section class="g-sec">
+          <div class="g-sec-h"><h2><span class="idx">LOG</span> 최근 기록</h2><span class="hint" id="careCount"></span></div>
+          <div id="careList"></div>
+        </section>
+
+        <section class="g-sec">
+          <div class="g-sec-h"><h2><span class="idx">TREND</span> 체중 추이</h2><span class="hint">Weight (g)</span></div>
+          <div id="careChart"></div>
+        </section>
+      </div>
+
+      <!-- ================= QR 라벨 ================= -->
+      <div id="tab-label" hidden>
+        <div class="care-top">
+          <div>
+            <p class="g-eyebrow" style="color:var(--black)">Nemonic · Label</p>
+            <h2 class="care-title">QR 라벨 출력</h2>
+            <p class="care-who">사육통에 붙일 라벨을 바로 인쇄하거나 PNG로 저장하세요.</p>
+          </div>
+        </div>
+
+        <section class="g-sec">
+          <div class="g-sec-h"><h2><span class="idx">SIZE</span> 규격</h2><span class="hint">네모닉 감열 203dpi</span></div>
+          <div class="lbl-sizes" id="lbSizes"></div>
+          <div class="lbl-custom" id="lbCustom" hidden>
+            <label>가로 (mm)<input class="inp" id="lbW" type="number" min="20" max="210" step="1" value="60"></label>
+            <label>세로 (mm)<input class="inp" id="lbH" type="number" min="10" max="297" step="1" value="40"></label>
+          </div>
+        </section>
+
+        <section class="g-sec">
+          <div class="g-sec-h"><h2><span class="idx">PICK</span> 개체</h2><span class="hint" id="lbCount"></span></div>
+          <div id="lbList"></div>
+        </section>
+
+        <section class="g-sec">
+          <div class="g-sec-h"><h2><span class="idx">PREVIEW</span> 미리보기</h2></div>
+          <div id="lbPreview"></div>
+          <div class="lbl-acts">
+            <button class="g-btn g-btn--primary" id="lbPrint" type="button">🖨️ 인쇄</button>
+            <button class="g-btn g-btn--ghost" id="lbPng" type="button">PNG 저장</button>
+          </div>
+        </section>
+      </div>
+
+      <a class="my-cta" href="../my/">
+        <span class="ic">🦎</span>
+        <span><b>내 개체함에서 관리하기</b><span>급여·체중·탈피부터 메이팅·산란·해칭 D-day까지 한곳에서</span></span>
+        <span class="ar">→</span>
+      </a>
+
+      <p class="g-note" style="margin-top:26px">
+        PRIMALMORPH SEMINARIUM · 6F · 10:00 – 21:00 · <a href="tel:01081036240" style="font-weight:700;border-bottom:1px solid var(--line)">010-8103-6240</a>
+      </p>
+    </div>
+  </div>
+</main>
+
+<div class="lb-toast" id="lbToast" role="status" aria-live="polite"></div>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <div class="lock">
+          <img class="gk" src="../assets/pm_white_t.png" alt="PRIMALMORPH 프라이멀모프">
+          <span class="div" aria-hidden="true"></span>
+          <img class="pk" src="../assets/petko_logo_white.png" alt="PETKODONIA 프라이멀모프">
+        </div>
+        <div class="in"><b>IN</b> 프라이멀모프 세미나리움 · 6F</div>
+        <div class="foot-slogan">Primalmorph · Create New Pet</div>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <b>Contact</b>
+          <a href="tel:01081036240">010-8103-6240</a>
+          <a href="https://www.instagram.com/primalmorph_official/" target="_blank" rel="noopener">Instagram <span class="ext" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year">2026</span> PRIMALMORPH · IN 프라이멀모프 세미나리움</span>
+      <span>운영 프라이멀모프 세미나리움 · 프라이멀모프 브리딩</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../crew/qr.js"></script>
+<script src="care.js?v=20261207b"></script>
+<script src="label.js?v=20261207f"></script>
+<script src="../crew/nemonic.js?v=20261207c"></script>
+<script>
+(function () {
+  "use strict";
+
+  /* ============================================================
+     설정 — Apps Script 웹앱(/exec). 크루 포털과 같은 주소를 쓴다.
+     ============================================================ */
+  var API = '__API_URL__';
+  var LS_TOKEN = 'gd_staff_token';   /* 크루 포털과 공유하는 로그인 토큰 */
+  var LS_MINE = 'gd_my_geckos';
+  var CONSULT = '../consult/';
+  var SITE = 'https://conellion.github.io/primalmorph';
+
+  var STATUS = [
+    { key: 'available', label: '분양가능' },
+    { key: 'pending',   label: '예약진행' },
+    { key: 'soldout',   label: '분양완료' },
+    { key: 'nfs',       label: '비분양' },
+    { key: 'hold back', label: '보류' },
+    { key: 'undecided', label: '미정' },
+    { key: 'heaven',    label: '운영종료' },
+    { key: '',          label: '미지정' }
+  ];
+
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function digit(v) { return String(v == null ? '' : v).replace(/[^0-9]/g, ''); }
+  function won(v) { var n = digit(v); return n ? Number(n).toLocaleString('ko-KR') + '원' : ''; }
+  function sexMark(v) {
+    var t = String(v || '').toLowerCase().trim();
+    if (t === 'male' || t === 'm' || t === '수컷' || t === '수') return '♂ 수컷';
+    if (t === 'female' || t === 'f' || t === '암컷' || t === '암') return '♀ 암컷';
+    if (!t) return '미구분';
+    return v;
+  }
+  function sizeKo(v) {
+    var t = String(v || '').toLowerCase().trim();
+    var m = { adult: '성체', 'semi adult': '준성체', juvernile: '유체', juvenile: '유체', hatchling: '해칭', baby: '베이비' };
+    return m[t] || v || '';
+  }
+
+  var qs = new URLSearchParams(location.search);
+  var CODE = (qs.get('id') || qs.get('code') || '').trim();
+  var CID = (qs.get('cid') || '').trim();
+  var state = {
+    token: localStorage.getItem(LS_TOKEN) || '',
+    user: null,
+    geo: null,        /* 개체(시트 행) — 크루 로그인 시에만 */
+    pub: null,
+    status: '',
+    busy: false,
+    type: CID ? 'c' : 'g',
+    name: '',
+    ref: '',          /* 케어 수첩/라벨에 쓰는 개체 키 */
+    careReady: false,
+    labelReady: false
+  };
+
+  if (!CODE && !CID) {
+    $('loading').hidden = true;
+    $('notfound').hidden = false;
+    $('nfText').textContent = 'QR 주소에 개체 코드가 없습니다. 라벨의 QR을 다시 찍거나 센터로 문의해 주세요.';
+    return;
+  }
+  if (!API) {
+    $('loading').hidden = true;
+    $('notfound').hidden = false;
+    $('nfText').textContent = '서버 주소가 설정되지 않았습니다. 센터로 문의해 주세요.';
+    return;
+  }
+
+  /* ---------------- 서버 호출 ---------------- */
+  async function call(params, timeoutMs) {
+    var body = {};
+    Object.keys(params).forEach(function (k) {
+      if (params[k] !== undefined && params[k] !== null) body[k] = params[k];
+    });
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = setTimeout(function () { try { ctrl && ctrl.abort(); } catch (e) {} }, timeoutMs || 20000);
+    try {
+      var r = await fetch(API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(body),
+        redirect: 'follow',
+        signal: ctrl ? ctrl.signal : undefined
+      });
+      var txt = await r.text();
+      try { return JSON.parse(txt); } catch (e) { throw new Error('서버 응답을 읽을 수 없습니다.'); }
+    } catch (err) {
+      var q = Object.keys(body).map(function (k) {
+        var v = body[k];
+        if (v && typeof v === 'object') v = JSON.stringify(v);
+        return encodeURIComponent(k) + '=' + encodeURIComponent(v);
+      }).join('&');
+      var res = await fetch(API + '?' + q, { method: 'GET', redirect: 'follow' });
+      var t2 = await res.text();
+      try { return JSON.parse(t2); } catch (e2) { throw new Error('서버에 연결하지 못했습니다.'); }
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  var jsonp = call;
+
+  /* ---------------- 내 개체(이 브라우저에 등록한 것) ---------------- */
+  function myGeckos() {
+    try {
+      var list = JSON.parse(localStorage.getItem(LS_MINE) || '[]');
+      return Array.isArray(list) ? list : [];
+    } catch (e) { return []; }
+  }
+
+  /* ---------------- 공개 프로필 렌더 ---------------- */
+  function b64url(obj) {
+    var json = JSON.stringify(obj);
+    var bytes = new TextEncoder().encode(json);
+    var bin = '';
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+
+  function photoBlock(p) {
+    if (p.photo) {
+      return '<div class="g-photo"><img src="' + esc(p.photo) + '" alt="' + esc(p.code || p.name) + ' 개체 사진" loading="lazy" ' +
+        'onerror="this.parentNode.outerHTML=\'<div class=&quot;g-photo-none&quot;><span class=&quot;ic&quot;>🦎</span><b>사진을 불러오지 못했습니다</b><span>개체 실물 사진은 상담 시 확인하실 수 있어요.</span></div>\'"></div>';
+    }
+    return '<div class="g-photo"><div class="g-photo-none">' +
+      '<span class="ic">🦎</span><b>사진 준비 중</b>' +
+      '<span>개체 실물 사진은 센터에서 직접 확인하시거나<br>상담으로 요청해 주세요.</span>' +
+      '</div></div>';
+  }
+
+  function parentCard(role, name, info) {
+    if (!name) {
+      return '<div class="pcard none"><div class="role">' + role + '</div><div class="nm">등록된 정보 없음</div></div>';
+    }
+    var meta = [];
+    if (info) {
+      if (info.morph) meta.push(info.morph);
+      if (info.color) meta.push(info.color);
+      if (info.borned) meta.push('BORN ' + info.borned);
+      if (info.sex) meta.push(sexMark(info.sex));
+    }
+    return '<div class="pcard"><div class="role">' + role + '</div>' +
+      '<div class="nm">' + esc(name) + '</div>' +
+      (info && (info.morph || info.color) ? '<div class="sp">' + esc([info.morph, info.color].filter(Boolean).join(' · ')) + '</div>' : '') +
+      (meta.length ? '<div class="meta">' + esc(meta.join(' · ')) + '</div>' : '') +
+      '</div>';
+  }
+
+  function render(p) {
+    state.pub = p;
+    state.name = p.code || CODE;
+    state.ref = p.code || CODE;
+    document.title = p.code + ' · 개체 프로필 | PRIMALMORPH';
+    $('gCode').textContent = p.code || CODE;
+    var bits = [];
+    if (p.morph) bits.push(p.morph);
+    if (p.color) bits.push(p.color);
+    $('gSub').textContent = bits.length ? bits.join(' · ') : '프라이멀모프 개체 프로필';
+
+    var badges = [];
+    badges.push('<span class="g-badge ' + (p.available ? 'on' : 'dim') + '">' + esc(p.sellingLabel || '문의') + '</span>');
+    if (p.sex) badges.push('<span class="g-badge">' + esc(sexMark(p.sex)) + '</span>');
+    if (p.borned) badges.push('<span class="g-badge">BORN ' + esc(p.borned) + '</span>');
+    if (p.available && p.price) badges.push('<span class="g-badge">' + esc(won(p.price)) + '</span>');
+    $('gBadges').innerHTML = badges.join('');
+
+    var rows = [];
+    rows.push(['개체코드', '<span class="big">' + esc(p.code || CODE) + '</span>']);
+    rows.push(['모프', p.morph || '<span class="dim">—</span>']);
+    rows.push(['컬러', p.color || '<span class="dim">—</span>']);
+    rows.push(['스팟', p.spots || '<span class="dim">—</span>']);
+    rows.push(['성별', esc(sexMark(p.sex))]);
+    rows.push(['크기', p.size ? esc(sizeKo(p.size)) : '<span class="dim">—</span>']);
+    rows.push(['해칭일', p.borned ? esc(p.borned) : '<span class="dim">—</span>']);
+    rows.push(['분양상태', esc(p.sellingLabel || '문의') + (p.available && p.price ? ' · ' + esc(won(p.price)) : '')]);
+    $('kvBase').innerHTML = rows.map(function (r) {
+      return '<dt>' + esc(r[0]) + '</dt><dd>' + r[1] + '</dd>';
+    }).join('');
+    $('gNoHint').textContent = p.number ? 'No. ' + p.number : '';
+
+    var sire = p.sire || '', dam = p.dam || '';
+    if (sire || dam) {
+      $('gLine').innerHTML = '<b>PAPA</b> ' + (sire ? esc(sire) : '미기재') +
+        '<span class="x">×</span><b>MAMA</b> ' + (dam ? esc(dam) : '미기재') +
+        '<br><span style="font-size:12.5px;color:var(--gray-600)">' +
+        [p.morph, p.color].filter(Boolean).map(esc).join(' · ') + '</span>';
+    } else {
+      $('gLine').innerHTML = '<span style="color:var(--gray-600)">혈통 정보가 아직 등록되지 않았습니다. 담당자에게 문의해 주세요.</span>';
+    }
+    $('gOriginWrap').innerHTML = p.origins
+      ? '<span class="g-origin">📍 ORIGIN · ' + esc(p.origins) + '</span>' : '';
+
+    $('gPhotoWrap').innerHTML = photoBlock(p);
+
+    var ps = p.parents || {};
+    $('gParents').innerHTML = parentCard('PAPA · 부', p.sire, ps.sire) + parentCard('MAMA · 모', p.dam, ps.dam);
+
+    var acts = [];
+    if (p.available) {
+      var payload = {
+        g: [{
+          id: p.code || CODE, morph: p.morph || '', color: p.color || '',
+          sex: p.sex || '', size: p.size || '', grade: '',
+          sire: p.sire || '', dam: p.dam || '', value: p.price || 0
+        }],
+        m: '', n: '', p: '', e: ''
+      };
+      acts.push('<a class="g-btn g-btn--primary" id="btnBuy" href="' + CONSULT + '?pick=' + b64url(payload) + '">이 개체 구매하기 →</a>');
+      acts.push('<a class="g-btn g-btn--ghost" href="' + CONSULT + '">상담 문의하기</a>');
+      $('gNote').textContent = p.price
+        ? '분양가 ' + won(p.price) + ' · 방문 결제 또는 피들(Feedle) 결제 중 선택할 수 있습니다.'
+        : '가격과 결제 방식은 상담에서 안내드립니다.';
+    } else {
+      acts.push('<a class="g-btn g-btn--dark" href="' + CONSULT + '">비슷한 라인 상담 문의하기 →</a>');
+      acts.push('<a class="g-btn g-btn--ghost" href="tel:01081036240">전화로 문의하기</a>');
+      $('gNote').textContent = p.sellingNote || '이 개체는 현재 분양 목록에 없습니다. 비슷한 라인을 상담으로 안내드립니다.';
+    }
+    $('gActions').innerHTML = acts.join('');
+
+    $('loading').hidden = true;
+    $('notfound').hidden = true;
+    $('profile').hidden = false;
+  }
+
+  function renderCustom(p) {
+    state.pub = p;
+    state.name = p.name || CID;
+    state.ref = p.cid || CID;
+    document.title = (p.name || CID) + ' · 내 개체 | PRIMALMORPH';
+    $('gEyebrow').textContent = 'My Collection · Registered';
+    $('gCode').textContent = p.name || CID;
+    $('gSub').textContent = [p.morph, p.color].filter(Boolean).join(' · ') || '내가 등록한 개체';
+    var badges = ['<span class="g-badge on">내 등록 개체</span>'];
+    if (p.sex) badges.push('<span class="g-badge">' + esc(sexMark(p.sex)) + '</span>');
+    if (p.borned) badges.push('<span class="g-badge">BORN ' + esc(p.borned) + '</span>');
+    $('gBadges').innerHTML = badges.join('');
+
+    $('kvBase').innerHTML = [
+      ['개체ID', '<span class="big">' + esc(p.cid) + '</span>'],
+      ['모프', p.morph || '<span class="dim">—</span>'],
+      ['컬러', p.color || '<span class="dim">—</span>'],
+      ['성별', esc(sexMark(p.sex))],
+      ['크기', p.size ? esc(sizeKo(p.size)) : '<span class="dim">—</span>'],
+      ['해칭일', p.borned ? esc(p.borned) : '<span class="dim">—</span>'],
+      ['등록일', p.created ? esc(String(p.created).slice(0, 10)) : '<span class="dim">—</span>']
+    ].map(function (r) { return '<dt>' + esc(r[0]) + '</dt><dd>' + r[1] + '</dd>'; }).join('');
+    $('gNoHint').textContent = 'MY';
+
+    var sire = p.sire || '', dam = p.dam || '';
+    $('gLine').innerHTML = (sire || dam)
+      ? '<b>PAPA</b> ' + (sire ? esc(sire) : '미기재') + '<span class="x">×</span><b>MAMA</b> ' + (dam ? esc(dam) : '미기재')
+      : '<span style="color:var(--gray-600)">부모 정보는 선택 입력입니다. 나중에 센터 상담에서 혈통을 정리할 수 있어요.</span>';
+    $('gOriginWrap').innerHTML = '<span class="g-origin">📍 MY COLLECTION</span>';
+
+    $('gPhotoWrap').innerHTML = photoBlock({ photo: p.photo, code: p.name });
+    $('gParents').innerHTML = parentCard('PAPA · 부', p.sire, null) + parentCard('MAMA · 모', p.dam, null);
+
+    $('gActions').innerHTML =
+      '<button type="button" class="g-btn g-btn--primary" data-goto="care">사육 수첩 열기 →</button>' +
+      '<button type="button" class="g-btn g-btn--dark" data-goto="label">QR 라벨 인쇄 →</button>' +
+      '<a class="g-btn g-btn--ghost" href="' + CONSULT + '?care=1&code=' + encodeURIComponent(p.cid) + '&name=' + encodeURIComponent(p.name || '') + '">프라이멀모프 건강상담·호텔링</a>';
+    $('gNote').textContent = '이 개체는 내가 직접 등록했습니다. 사육 수첩 기록은 프라이멀모프 구글 시트에 저장됩니다.';
+
+    if ($('crewBar')) $('crewBar').hidden = true;
+    if ($('crewPanel')) $('crewPanel').hidden = true;
+
+    $('loading').hidden = true;
+    $('notfound').hidden = true;
+    $('profile').hidden = false;
+  }
+
+  /* ---------------- 탭 ---------------- */
+  function labelItems() {
+    var out = [];
+    var cur = state.pub || {};
+    var key = state.type === 'c' ? (cur.cid || CID) : (cur.code || CODE);
+    out.push({
+      key: key, name: state.name, cid: state.type === 'c' ? key : '',
+      morph: cur.morph || '', color: cur.color || '', sex: cur.sex || '', borned: cur.borned || '',
+      sire: cur.sire || '', dam: cur.dam || '',
+      url: SITE + '/g/?' + (state.type === 'c' ? 'cid=' : 'id=') + encodeURIComponent(key)
+    });
+    myGeckos().forEach(function (m) {
+      if (!m || !m.cid || m.cid === key) return;
+      out.push({
+        key: m.cid, name: m.name || m.cid, cid: m.cid,
+        morph: m.morph || '', color: m.color || '', sex: m.sex || '', borned: m.borned || '',
+        sire: m.sire || '', dam: m.dam || '',
+        url: SITE + '/g/?cid=' + encodeURIComponent(m.cid)
+      });
+    });
+    return out;
+  }
+
+  function openTab(name) {
+    var tabs = document.querySelectorAll('#gTabs [data-tab]');    for (var i = 0; i < tabs.length; i++) tabs[i].classList.toggle('on', tabs[i].getAttribute('data-tab') === name);
+    ['profile', 'care', 'label'].forEach(function (t) {
+      var el = $('tab-' + t);
+      if (el) el.hidden = t !== name;
+    });
+    if (name === 'care' && !state.careReady) {
+      state.careReady = true;
+      window.GD_CARE.init({ type: state.type, code: state.type === 'c' ? (state.pub.cid || CID) : (state.pub.code || CODE), name: state.name });
+    }
+    if (name === 'label' && !state.labelReady) {
+      state.labelReady = true;
+      window.GD_LABEL.init(labelItems(), state.type === 'c' ? (state.pub.cid || CID) : (state.pub.code || CODE));
+    }
+    if (name !== 'profile') {
+      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+    }
+  }
+
+  $('gTabs').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-tab]');
+    if (!b) return;
+    e.preventDefault();
+    openTab(b.getAttribute('data-tab'));
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-goto]');
+    if (b) { e.preventDefault(); openTab(b.getAttribute('data-goto')); }
+  });
+
+  function applyTabParam() {
+    var t = String(qs.get('tab') || '').toLowerCase();
+    if (t === 'care' || t === 'label') openTab(t);
+  }
+
+  /* ---------------- 크루 패널 ---------------- */
+  function setMsg(el, text, kind) {
+    el.textContent = text || '';
+    el.className = 'crew-msg' + (kind ? ' ' + kind : '');
+  }
+
+  function renderStatusPick() {
+    $('crStatus').innerHTML = STATUS.map(function (s) {
+      return '<button type="button" data-st="' + esc(s.key) + '" class="' + (state.status === s.key ? 'on' : '') + '">' + esc(s.label) + '</button>';
+    }).join('');
+  }
+
+  function fillPanel() {
+    var g = state.geo;
+    if (!g) return;
+    state.status = g.status || '';
+    $('crPrice').value = digit(g.price);
+    $('crMemo').value = g.memo || '';
+    renderStatusPick();
+    $('crLabel').href = '../crew/?tab=labels&gecko=' + encodeURIComponent(g.name || CODE);
+    $('crPore').href = '../crew/pore/?id=' + encodeURIComponent(g.name || CODE);
+  }
+
+  function showPanel(loggedIn) {
+    $('crewPanel').classList.add('on');
+    $('crewToggle').classList.add('on');
+    $('crewToggle').textContent = loggedIn ? '🔓 크루 관리 모드' : '🔒 크루 로그인';
+    $('crewLogin').hidden = !!loggedIn;
+    $('crewPanelBody').hidden = !loggedIn;
+    $('crewTitle').textContent = loggedIn ? '크루 관리 모드' : '크루 로그인';
+    $('crewWho').innerHTML = loggedIn
+      ? '<b>' + esc(state.user.name) + '</b> ' + esc(state.user.role || '직원') + ' · 이 화면에서 바로 수정할 수 있습니다.'
+      : '프라이멀모프 직원만 사용할 수 있습니다. 이름과 개인 PIN을 입력해 주세요.';
+  }
+
+  function hidePanel() {
+    $('crewPanel').classList.remove('on');
+    $('crewToggle').classList.remove('on');
+    $('crewToggle').textContent = '🔒 크루 로그인';
+  }
+
+  $('crewToggle').addEventListener('click', function () {
+    if ($('crewPanel').classList.contains('on')) { hidePanel(); return; }
+    if (state.token && state.user) { showPanel(true); fillPanel(); return; }
+    showPanel(false);
+    setTimeout(function () { try { $('crName').focus(); } catch (e) {} }, 60);
+  });
+
+  async function crewLogin() {
+    var name = $('crName').value.trim();
+    var pin = $('crPin').value.trim();
+    var msg = $('crewLoginMsg');
+    if (!name) { setMsg(msg, '이름을 입력해 주세요.', 'err'); return; }
+    if (!/^[0-9]{3,8}$/.test(pin)) { setMsg(msg, 'PIN은 숫자로 입력해 주세요.', 'err'); return; }
+    var btn = $('crLoginBtn');
+    btn.disabled = true; btn.textContent = '확인 중…';
+    try {
+      var res = await jsonp({ action: 'login', name: name, pin: pin });
+      if (!res.ok) throw new Error(res.error || '로그인하지 못했습니다.');
+      state.token = res.token;
+      state.user = res.user;
+      localStorage.setItem(LS_TOKEN, res.token);
+      $('crPin').value = '';
+      setMsg(msg, '');
+      showPanel(true);
+      await loadCrewGecko();
+    } catch (ex) {
+      setMsg(msg, ex.message, 'err');
+    } finally {
+      btn.disabled = false; btn.textContent = '로그인';
+    }
+  }
+  $('crLoginBtn').addEventListener('click', crewLogin);
+  $('crPin').addEventListener('keydown', function (e) { if (e.key === 'Enter') crewLogin(); });
+
+  $('crStatus').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-st]');
+    if (!b) return;
+    state.status = b.getAttribute('data-st');
+    renderStatusPick();
+  });
+
+  async function loadCrewGecko() {
+    try {
+      var res = await jsonp({ action: 'list', token: state.token, source: 'all', q: CODE, offset: 0, limit: 50 });
+      if (!res.ok) throw new Error(res.error || '개체를 불러오지 못했습니다.');
+      var want = String(CODE).replace(/ /g, '').toUpperCase();
+      var hit = null;
+      (res.items || []).forEach(function (it) {
+        var nm = String(it.name || '').replace(/ /g, '').toUpperCase();
+        if (!hit && (nm === want || String(it.no) === String(CODE))) hit = it;
+      });
+      if (!hit) throw new Error('시트에서 이 개체를 찾지 못했습니다. 크루 포털에서 검색해 주세요.');
+      state.geo = hit;
+      fillPanel();
+    } catch (ex) {
+      setMsg($('crewLoginMsg'), ex.message, 'err');
+    }
+  }
+
+  $('crSave').addEventListener('click', async function () {
+    var g = state.geo;
+    var msg = $('crewMsg');
+    if (!g) { setMsg(msg, '개체 정보를 불러오지 못했습니다.', 'err'); return; }
+    var fields = {};
+    if ((g.status || '') !== state.status) fields.status = state.status;
+    var priceVal = digit($('crPrice').value);
+    if (digit(g.price) !== priceVal) fields.price = priceVal;
+    var memoVal = $('crMemo').value.trim();
+    if ((g.memo || '') !== memoVal) fields.memo = memoVal;
+    if (!Object.keys(fields).length) { setMsg(msg, '바뀐 내용이 없습니다.'); return; }
+    var btn = $('crSave');
+    btn.disabled = true; btn.textContent = '저장 중…';
+    try {
+      var rid = 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+      var res = await jsonp({
+        action: 'update', token: state.token, source: g.source, row: g.row,
+        fields: fields, requestId: rid
+      });
+      if (!res.ok) throw new Error(res.error || '저장하지 못했습니다.');
+      Object.assign(g, {
+        status: res.item.status, memo: res.item.memo, price: res.item.price,
+        updatedBy: res.item.updatedBy, updatedAt: res.item.updatedAt
+      });
+      state.status = g.status || '';
+      setMsg(msg, '저장했습니다 · 시트에 반영됨', 'ok');
+      var fresh = await jsonp({ action: 'public_gecko', id: CODE });
+      if (fresh && fresh.ok) renderPublicOnly(fresh);
+    } catch (ex) {
+      setMsg(msg, ex.message, 'err');
+    } finally {
+      btn.disabled = false; btn.textContent = '저장';
+    }
+  });
+
+  function renderPublicOnly(p) {
+    var panelOpen = $('crewPanel').classList.contains('on');
+    render(p);
+    if (panelOpen) { $('crewPanel').classList.add('on'); }
+  }
+
+  /* ---------------- 부팅 ---------------- */
+  (async function boot() {
+    try {
+      var res;
+      if (state.type === 'c') {
+        res = await jsonp({ action: 'get_custom_gecko', cid: CID });
+        if (!res || !res.ok) {
+          $('loading').hidden = true;
+          $('notfound').hidden = false;
+          $('nfText').textContent = (res && res.error) || '등록된 개체를 찾을 수 없습니다.';
+          return;
+        }
+        renderCustom(res);
+        applyTabParam();
+        return;   /* 고객 등록 개체는 크루 패널을 쓰지 않는다 */
+      }
+      res = await jsonp({ action: 'public_gecko', id: CODE });
+      if (!res || !res.ok) {
+        $('loading').hidden = true;
+        $('notfound').hidden = false;
+        $('nfText').textContent = (res && res.error) || '등록된 개체를 찾을 수 없습니다.';
+        return;
+      }
+      render(res);
+      applyTabParam();
+    } catch (ex) {
+      $('loading').hidden = true;
+      $('notfound').hidden = false;
+      $('nfText').textContent = ex.message;
+      return;
+    }
+
+    if (!state.token) return;
+    try {
+      var me = await jsonp({ action: 'me', token: state.token });
+      if (me && me.ok) {
+        state.user = me.user;
+        showPanel(true);
+        await loadCrewGecko();
+      }
+    } catch (e) { /* 로그인 만료 → 손님 화면 유지 */ }
+  })();
+
+  var y = $('year');
+  if (y) y.textContent = String(new Date().getFullYear());
+})();
+</script>
+</body>
+</html>

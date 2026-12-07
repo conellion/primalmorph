@@ -1,0 +1,15 @@
+{
+  "name": "PRIMALMORPH SEMINARIUM",
+  "short_name": "프라이멀모프",
+  "description": "프라이멀모프 공식 — 케어·호텔링, 아카데미·클래스, 비바리움, 개체 건강 상담, 분양 문의. 센터 상담과 크루 포털.",
+  "lang": "ko",
+  "start_url": "/primalmorph/",
+  "scope": "/primalmorph/",
+  "display": "standalone",
+  "theme_color": "#0B0B0B",
+  "background_color": "#0B0B0B",
+  "icons": [
+    { "src": "/assets/crew-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/crew-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

@@ -1,0 +1,61 @@
+/* ==========================================================================
+   PRIMALMORPH SEMINARIUM — shared skin
+   지은석 · 프라이멀모프렙타일 (개인 사업)
+   잉크빛 흑갈색 · 파치먼트 종이 · 엠버(구운 오렌지) · 세리프
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Serif+KR:wght@300;400;500;600;700;900&display=swap');
+
+:root{
+  --black:#14110D;
+  --black-soft:#1E1A14;
+  --ink:#1B1712;
+  --gray-900:#2B251C;
+  --gray-700:#4B4337;
+  --gray-600:#6E6455;
+  --gray-400:#9C9283;
+  --line:#DCD2BF;
+  --line-soft:#E7DECC;
+  --line-dark:#2C2620;
+  --cream:#F4EDDF;
+  --paper:#FBF7EE;
+  --paper-soft:#F0E8D7;
+  --paper-dim:#E9DFCB;
+  --lime:#B8501C;          /* 엠버 — 구운 오렌지 (TRIARK 라인) */
+  --lime-deep:#8C3A12;
+  --lime-ink:#7C3110;
+  --red:#A93A28;
+  --amber:#B07414;
+  --blue:#3C5670;
+  --radius:2px;
+  --font-sans:"Noto Sans KR","Apple SD Gothic Neo","Pretendard",-apple-system,BlinkMacSystemFont,"Malgun Gothic",system-ui,sans-serif;
+  --font-display:"Cormorant Garamond","Noto Serif KR",Georgia,"Times New Roman",serif;
+  --font-serif:"Noto Serif KR","Cormorant Garamond",Georgia,serif;
+}
+
+body{
+  background-color:var(--cream);
+  background-image:
+    radial-gradient(120% 80% at 50% 0%, rgba(255,255,255,.55), rgba(255,255,255,0) 60%),
+    repeating-linear-gradient(0deg, rgba(20,17,13,.018) 0 1px, rgba(255,255,255,0) 1px 3px);
+  letter-spacing:.005em;
+}
+
+h1,h2,.gate h1,.g-code,.hero h1,.pick-hero h1,.brand .name{
+  font-family:var(--font-display);
+  font-weight:600;
+  letter-spacing:.005em;
+}
+
+/* 세리프 대문자 라벨은 자간을 살짝 줄여 고전적인 인상으로 */
+[class*="kicker"],[class*="eyebrow"],.k,.mono,.gate-card .k,.g-eyebrow{
+  font-family:var(--font-display);
+  font-weight:600;
+  letter-spacing:.2em;
+}
+
+/* 종이 위 얇은 이중 괘선 */
+.sem-rule{border:0;border-top:1px solid var(--line);box-shadow:0 3px 0 -2px var(--line);margin:22px 0}
+
+a:focus-visible,button:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+
+::selection{background:rgba(184,80,28,.22)}

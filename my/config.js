@@ -1,0 +1,14 @@
+/* ==========================================================================
+   /my/ 설정 — 여기 한 곳만 고치면 됩니다.
+   --------------------------------------------------------------------------
+   1) GOOGLE_CLIENT_ID : Google Cloud Console > API 및 서비스 > 사용자 인증 정보
+      > OAuth 클라이언트 ID(웹 애플리케이션) 발급 후 아래에 붙여넣기.
+      승인된 JavaScript 출처: https://conellion.github.io/primalmorph
+      (로컬 테스트용 http://localhost:8000 를 함께 넣어도 됩니다.)
+   2) API : 프라이멀모프 Apps Script 웹앱 /exec 주소 (기존 크루 포털과 같은 주소)
+   ========================================================================== */
+window.GD_MY_CONFIG = {
+  API: '__API_URL__',
+  GOOGLE_CLIENT_ID: '',
+  SITE: 'https://conellion.github.io/primalmorph'
+};
