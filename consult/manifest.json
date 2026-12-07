@@ -1,14 +1,24 @@
 {
-  "name": "PRIMALMORPH 상담 · 문의",
+  "name": "PRIMAL MORPH · 상담",
   "short_name": "프라이멀모프 상담",
-  "description": "프라이멀모프 센터 상담·문의 — 케어·호텔링, 아카데미·클래스, 비바리움, 개체 건강 상담, 분양 문의.",
+  "description": "프라이멀모프 상담 — 분양상담 · 협업제안.",
   "lang": "ko",
   "start_url": "/primalmorph/consult/",
   "display": "standalone",
-  "theme_color": "#0B0B0B",
-  "background_color": "#FFFFFF",
+  "theme_color": "#14110D",
+  "background_color": "#FBF7EE",
   "icons": [
-    { "src": "/assets/crew-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "/assets/crew-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+    {
+      "src": "../assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
   ]
 }

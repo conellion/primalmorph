@@ -449,12 +449,12 @@
         '<div class="btn-row" style="margin-top:12px">' +
           '<button type="button" class="btn btn--sm" data-act="label">🏷️ Label</button>' +
           '<button type="button" class="btn btn--sm" data-act="edit">✏️ Edit</button>' +
-          '<a class="btn btn--sm btn--ghost" href="../consult/?care=1&amp;code=' + encodeURIComponent(g.linked_primalmorph_id || g.name) + '">Health · boarding</a>' +
+          '<a class="btn btn--sm btn--ghost" href="../consult/?care=1&amp;code=' + encodeURIComponent(g.linked_primalmorph_id || g.name) + '">분양 상담 · Acquisition</a>' +
         '</div>' +
         '<button type="button" class="sw' + (g.share_with_crew ? ' on' : '') + '" data-share="' + esc(g.gecko_id) + '" aria-pressed="' + (!!g.share_with_crew) + '" style="margin-top:12px">' +
-          '<span class="tr"></span>Share with crew (consult · boarding)</button>' +
+          '<span class="tr"></span>Share with crew</button>' +
         '<p class="tiny" style="margin-top:6px">' + (g.share_with_crew
-          ? 'The crew can see this specimen and its records for consult and boarding.'
+          ? 'The crew can see this specimen and its records.'
           : 'Private. The crew cannot see this specimen.') + '</p>' +
       '</div>';
 

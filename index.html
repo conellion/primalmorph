@@ -3,81 +3,84 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>PRIMALMORPH SEMINARIUM — Primalmorph Reptile</title>
-<meta name="description" content="Crested gecko phenotype research, lineage archive, and breeding. Primalmorph Reptile.">
+<title>PRIMAL MORPH · THE SEMINARIUM</title>
+<meta name="description" content="Primalmorph Reptile — Primal Morph, The seminarium.">
 <meta name="theme-color" content="#14110D">
-<meta property="og:title" content="PRIMALMORPH SEMINARIUM">
-<meta property="og:description" content="Phenotype research · Lineage archive · Breeding.">
+<meta property="og:title" content="PRIMAL MORPH · THE SEMINARIUM">
+<meta property="og:description" content="Primal Morph — The seminarium.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://conellion.github.io/primalmorph/assets/og-image.png">
 <link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="PRIMALMORPH">
+<meta name="apple-mobile-web-app-title" content="PRIMAL MORPH">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/seminarium.css">
 <style>
   .sem{max-width:1120px;margin:0 auto;padding:0 22px}
+
   /* ---------- header ---------- */
-  .sh{position:sticky;top:0;z-index:40;background:rgba(251,247,238,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  .sh-in{display:flex;align-items:center;gap:16px;height:66px;max-width:1120px;margin:0 auto;padding:0 22px}
-  .sh .lock{display:flex;align-items:baseline;gap:10px;min-width:0}
-  .sh .lock img{width:132px;height:auto}
-  .sh .tag{text-decoration:none;font-family:var(--font-display);font-size:10px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--lime-ink);white-space:nowrap}
-  .sh nav{display:flex;gap:18px;margin-left:auto;font-size:12.5px;font-weight:600;color:var(--gray-700)}
-  .sh nav a{border-bottom:1px solid transparent;padding-bottom:2px}
-  .sh nav a:hover{border-color:var(--lime);color:var(--ink)}
-  @media (max-width:720px){ .sh nav{display:none} .sh .lock img{width:112px} }
+  .sh{position:sticky;top:0;z-index:40;background:rgba(251,247,238,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .sh-in{display:flex;align-items:center;gap:16px;height:74px;max-width:1120px;margin:0 auto;padding:0 22px}
+  .sh .lock{display:block;min-width:0}
+  .sh .lock img{width:186px;height:auto}
+  .sh nav{display:flex;gap:26px;margin-left:auto;font-family:var(--font-display);font-size:11.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gray-700)}
+  .sh nav a{border-bottom:1px solid transparent;padding-bottom:3px;transition:border-color .2s ease,color .2s ease}
+  .sh nav a:hover{border-color:var(--moss);color:var(--ink)}
+  @media (max-width:760px){ .sh nav{display:none} .sh .lock img{width:158px} .sh-in{height:64px} }
 
-  /* ---------- hero ---------- */
-  .hero{padding:clamp(52px,8vw,96px) 0 clamp(30px,5vw,48px);border-bottom:1px solid var(--line)}
-  .hero .eyebrow{font-family:var(--font-display);font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--lime-ink);display:flex;align-items:center;gap:10px}
-  .hero .eyebrow::before{content:"";width:26px;height:1px;background:var(--lime);display:block}
-  .hero h1{font-size:clamp(40px,8.4vw,86px);line-height:.98;margin:22px 0 0;font-weight:600;letter-spacing:-.01em}
-  .hero h1 em{font-style:italic;color:var(--lime-deep);font-weight:500}
-  .hero .ko{margin-top:18px;font-family:var(--font-serif);font-size:clamp(15px,2.4vw,18px);font-weight:400;letter-spacing:.16em;color:var(--gray-700)}
-  .hero .lead{margin-top:22px;max-width:620px;font-size:15.5px;font-weight:400;line-height:1.95;color:var(--gray-900);word-break:keep-all}
-  .hero .lead b{font-weight:600;color:var(--ink)}
-  .hero .meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;font-family:var(--font-display);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gray-600)}
-  .hero .meta span{display:flex;align-items:center;gap:7px}
-  .hero .meta span::before{content:"";width:4px;height:4px;background:var(--lime);border-radius:50%}
+  /* ---------- hero : emblem only ---------- */
+  .hero{padding:clamp(44px,7.5vw,82px) 0 clamp(34px,5vw,56px);text-align:center}
+  .hero .emblem{width:clamp(168px,30vw,236px);height:auto;margin:0 auto}
+  .hero h1{
+    margin:clamp(20px,3.4vw,30px) 0 0;
+    font-family:var(--font-display);font-weight:600;
+    font-size:clamp(30px,6.4vw,54px);line-height:1;
+    letter-spacing:.20em;text-indent:.20em;color:var(--ink);
+  }
+  .hero .sub{
+    margin-top:14px;font-family:var(--font-display);font-size:clamp(9.5px,1.6vw,11.5px);
+    font-weight:600;letter-spacing:.46em;text-indent:.46em;text-transform:uppercase;color:var(--moss);
+  }
+  .hero .sem-rule{max-width:74px;margin:clamp(24px,4vw,34px) auto 0;border:0;border-top:1px solid var(--line);box-shadow:none}
 
-  /* ---------- index cards ---------- */
-  .idx{padding:clamp(38px,6vw,64px) 0 clamp(48px,7vw,80px)}
+  /* ---------- index ---------- */
+  .idx{padding:0 0 clamp(46px,7vw,78px)}
   .idx-h{display:flex;align-items:baseline;justify-content:space-between;gap:18px;border-bottom:1px solid var(--line);padding-bottom:12px}
-  .idx-h h2{font-family:var(--font-display);font-size:clamp(22px,3vw,28px);font-weight:600;margin:0}
-  .idx-h .no{font-family:var(--font-display);font-size:11px;letter-spacing:.3em;color:var(--gray-400)}
+  .idx-h h2{font-family:var(--font-display);font-size:clamp(18px,2.4vw,22px);font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin:0}
+  .idx-h .no{font-family:var(--font-display);font-size:10.5px;letter-spacing:.3em;color:var(--gray-400)}
   .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-left:1px solid var(--line);margin-top:0}
-  .card{display:flex;flex-direction:column;gap:10px;padding:30px 28px 26px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:transparent;transition:background .2s ease}
-  .card:hover{background:rgba(184,80,28,.045)}
-  .card .n{font-family:var(--font-display);font-size:11px;letter-spacing:.28em;color:var(--lime);text-transform:uppercase}
-  .card h3{margin:0;font-family:var(--font-serif);font-size:clamp(20px,2.6vw,24px);font-weight:600;letter-spacing:-.01em}
-  .card p{margin:0;font-size:13px;line-height:1.75;color:var(--gray-600);word-break:keep-all}
-  .card .go{margin-top:auto;padding-top:16px;display:flex;justify-content:space-between;align-items:center;font-family:var(--font-display);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink)}
+  .card{display:flex;flex-direction:column;gap:6px;padding:clamp(22px,3.4vw,30px) clamp(20px,3vw,28px);border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:transparent;transition:background .2s ease}
+  .card:hover{background:rgba(61,91,69,.05)}
+  .card .n{font-family:var(--font-display);font-size:10.5px;letter-spacing:.28em;color:var(--moss);text-transform:uppercase}
+  .card h3{margin:2px 0 0;font-family:var(--font-display);font-size:clamp(21px,2.8vw,26px);font-weight:600;letter-spacing:.02em}
+  .card .d{font-size:12px;line-height:1.6;color:var(--gray-600);letter-spacing:.02em}
+  .card .go{margin-top:16px;display:flex;justify-content:space-between;align-items:center;font-family:var(--font-display);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink)}
   .card .ar{transition:transform .2s ease}
   .card:hover .ar{transform:translateX(5px)}
   @media (max-width:720px){ .cards{grid-template-columns:1fr} }
 
   /* ---------- footer ---------- */
-  .sf{border-top:1px solid var(--line);background:var(--paper-soft);padding:34px 0 40px;margin-top:10px}
-  .sf .row{display:flex;flex-wrap:wrap;gap:26px 48px;justify-content:space-between}
+  .sf{border-top:1px solid var(--line);background:var(--paper-soft);padding:32px 0 38px}
+  .sf .row{display:flex;flex-wrap:wrap;gap:24px 48px;justify-content:space-between}
   .sf .biz{font-size:11.5px;line-height:1.9;color:var(--gray-600)}
   .sf .biz b{color:var(--ink);font-weight:600}
   .sf .links{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--gray-700)}
-  .sf .links a:hover{color:var(--lime-ink)}
-  .sf .fine{margin-top:22px;font-family:var(--font-display);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gray-400)}
+  .sf .links a:hover{color:var(--moss)}
+  .sf .fine{margin-top:20px;font-family:var(--font-display);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gray-400)}
 </style>
 </head>
 <body>
 
 <header class="sh">
   <div class="sh-in">
-    <a class="lock" href="./" aria-label="PRIMALMORPH SEMINARIUM">
-      <img src="assets/pm_black_t.png" alt="PRIMALMORPH">
-      <span class="tag">Seminarium</span>
+    <a class="lock" href="./" aria-label="PRIMAL MORPH · THE SEMINARIUM">
+      <img src="assets/pm_black_t.png" alt="PRIMAL MORPH · THE SEMINARIUM">
     </a>
     <nav>
       <a href="./consult/">Consult</a>
@@ -91,20 +94,10 @@
 <main>
   <section class="hero">
     <div class="sem">
-      <p class="eyebrow">Primalmorph Reptile · Est. 2023</p>
-      <h1>PRIMAL<br><em>MORPH</em></h1>
-      <p class="ko">Crested Gecko · Phenotype &amp; Lineage</p>
-      <p class="lead">
-        Phenotype, lineage, and the next generation.
-        <b>Lilly White</b> and normal lines, <b>BOBA</b> bloodlines, Super Dalmatian studies —
-        a small archive kept by Primalmorph Reptile.
-      </p>
-      <div class="meta">
-        <span>Phenotype Research</span>
-        <span>Lineage Archive</span>
-        <span>Breeding</span>
-        <span>Naturalistic Vivarium</span>
-      </div>
+      <img class="emblem" src="assets/emblem.svg" alt="Primal Morph emblem">
+      <h1>PRIMAL MORPH</h1>
+      <p class="sub">The seminarium</p>
+      <hr class="sem-rule">
     </div>
   </section>
 
@@ -116,28 +109,28 @@
       </div>
       <div class="cards">
         <a class="card" href="./consult/">
-          <span class="n">Consult · Inquiry</span>
+          <span class="n">01 · Consult</span>
           <h3>Consult</h3>
-          <p>Specimens, lineage files, husbandry, and Seminarium programs.</p>
-          <span class="go">Open consult <span class="ar" aria-hidden="true">→</span></span>
+          <span class="d">분양상담 · 협업제안</span>
+          <span class="go">Open <span class="ar" aria-hidden="true">→</span></span>
         </a>
         <a class="card" href="./g/">
-          <span class="n">Specimen Archive</span>
+          <span class="n">02 · Archive</span>
           <h3>Specimen Archive</h3>
-          <p>Specimen record, lineage, and parents — by label QR.</p>
-          <span class="go">View specimen <span class="ar" aria-hidden="true">→</span></span>
+          <span class="d">Record · lineage</span>
+          <span class="go">Open <span class="ar" aria-hidden="true">→</span></span>
         </a>
         <a class="card" href="./my/">
-          <span class="n">My Collection</span>
+          <span class="n">03 · Collection</span>
           <h3>My Collection</h3>
-          <p>Feeding, weight, shed, and clutch records. Linked or private.</p>
-          <span class="go">Open collection <span class="ar" aria-hidden="true">→</span></span>
+          <span class="d">Husbandry log</span>
+          <span class="go">Open <span class="ar" aria-hidden="true">→</span></span>
         </a>
         <a class="card" href="./crew/">
-          <span class="n">Crew Portal</span>
+          <span class="n">04 · Crew</span>
           <h3>Crew Portal</h3>
-          <p>Specimens, husbandry, contracts, reports, labels. Approved crew.</p>
-          <span class="go">Crew sign in <span class="ar" aria-hidden="true">→</span></span>
+          <span class="d">Approved crew</span>
+          <span class="go">Open <span class="ar" aria-hidden="true">→</span></span>
         </a>
       </div>
     </div>
@@ -158,7 +151,7 @@
         <a href="./my/privacy.html">Privacy</a>
       </div>
     </div>
-    <div class="fine">© <span id="year">2026</span> PRIMALMORPH · SEMINARIUM</div>
+    <div class="fine">© <span id="year">2026</span> PRIMAL MORPH · THE SEMINARIUM</div>
   </div>
 </footer>
 

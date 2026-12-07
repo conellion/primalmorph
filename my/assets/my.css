@@ -37,7 +37,7 @@ input,textarea,select{font:inherit}
 }
 .my-head .wrap{display:flex;align-items:center;gap:10px;min-height:58px}
 .brand{display:flex;align-items:center;gap:9px;min-width:0}
-.brand img.gk{height:30px;width:auto}
+.brand img.gk{height:27px;width:auto}
 .brand .div{width:1px;height:22px;background:rgba(255,255,255,.25)}
 .brand img.pk{height:15px;width:auto}
 .brand .t{font-family:var(--font-display);font-size:10px;font-weight:900;letter-spacing:.12em;color:#0B0B0B;background:var(--lime);border-radius:999px;padding:3px 7px;line-height:1;white-space:nowrap}
@@ -51,7 +51,7 @@ input,textarea,select{font:inherit}
 
 @media (max-width:540px){
   .my-head .wrap{gap:8px}
-  .brand img.gk{height:26px}
+  .brand img.gk{height:23px}
   .head-link{display:none}
   .brand .t{display:none}
   .brand .div{display:none}

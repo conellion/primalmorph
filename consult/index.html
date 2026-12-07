@@ -3,17 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Consult | PRIMALMORPH SEMINARIUM</title>
-<meta name="description" content="Specimens, lineage research, vivarium, health consult, and Seminarium programs. PRIMALMORPH SEMINARIUM.">
-<meta name="theme-color" content="#0B0B0B">
+<title>Consult | PRIMAL MORPH · THE SEMINARIUM</title>
+<meta name="description" content="분양상담 · 협업제안. PRIMAL MORPH · THE SEMINARIUM.">
+<meta name="theme-color" content="#14110D">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="PRIMALMORPH">
-<meta property="og:title" content="Consult | PRIMALMORPH SEMINARIUM">
-<meta property="og:description" content="Specimens, lineage, vivarium, health, and Seminarium programs.">
+<meta property="og:title" content="Consult | PRIMAL MORPH · THE SEMINARIUM">
+<meta property="og:description" content="분양상담 · 협업제안.">
 <!-- 전화 상담 번호: 현재 은석님 번호(010-8103-6240) 사용 중 — 대표번호 개통 후 변경 가능 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -148,6 +149,29 @@
   .choice--call .choice-meta{border-top-color:rgba(255,255,255,0.26);color:#FBF7EE}
   .choice--call .choice-meta .arrow{color:#FBF7EE}
   .choice--call:hover{border-color:var(--black);transform:translateY(-3px)}
+
+  /* ---------- 상담 유형 카드 (분양상담 / 협업제안) ---------- */
+  .choice--type{
+    text-align:left;cursor:pointer;background:var(--black-soft);
+    border-color:rgba(255,255,255,.20);
+  }
+  .choice--type h2{
+    font-family:var(--font-display);font-size:clamp(27px,4.6vw,40px);
+    font-weight:600;letter-spacing:.03em;color:#fff;line-height:1.15;
+  }
+  .choice--type .choice-meta{border-top-color:rgba(255,255,255,.16);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+  .choice--type.is-active{background:var(--lime);border-color:var(--lime)}
+  .choice--type.is-active h2{color:#FBF7EE}
+  .choice--type.is-active .choice-kicker{color:rgba(255,255,255,.78)}
+  .choice--type.is-active .choice-meta{border-top-color:rgba(255,255,255,.30);color:#FBF7EE}
+  .choice--type.is-active .choice-meta .arrow{color:#FBF7EE}
+  .choice--type.is-active:hover{border-color:var(--black)}
+
+  .hero h1{font-size:clamp(40px,7.2vw,64px);margin-bottom:clamp(24px,4vw,36px)}
+  .hero-call{margin-top:20px;font-family:var(--font-display);font-size:11.5px;font-weight:600;
+    letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.62)}
+  .hero-call a{border-bottom:1px solid rgba(255,255,255,.28);padding-bottom:2px}
+  .hero-call a:hover{color:#fff;border-color:var(--lime)}
 
   /* ---------- form ---------- */
   .form-section{background:var(--paper);padding:clamp(36px,5.5vw,66px) 0 clamp(48px,7vw,84px)}
@@ -470,7 +494,7 @@
     .wrap{padding:0 17px}
     .chip label{padding:12px 14px;font-size:12.5px}
     .hero h1{font-size:29px}
-    .brand img{width:78px}
+    .brand img{width:142px}
   }
   @media (prefers-reduced-motion:reduce){
     *{transition:none !important;animation:none !important;scroll-behavior:auto !important}
@@ -480,30 +504,26 @@
   .head-inner{min-height:92px}
   .brand{gap:14px}
   .brand .divider{width:1px;height:40px;flex:0 0 1px;background:var(--line)}
-  .brand .gk{width:70px;height:auto}
+  .brand .gk{width:168px;height:auto}
   .brand .pk{width:86px;height:auto;display:block}
   .brand .pt{display:flex;flex-direction:column;gap:5px;min-width:0}
   .brand .in{font-size:9.5px;letter-spacing:.11em;color:var(--gray-600);line-height:1.2;white-space:nowrap}
   .brand .in b{color:var(--lime-ink);font-weight:900;letter-spacing:.18em;margin-right:5px}
   @media(max-width:420px){
     .head-inner{min-height:82px}
-    .brand .gk{width:60px}
+    .brand .gk{width:140px}
     .brand .pk{width:72px}
     .brand .in{font-size:8.5px;letter-spacing:.08em}
   }
 </style>
-<link rel="stylesheet" href="/primalmorph/assets/seminarium.css">
+<link rel="stylesheet" href="../assets/seminarium.css">
 </head>
 <body id="top">
 
 <header class="site-head">
   <div class="wrap head-inner">
-    <a class="brand" href="#top" aria-label="PRIMALMORPH SEMINARIUM">
-      <img class="gk" src="../assets/pm_black_t.png" alt="PRIMALMORPH" width="120">
-      <span class="divider"></span>
-      <span class="pt">
-        <span class="in"><b>SEMINARIUM</b></span>
-      </span>
+    <a class="brand" href="#top" aria-label="PRIMAL MORPH · THE SEMINARIUM">
+      <img class="gk" src="../assets/pm_black_t.png" alt="PRIMAL MORPH · THE SEMINARIUM" width="168">
     </a>
     <div class="head-actions">
       <a class="head-link" href="https://www.instagram.com/primalmorphreptile/" target="_blank" rel="noopener">Instagram <span>↗</span></a>
@@ -517,36 +537,25 @@
 </header>
 
 <main>
-  <section class="hero">
+  <section class="hero" id="top">
     <div class="wrap">
       <p class="hero-eyebrow">Seminarium · Consult</p>
-      <h1>Lineage, kept in records.<br><em>Consult</em> the Seminarium.</h1>
-      <p class="slogan"><span>PRIMALMORPH · SEMINARIUM</span><span class="dot" aria-hidden="true">·</span><span class="ko">Phenotype · Lineage · Breeding</span></p>
-      <p class="lead">Specimens, lineage files, husbandry, and Seminarium programs. Choose a line below.</p>
+      <h1><em>Consult.</em></h1>
 
-      <ul class="hero-svc" aria-label="Consult lines">
-        <li><span class="n">01</span><b>Sales · Specimen</b><span class="d">Available · lineage · photos · matching</span></li>
-        <li><span class="n">02</span><b>Lineage · Phenotype</b><span class="d">BOBA · Lilly White · Super Dalmatian</span></li>
-        <li><span class="n">03</span><b>Vivarium · Terracing</b><span class="d">Naturalistic setting · moss · care</span></li>
-        <li><span class="n">04</span><b>Health Consult</b><span class="d">Condition · shed · feeding · environment</span></li>
-        <li><span class="n">05</span><b>Seminarium Programs</b><span class="d">Breeding class · study · guest lecture</span></li>
-      </ul>
-
-      <div class="choices" role="group" aria-label="Consult method">
-        <a class="choice choice--call" href="tel:01081036240" aria-label="Call 010-8103-6240">
-          <span class="choice-kicker">Call · Direct</span>
-          <h2>Call</h2>
-          <p>Speak to the Seminarium.</p>
-          <span class="choice-meta">010-8103-6240 <span class="arrow" aria-hidden="true">→</span></span>
-        </a>
-
-        <a class="choice choice--form" href="#consult-form" id="gotoForm">
-          <span class="choice-kicker">Inquiry · Form</span>
-          <h2>Send an inquiry</h2>
-          <p>Choose a line and leave your contact.</p>
-          <span class="choice-meta">1 min <span style="color:#3A3A3A">/</span> Form <span class="arrow" aria-hidden="true">→</span></span>
-        </a>
+      <div class="choices" role="group" aria-label="상담 유형">
+        <button class="choice choice--type is-active" type="button" data-type="분양상담" aria-pressed="true">
+          <span class="choice-kicker">01 · Acquisition</span>
+          <h2>분양상담</h2>
+          <span class="choice-meta">Select <span class="arrow" aria-hidden="true">→</span></span>
+        </button>
+        <button class="choice choice--type" type="button" data-type="협업제안" aria-pressed="false">
+          <span class="choice-kicker">02 · Collaboration</span>
+          <h2>협업제안</h2>
+          <span class="choice-meta">Select <span class="arrow" aria-hidden="true">→</span></span>
+        </button>
       </div>
+
+      <p class="hero-call"><a href="tel:01081036240">Call 010-8103-6240 <span aria-hidden="true">↗</span></a></p>
     </div>
   </section>
 
@@ -558,7 +567,6 @@
             <h2>Inquiry</h2>
             <span class="reqnote"><b>*</b> Required</span>
           </div>
-          <p class="sub">Choose a line and leave your contact.</p>
         </div>
 
         <form id="consultForm"
@@ -567,18 +575,14 @@
               target="gform_target"
               novalidate>
 
-          <!-- 1. 원하시는 서비스 / checkboxes / entry.6f1e510d -->
+          <!-- 1. 상담 유형 / 분양상담 · 협업제안 / entry.7b68eeb5 -->
           <div class="field">
-            <div class="field-label" id="svc-label">Line <span class="req" aria-hidden="true">*</span><span class="opt">Multiple</span></div>
+            <div class="field-label" id="svc-label">Type <span class="req" aria-hidden="true">*</span></div>
             <div class="chips" role="group" aria-labelledby="svc-label">
-              <span class="chip"><input type="checkbox" id="svc1" name="entry.6f1e510d" value="분양 · 개체 상담" data-svc><label for="svc1">Specimen</label></span>
-              <span class="chip"><input type="checkbox" id="svc2" name="entry.6f1e510d" value="혈통 · 페노타입 리서치" data-svc><label for="svc2">Lineage</label></span>
-              <span class="chip"><input type="checkbox" id="svc3" name="entry.6f1e510d" value="비바리움 · 테라스케이핑" data-svc><label for="svc3">Vivarium</label></span>
-              <span class="chip"><input type="checkbox" id="svc4" name="entry.6f1e510d" value="세미나리움 프로그램" data-svc><label for="svc4">Programs</label></span>
-              <span class="chip"><input type="checkbox" id="svc5" name="entry.6f1e510d" value="파충류 건강" data-svc><label for="svc5">Health</label></span>
-              <span class="chip"><input type="checkbox" id="svc6" name="entry.6f1e510d" value="파충류 입양" data-svc><label for="svc6">Crested Gecko</label></span>
+              <span class="chip"><input type="checkbox" id="svc1" name="entry.7b68eeb5" value="분양상담" data-svc><label for="svc1">분양상담 · Acquisition</label></span>
+              <span class="chip"><input type="checkbox" id="svc2" name="entry.7b68eeb5" value="협업제안" data-svc><label for="svc2">협업제안 · Collaboration</label></span>
             </div>
-            <p class="field-error" id="err-svc" role="alert">Choose at least one line.</p>
+            <p class="field-error" id="err-svc" role="alert">Choose one.</p>
           </div>
 
           <!-- 2. 성함 / short text / entry.798f2352 -->
@@ -606,17 +610,15 @@
           <div class="field">
             <label class="field-label" for="pets">Collection <span class="opt">Optional</span></label>
             <input type="text" id="pets" name="entry.617f3208" placeholder="Crested gecko / Super Dalmatian / 4" maxlength="120">
-            <p class="hint">Species · morph · count.</p>
           </div>
 
           <!-- 6. 개체 추천을 위한 조건(선택) — 폼 필드로 직접 전송하지 않고 '상담 및 문의 내용'에 합쳐 전송 -->
-          <div class="field">
+          <div class="field" id="prefField">
             <div class="pref-panel">
               <div class="pref-head">
                 <span class="pref-badge">PICK</span>
-                <p class="pref-title">For a recommendation <span class="opt">Optional</span></p>
+                <p class="pref-title">Preferences <span class="opt">Optional</span></p>
               </div>
-              <p class="pref-lead">One per row. Tap again to clear.</p>
 
               <div class="pref-row" role="group" aria-labelledby="pref-exp-label">
                 <span class="pref-label" id="pref-exp-label">Experience</span>
@@ -710,7 +712,7 @@
         </div>
         <h2>Inquiry received.</h2>
         <p id="successText">We will reply in order.</p>
-        <p class="success-tag">PRIMALMORPH · Create New Pet</p>
+        <p class="success-tag">PRIMAL MORPH · THE SEMINARIUM</p>
         <div class="success-actions">
           <a class="btn-ghost btn-ghost--solid" href="tel:01081036240">Call</a>
           <button type="button" class="btn-ghost" id="resetBtn">Write again</button>
@@ -837,7 +839,7 @@
             <a class="btn-ghost btn-ghost--solid" href="tel:01081036240">Call</a>
             <button type="button" class="btn-ghost" id="pickAgainBtn">Choose again</button>
           </div>
-          <p class="tagline">PRIMALMORPH · Create New Pet</p>
+          <p class="tagline">PRIMAL MORPH · THE SEMINARIUM</p>
         </div>
       </div>
     </div>
@@ -846,7 +848,7 @@
     <form id="pickForm" hidden
           action="https://docs.google.com/forms/d/e/1FAIpQLSeEsYW73w-2H2BemS34a2d4Omggm1OD-PmI3K9koYZsGqWJKQ/formResponse"
           method="POST" target="gform_target">
-      <input type="hidden" name="entry.6f1e510d" value="파충류 입양">
+      <input type="hidden" name="entry.7b68eeb5" value="분양상담">
       <input type="hidden" name="entry.798f2352" value="">
       <input type="hidden" name="entry.725ec097" value="">
       <input type="hidden" name="entry.24d45b56" value="">
@@ -966,7 +968,7 @@
             <a class="btn-ghost btn-ghost--solid" href="tel:01081036240">Call</a>
             <button type="button" class="btn-ghost" id="pkAgainBtn">Choose again</button>
           </div>
-          <p class="tagline">PRIMALMORPH · Create New Pet</p>
+          <p class="tagline">PRIMAL MORPH · THE SEMINARIUM</p>
         </div>
       </div>
     </div>
@@ -975,7 +977,7 @@
     <form id="pkForm" hidden
           action="https://docs.google.com/forms/d/e/1FAIpQLSeEsYW73w-2H2BemS34a2d4Omggm1OD-PmI3K9koYZsGqWJKQ/formResponse"
           method="POST" target="gform_target">
-      <input type="hidden" name="entry.6f1e510d" value="케어 · 호텔링">
+      <input type="hidden" name="entry.7b68eeb5" value="분양상담">
       <input type="hidden" name="entry.798f2352" value="">
       <input type="hidden" name="entry.725ec097" value="">
       <input type="hidden" name="entry.24d45b56" value="">
@@ -990,8 +992,8 @@
   <div class="wrap">
     <div class="foot-top">
       <div class="foot-brand">
-        <img src="../assets/pm_white_t.png" alt="PRIMALMORPH" width="120" height="83">
-        <p class="foot-slogan">Create New Pet</p>
+        <img src="../assets/pm_white_t.png" alt="PRIMAL MORPH · THE SEMINARIUM" width="156">
+        <p class="foot-slogan">The seminarium</p>
         <p class="foot-desc">A small island for reptiles · lifestyle &amp; vivarium</p>
       </div>
       <nav class="foot-links" aria-label="Channels">
@@ -1024,7 +1026,6 @@
   var submitBtn   = document.getElementById("submitBtn");
   var submitLabel = document.getElementById("submitLabel");
   var resetBtn    = document.getElementById("resetBtn");
-  var gotoForm    = document.getElementById("gotoForm");
 
   var svcInputs = Array.prototype.slice.call(form.querySelectorAll("[data-svc]"));
   var nameEl   = document.getElementById("name");
@@ -1035,6 +1036,8 @@
   var consentBox = document.getElementById("consentBox");
   var prefInputs  = Array.prototype.slice.call(form.querySelectorAll("[data-pref]"));
   var prefSummary = document.getElementById("prefSummary");
+  var prefField   = document.getElementById("prefField");
+  var typeCards   = Array.prototype.slice.call(document.querySelectorAll("[data-type]"));
   var PREF_ORDER  = ["경험", "모프", "예산", "성별", "크기"];
   var submitting = false;
 
@@ -1147,9 +1150,44 @@
   clearOnInput(phoneEl, "phone");
   clearOnInput(emailEl, "email");
   clearOnInput(msgEl, "message");
+  /* 상담 유형은 하나만 — 분양상담 / 협업제안 */
+  function currentType() {
+    var on = svcInputs.filter(function (i) { return i.checked; })[0];
+    return on ? on.value : "";
+  }
+  function syncTypeUI() {
+    var t = currentType();
+    typeCards.forEach(function (b) {
+      var on = b.getAttribute("data-type") === t;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    if (prefField) prefField.hidden = (t !== "분양상담");
+    if (t !== "분양상담") {
+      prefInputs.forEach(function (i) { i.checked = false; });
+      syncPrefSummary();
+    }
+  }
   svcInputs.forEach(function (i) {
     i.addEventListener("change", function () {
+      if (i.checked) {
+        svcInputs.forEach(function (o) { if (o !== i) o.checked = false; });
+      }
       if (svcInputs.some(function (c) { return c.checked; })) setError("svc", false);
+      syncTypeUI();
+    });
+  });
+  typeCards.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var t = b.getAttribute("data-type");
+      svcInputs.forEach(function (o) { o.checked = (o.value === t); });
+      setError("svc", false);
+      syncTypeUI();
+      formCard.scrollIntoView({ behavior: "smooth", block: "start" });
+      window.setTimeout(function () {
+        var f = document.getElementById("name");
+        if (f) { try { f.focus({ preventScroll: true }); } catch (e) {} }
+      }, 480);
     });
   });
   agreeEl.addEventListener("change", function () {
@@ -1217,6 +1255,7 @@
     [nameEl, phoneEl, emailEl, msgEl].forEach(function (el) { el.removeAttribute("aria-invalid"); });
     consentBox.classList.remove("is-invalid");
     syncPrefSummary();
+    syncTypeUI();
     successView.hidden = true;
     formCard.hidden = false;
     submitting = false;
@@ -1225,15 +1264,11 @@
     window.setTimeout(function () { nameEl.focus({ preventScroll: true }); }, 420);
   });
 
-  gotoForm.addEventListener("click", function (e) {
-    e.preventDefault();
-    formCard.scrollIntoView({ behavior: "smooth", block: "start" });
-    window.setTimeout(function () {
-      var first = svcInputs[0] && svcInputs[0].parentNode.querySelector("label");
-      if (first) { try { first.focus({ preventScroll: true }); } catch (e2) { first.focus(); } }
-    }, 500);
-    if (history.replaceState) history.replaceState(null, "", "#consult-form");
-  });
+  /* 기본 선택: 분양상담 */
+  if (!currentType()) {
+    svcInputs.forEach(function (o) { o.checked = (o.value === "분양상담"); });
+  }
+  syncTypeUI();
 
   var y = document.getElementById("year");
   if (y) y.textContent = String(new Date().getFullYear());
@@ -2073,8 +2108,7 @@ window.gdClientResponse = function (payload) {
     el.checked = true;
     try { el.dispatchEvent(new Event("change", { bubbles: true })); } catch (e) {}
   }
-  check("svc5");                 /* 개체 건강 상담 */
-  if (signals) check("svc1");    /* 케어 · 호텔링 */
+  check("svc1");                 /* 분양상담 */
 
   var pets = document.getElementById("pets");
   if (pets && (code || name)) pets.value = [code, name].filter(Boolean).join(" / ").slice(0, 120);

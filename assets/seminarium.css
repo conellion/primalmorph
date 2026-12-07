@@ -1,9 +1,9 @@
 /* ==========================================================================
    PRIMALMORPH SEMINARIUM — shared skin
    지은석 · 프라이멀모프렙타일 (개인 사업)
-   잉크빛 흑갈색 · 파치먼트 종이 · 엠버(구운 오렌지) · 세리프
+   잉크빛 흑갈색 · 파치먼트 종이 · 보태니컬 그린 · 엠버(구운 오렌지) · 세리프
    ========================================================================== */
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Serif+KR:wght@300;400;500;600;700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Noto+Serif+KR:wght@300;400;500;600;700;900&display=swap');
 
 :root{
   --black:#14110D;
@@ -23,6 +23,9 @@
   --lime:#B8501C;          /* 엠버 — 구운 오렌지 (TRIARK 라인) */
   --lime-deep:#8C3A12;
   --lime-ink:#7C3110;
+  --moss:#3D5B45;          /* 보태니컬 그린 — 로고 잎 · 보조 액센트 */
+  --moss-deep:#22362A;
+  --moss-soft:#7C957E;
   --red:#A93A28;
   --amber:#B07414;
   --blue:#3C5670;
@@ -66,4 +69,7 @@ h1,h2,.gate h1,.g-code,.hero h1,.pick-hero h1,.brand .name{
 
 a:focus-visible,button:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
 
-::selection{background:rgba(184,80,28,.22)}
+::selection{background:rgba(184,80,28,.18)}
+
+/* 브랜드 마크 — 페이지 공통 헤더용 */
+.brand-mark{width:1.6em;height:1.6em;flex:none}
