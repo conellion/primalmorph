@@ -6,8 +6,8 @@
   "start_url": "/primalmorph/",
   "scope": "/primalmorph/",
   "display": "standalone",
-  "theme_color": "#14110D",
-  "background_color": "#14110D",
+  "theme_color": "#15221A",
+  "background_color": "#15221A",
   "icons": [
     {
       "src": "assets/icon-192.png",

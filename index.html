@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PRIMAL MORPH · THE SEMINARIUM</title>
 <meta name="description" content="Primalmorph Reptile — Primal Morph, The seminarium.">
-<meta name="theme-color" content="#14110D">
+<meta name="theme-color" content="#15221A">
 <meta property="og:title" content="PRIMAL MORPH · THE SEMINARIUM">
 <meta property="og:description" content="Primal Morph — The seminarium.">
 <meta property="og:type" content="website">
@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/seminarium.css?v=3">
+<link rel="stylesheet" href="assets/seminarium.css?v=4">
 <style>
   .sem{max-width:1120px;margin:0 auto;padding:0 22px}
 
@@ -28,51 +28,54 @@
   .sh{position:sticky;top:0;z-index:40;background:rgba(251,247,238,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
   .sh-in{display:flex;align-items:center;gap:16px;height:74px;max-width:1120px;margin:0 auto;padding:0 22px}
   .sh .lock{display:block;min-width:0}
-  .sh .lock img{width:186px;height:auto}
+  .sh .lock img{width:208px;height:auto}
   .sh nav{display:flex;gap:26px;margin-left:auto;font-family:var(--font-display);font-size:11.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gray-700)}
   .sh nav a{border-bottom:1px solid transparent;padding-bottom:3px;transition:border-color .2s ease,color .2s ease}
   .sh nav a:hover{border-color:var(--moss);color:var(--ink)}
   @media (max-width:760px){ .sh nav{display:none} .sh .lock img{width:158px} .sh-in{height:64px} }
 
   /* ---------- hero : emblem only ---------- */
-  .hero{padding:clamp(44px,7.5vw,82px) 0 clamp(34px,5vw,56px);text-align:center}
-  .hero .emblem{width:clamp(168px,30vw,236px);height:auto;margin:0 auto}
+  .hero{padding:clamp(40px,6.4vw,76px) 0 clamp(34px,5vw,54px);text-align:center;
+    background:linear-gradient(180deg, rgba(124,149,126,.16), rgba(124,149,126,.05) 55%, rgba(124,149,126,0));
+    border-bottom:1px solid var(--line)}
+  .hero .emblem{width:clamp(186px,30vw,272px);height:auto;margin:0 auto}
   .hero h1{
-    margin:clamp(20px,3.4vw,30px) 0 0;
+    margin:clamp(14px,2.2vw,20px) 0 0;
     font-family:var(--font-display);font-weight:600;
     font-size:clamp(30px,6.4vw,54px);line-height:1;
     letter-spacing:.20em;text-indent:.20em;color:var(--ink);
   }
   .hero .sub{
-    margin-top:14px;font-family:var(--font-display);font-size:clamp(9.5px,1.6vw,11.5px);
+    margin-top:11px;font-family:var(--font-display);font-size:clamp(9.5px,1.6vw,11.5px);
     font-weight:600;letter-spacing:.46em;text-indent:.46em;text-transform:uppercase;color:var(--moss);
   }
-  .hero .sem-rule{max-width:74px;margin:clamp(24px,4vw,34px) auto 0;border:0;border-top:1px solid var(--line);box-shadow:none}
+  .hero .sem-rule{max-width:74px;margin:clamp(22px,3.4vw,30px) auto 0;border:0;border-top:1px solid var(--line);box-shadow:none}
 
   /* ---------- index ---------- */
-  .idx{padding:0 0 clamp(46px,7vw,78px)}
+  .idx{padding:clamp(30px,4.4vw,48px) 0 clamp(46px,7vw,78px)}
   .idx-h{display:flex;align-items:baseline;justify-content:space-between;gap:18px;border-bottom:1px solid var(--line);padding-bottom:12px}
-  .idx-h h2{font-family:var(--font-display);font-size:clamp(18px,2.4vw,22px);font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin:0}
+  .idx-h h2{font-family:var(--font-display);font-size:clamp(18px,2.4vw,22px);font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin:0;color:var(--moss-deep)}
   .idx-h .no{font-family:var(--font-display);font-size:10.5px;letter-spacing:.3em;color:var(--gray-400)}
   .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-left:1px solid var(--line);margin-top:0}
   .card{display:flex;flex-direction:column;gap:6px;padding:clamp(22px,3.4vw,30px) clamp(20px,3vw,28px);border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:transparent;transition:background .2s ease}
-  .card:hover{background:rgba(61,91,69,.05)}
-  .card .n{font-family:var(--font-display);font-size:10.5px;letter-spacing:.28em;color:var(--moss);text-transform:uppercase}
+  .card:hover{background:rgba(61,91,69,.07)}
+  .card .n{font-family:var(--font-display);font-size:10.5px;letter-spacing:.28em;color:var(--lime);text-transform:uppercase}
   .card h3{margin:2px 0 0;font-family:var(--font-display);font-size:clamp(21px,2.8vw,26px);font-weight:600;letter-spacing:.02em}
   .card .d{font-size:12px;line-height:1.6;color:var(--gray-600);letter-spacing:.02em}
-  .card .go{margin-top:16px;display:flex;justify-content:space-between;align-items:center;font-family:var(--font-display);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink)}
+  .card .go{margin-top:16px;display:flex;justify-content:space-between;align-items:center;font-family:var(--font-display);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--moss-deep)}
+  .card .ar{color:var(--lime)}
   .card .ar{transition:transform .2s ease}
   .card:hover .ar{transform:translateX(5px)}
   @media (max-width:720px){ .cards{grid-template-columns:1fr} }
 
   /* ---------- footer ---------- */
-  .sf{border-top:1px solid var(--line);background:var(--paper-soft);padding:32px 0 38px}
+  .sf{background:var(--moss-deep);color:rgba(251,247,238,.78);padding:34px 0 40px}
   .sf .row{display:flex;flex-wrap:wrap;gap:24px 48px;justify-content:space-between}
-  .sf .biz{font-size:11.5px;line-height:1.9;color:var(--gray-600)}
-  .sf .biz b{color:var(--ink);font-weight:600}
-  .sf .links{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--gray-700)}
-  .sf .links a:hover{color:var(--moss)}
-  .sf .fine{margin-top:20px;font-family:var(--font-display);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gray-400)}
+  .sf .biz{font-size:11.5px;line-height:1.9;color:rgba(251,247,238,.62)}
+  .sf .biz b{color:var(--paper);font-weight:600}
+  .sf .links{display:flex;flex-direction:column;gap:6px;font-size:12px;color:rgba(251,247,238,.82)}
+  .sf .links a:hover{color:var(--moss-soft)}
+  .sf .fine{margin-top:20px;font-family:var(--font-display);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(251,247,238,.42)}
 </style>
 </head>
 <body>

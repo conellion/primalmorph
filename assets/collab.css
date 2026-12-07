@@ -153,7 +153,7 @@ button{font:inherit;color:inherit}
 .foot-top{display:flex;flex-wrap:wrap;gap:30px 48px;justify-content:space-between;align-items:flex-start}
 .foot-brand{display:flex;flex-direction:column;gap:14px}
 .foot-brand .lock{display:flex;align-items:center;gap:12px}
-.foot-brand .lock img.gk{width:150px;height:auto}
+.foot-brand .lock img.gk{width:186px;height:auto}
 .foot-brand .lock .div{width:1px;height:30px;background:#2A2A2A}
 .foot-brand .lock img.pk{width:90px;height:auto}
 .foot-brand .in{font-size:10px;letter-spacing:.12em;color:var(--gray-400)}
