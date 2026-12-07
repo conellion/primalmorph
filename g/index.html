@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>개체 프로필 | PRIMALMORPH SEMINARIUM</title>
-<meta name="description" content="프라이멀모프 개체 프로필 — 모프·혈통·사육 수첩·QR 라벨. QR로 바로 확인하세요.">
+<title>Specimen Profile | PRIMALMORPH SEMINARIUM</title>
+<meta name="description" content="Specimen record, lineage, care log, and QR label. PRIMALMORPH SEMINARIUM.">
 <meta name="theme-color" content="#0B0B0B">
 <meta name="robots" content="noindex,follow">
 <link rel="manifest" href="../manifest.json">
@@ -12,7 +12,7 @@
 <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="프라이멀모프">
+<meta name="apple-mobile-web-app-title" content="PRIMALMORPH">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
@@ -237,11 +237,11 @@
 
 <header class="site-head">
   <div class="wrap head-inner">
-    <a class="brand" href="../" aria-label="프라이멀모프 PRIMALMORPH in 프라이멀모프 세미나리움">
-      <img class="gk" src="../assets/pm_black_t.png" alt="PRIMALMORPH 프라이멀모프" width="76">
+    <a class="brand" href="../" aria-label="PRIMALMORPH SEMINARIUM">
+      <img class="gk" src="../assets/pm_black_t.png" alt="PRIMALMORPH" width="76">
       <span class="divider" aria-hidden="true"></span>
       <span class="pt">
-        <span class="in"><b>IN</b> 프라이멀모프 세미나리움</span>
+        <span class="in"><b>IN</b> SEMINARIUM</span>
       </span>
     </a>
     <a class="head-tel" href="tel:01081036240" style="margin-left:auto">
@@ -251,11 +251,11 @@
   </div>
 </header>
 
-<a class="my-bar" href="../my/" aria-label="내 개체함에서 관리하기">
+<a class="my-bar" href="../my/" aria-label="Manage in My Collection">
   <div class="wrap">
     <span class="ic">🦎</span>
-    <span class="t">내 개체함에서 관리하기<span>사육 기록 · 메이팅·산란 · 3종 라벨 · 크루 공유</span></span>
-    <span class="ar">열기 →</span>
+    <span class="t">Manage in My Collection<span>Care log · mating · clutch · labels · crew share</span></span>
+    <span class="ar">Open →</span>
   </div>
 </a>
 
@@ -267,11 +267,11 @@
 
   <div id="notfound" class="g-state" hidden>
     <div class="ic">🔍</div>
-    <h1>개체를 찾을 수 없습니다</h1>
-    <p id="nfText">QR 코드에 담긴 개체 코드를 확인해 주세요. 라벨이 오래되었다면 프라이멀모프로 문의해 주시면 최신 코드를 안내드립니다.</p>
+    <h1>Specimen not found</h1>
+    <p id="nfText">Check the code on the label. If the label is old, contact the Seminarium for the current code.</p>
     <div class="acts">
-      <a class="g-btn g-btn--primary" style="width:auto;padding:12px 18px" href="../consult/">상담 문의하기</a>
-      <a class="g-btn g-btn--ghost" style="width:auto;padding:12px 18px" href="register/">내 개체 등록</a>
+      <a class="g-btn g-btn--primary" style="width:auto;padding:12px 18px" href="../consult/">Consult</a>
+      <a class="g-btn g-btn--ghost" style="width:auto;padding:12px 18px" href="register/">Register specimen</a>
     </div>
   </div>
 
@@ -280,17 +280,17 @@
       <div class="g-wrap">
         <p class="g-eyebrow" id="gEyebrow">Primalmorph · Individual Profile</p>
         <h1 class="g-code" id="gCode">—</h1>
-        <p class="g-sub" id="gSub">프라이멀모프 개체 프로필</p>
+        <p class="g-sub" id="gSub">Specimen profile</p>
         <div class="g-badges" id="gBadges"></div>
       </div>
     </section>
 
-    <nav class="g-tabs" id="gTabs" aria-label="개체 화면">
-      <button type="button" data-tab="profile" class="on">프로필</button>
-      <button type="button" data-tab="care">사육 수첩</button>
-      <button type="button" data-tab="label">QR 라벨</button>
-      <a href="register/">＋ 내 개체 등록</a>
-      <a href="../my/">🦎 내 개체함</a>
+    <nav class="g-tabs" id="gTabs" aria-label="Specimen views">
+      <button type="button" data-tab="profile" class="on">Profile</button>
+      <button type="button" data-tab="care">Care Log</button>
+      <button type="button" data-tab="label">QR Label</button>
+      <a href="register/">+ Add specimen</a>
+      <a href="../my/">🦎 My Collection</a>
     </nav>
 
     <div class="g-wrap">
@@ -299,7 +299,7 @@
       <div id="tab-profile">
         <section class="g-sec">
           <div class="g-sec-h">
-            <h2><span class="idx">01</span> 기본정보</h2>
+            <h2><span class="idx">01</span> Record</h2>
             <span class="hint" id="gNoHint"></span>
           </div>
           <dl class="kv" id="kvBase"></dl>
@@ -307,7 +307,7 @@
 
         <section class="g-sec">
           <div class="g-sec-h">
-            <h2><span class="idx">02</span> 혈통</h2>
+            <h2><span class="idx">02</span> Lineage</h2>
             <span class="hint">Lineage</span>
           </div>
           <p class="g-line" id="gLine">—</p>
@@ -316,7 +316,7 @@
 
         <section class="g-sec">
           <div class="g-sec-h">
-            <h2><span class="idx">03</span> 사진</h2>
+            <h2><span class="idx">03</span> Photo</h2>
             <span class="hint">Photo</span>
           </div>
           <div id="gPhotoWrap"></div>
@@ -324,7 +324,7 @@
 
         <section class="g-sec">
           <div class="g-sec-h">
-            <h2><span class="idx">04</span> 부모정보</h2>
+            <h2><span class="idx">04</span> Sire · Dam</h2>
             <span class="hint">Sire · Dam</span>
           </div>
           <div class="parents" id="gParents"></div>
@@ -335,33 +335,33 @@
           <p class="g-note" id="gNote"></p>
 
           <div class="crew-bar" id="crewBar">
-            <span class="t">프라이멀모프 크루 전용</span>
-            <button type="button" class="crew-toggle" id="crewToggle">🔒 크루 로그인</button>
+            <span class="t">Primalmorph crew</span>
+            <button type="button" class="crew-toggle" id="crewToggle">🔒 Crew sign in</button>
           </div>
 
           <div class="crew-panel" id="crewPanel">
-            <h3 id="crewTitle">크루 관리</h3>
+            <h3 id="crewTitle">Crew</h3>
             <p class="who" id="crewWho"></p>
 
             <div class="mini-login" id="crewLogin">
-              <div class="fldrow"><label for="crName">이름</label><input class="inp" id="crName" placeholder="예) 지은석" autocomplete="name"></div>
-              <div class="fldrow"><label for="crPin">개인 PIN</label><input class="inp" id="crPin" type="password" inputmode="numeric" placeholder="숫자 4자리" autocomplete="off"></div>
-              <div class="crew-acts"><button type="button" class="g-btn g-btn--dark" id="crLoginBtn">로그인</button></div>
+              <div class="fldrow"><label for="crName">Name</label><input class="inp" id="crName" placeholder="Name" autocomplete="name"></div>
+              <div class="fldrow"><label for="crPin">PIN</label><input class="inp" id="crPin" type="password" inputmode="numeric" placeholder="4 digits" autocomplete="off"></div>
+              <div class="crew-acts"><button type="button" class="g-btn g-btn--dark" id="crLoginBtn">Sign in</button></div>
               <p class="crew-msg" id="crewLoginMsg"></p>
             </div>
 
             <div id="crewPanelBody" hidden>
               <div class="fldrow">
-                <label>분양상태</label>
+                <label>Status</label>
                 <div class="statpick" id="crStatus"></div>
               </div>
-              <div class="fldrow"><label for="crPrice">판매가치 (원)</label><input class="inp" id="crPrice" inputmode="numeric" placeholder="예) 800000"></div>
-              <div class="fldrow"><label for="crMemo">메모 (내부 전용)</label><textarea class="inp" id="crMemo" placeholder="사내 메모 — 손님 화면에는 절대 노출되지 않습니다"></textarea></div>
+              <div class="fldrow"><label for="crPrice">Value (₩)</label><input class="inp" id="crPrice" inputmode="numeric" placeholder="800000"></div>
+              <div class="fldrow"><label for="crMemo">Note (internal)</label><textarea class="inp" id="crMemo" placeholder="Internal — never shown to clients"></textarea></div>
               <div class="crew-acts">
-                <button type="button" class="g-btn g-btn--primary" id="crSave">저장</button>
-                <a class="g-btn g-btn--ghost" id="crLabel" href="#">🏷️ 이 개체 라벨</a>
-                <a class="g-btn g-btn--ghost" id="crPore" href="#" target="_blank" rel="noopener">🔍 천공확인</a>
-                <a class="g-btn g-btn--ghost" href="../crew/">크루 포털 →</a>
+                <button type="button" class="g-btn g-btn--primary" id="crSave">Save</button>
+                <a class="g-btn g-btn--ghost" id="crLabel" href="#">🏷️ Label</a>
+                <a class="g-btn g-btn--ghost" id="crPore" href="#" target="_blank" rel="noopener">🔍 Pore check</a>
+                <a class="g-btn g-btn--ghost" href="../crew/">Crew portal →</a>
               </div>
               <p class="crew-msg" id="crewMsg"></p>
             </div>
@@ -374,10 +374,10 @@
         <div class="care-top">
           <div>
             <p class="g-eyebrow" style="color:var(--black)">VESTIGE · Care Log</p>
-            <h2 class="care-title">사육 수첩</h2>
+            <h2 class="care-title">Care Log</h2>
             <p class="care-who" id="careWho">—</p>
           </div>
-          <a class="care-call" id="careConsult" href="../consult/">건강상담·호텔링 →</a>
+          <a class="care-call" id="careConsult" href="../consult/">Health · boarding →</a>
         </div>
 
         <div id="careAlert" class="care-alert" hidden></div>
@@ -385,48 +385,48 @@
 
         <form class="g-sec care-form" id="careForm" novalidate>
           <div class="g-sec-h">
-            <h2><span class="idx">NEW</span> 오늘 기록</h2>
-            <span class="hint">기록하면 바로 시트에 저장됩니다</span>
+            <h2><span class="idx">NEW</span> Today</h2>
+            <span class="hint">Saves to the sheet</span>
           </div>
 
-          <div class="fldrow"><label for="cfDate">기록일</label><input class="inp" type="date" id="cfDate"></div>
+          <div class="fldrow"><label for="cfDate">Date</label><input class="inp" type="date" id="cfDate"></div>
 
           <div class="fldrow">
-            <label>급여 <span style="font-weight:600;color:var(--gray-400)">먹이 종류 · 양 · 반응</span></label>
+            <label>Feeding <span style="font-weight:600;color:var(--gray-400)">food · amount · response</span></label>
             <div class="chips" id="cfFood"></div>
-            <div class="care-inline"><input class="inp" id="cfAmount" placeholder="급여량 (예: 3마리 / 2g)" maxlength="20"></div>
+            <div class="care-inline"><input class="inp" id="cfAmount" placeholder="Amount (3 insects / 2 g)" maxlength="20"></div>
             <div class="chips chips--sub" id="cfReaction"></div>
           </div>
 
           <div class="fldrow">
-            <label for="cfWeight">체중 (g)</label>
-            <input class="inp" id="cfWeight" inputmode="decimal" placeholder="예: 42.5" maxlength="8">
+            <label for="cfWeight">Weight (g)</label>
+            <input class="inp" id="cfWeight" inputmode="decimal" placeholder="42.5" maxlength="8">
           </div>
 
           <div class="fldrow">
-            <label>탈피 <span style="font-weight:600;color:var(--gray-400)">유무 · 상태</span></label>
+            <label>Shed <span style="font-weight:600;color:var(--gray-400)">state</span></label>
             <div class="chips" id="cfShed"></div>
             <div class="chips chips--sub" id="cfShedState" hidden></div>
           </div>
 
-          <div class="fldrow"><label for="cfMemo">메모</label><textarea class="inp" id="cfMemo" rows="3" maxlength="500" placeholder="예: 오늘 처음으로 손 위에서 먹음"></textarea></div>
+          <div class="fldrow"><label for="cfMemo">Note</label><textarea class="inp" id="cfMemo" rows="3" maxlength="500" placeholder="First feed on hand"></textarea></div>
 
           <div class="care-who-row">
-            <div class="fldrow"><label for="cfName">보호자 이름 <span style="font-weight:600;color:var(--gray-400)">선택</span></label><input class="inp" id="cfName" maxlength="30" placeholder="예: 김승현"></div>
-            <div class="fldrow"><label for="cfPhone">연락처 <span style="font-weight:600;color:var(--gray-400)">선택</span></label><input class="inp" id="cfPhone" inputmode="tel" maxlength="20" placeholder="010-0000-0000"></div>
+            <div class="fldrow"><label for="cfName">Guardian <span style="font-weight:600;color:var(--gray-400)">Optional</span></label><input class="inp" id="cfName" maxlength="30" placeholder="Name"></div>
+            <div class="fldrow"><label for="cfPhone">Phone <span style="font-weight:600;color:var(--gray-400)">Optional</span></label><input class="inp" id="cfPhone" inputmode="tel" maxlength="20" placeholder="010-0000-0000"></div>
           </div>
 
-          <button class="g-btn g-btn--primary" id="cfSave" type="submit">기록 저장</button>
+          <button class="g-btn g-btn--primary" id="cfSave" type="submit">Save record</button>
           <p class="crew-msg" id="cfMsg"></p>
         </form>
 
         <section class="g-sec">
-          <div class="g-sec-h"><h2><span class="idx">LOG</span> 최근 기록</h2><span class="hint" id="careCount"></span></div>
+          <div class="g-sec-h"><h2><span class="idx">LOG</span> Recent</h2><span class="hint" id="careCount"></span></div>
           <div id="careList"></div>
         </section>
 
         <section class="g-sec">
-          <div class="g-sec-h"><h2><span class="idx">TREND</span> 체중 추이</h2><span class="hint">Weight (g)</span></div>
+          <div class="g-sec-h"><h2><span class="idx">TREND</span> Weight</h2><span class="hint">Weight (g)</span></div>
           <div id="careChart"></div>
         </section>
       </div>
@@ -436,38 +436,38 @@
         <div class="care-top">
           <div>
             <p class="g-eyebrow" style="color:var(--black)">Nemonic · Label</p>
-            <h2 class="care-title">QR 라벨 출력</h2>
-            <p class="care-who">사육통에 붙일 라벨을 바로 인쇄하거나 PNG로 저장하세요.</p>
+            <h2 class="care-title">QR Label</h2>
+            <p class="care-who">Print or save as PNG.</p>
           </div>
         </div>
 
         <section class="g-sec">
-          <div class="g-sec-h"><h2><span class="idx">SIZE</span> 규격</h2><span class="hint">네모닉 감열 203dpi</span></div>
+          <div class="g-sec-h"><h2><span class="idx">SIZE</span> Size</h2><span class="hint">Nemonic 203dpi</span></div>
           <div class="lbl-sizes" id="lbSizes"></div>
           <div class="lbl-custom" id="lbCustom" hidden>
-            <label>가로 (mm)<input class="inp" id="lbW" type="number" min="20" max="210" step="1" value="60"></label>
-            <label>세로 (mm)<input class="inp" id="lbH" type="number" min="10" max="297" step="1" value="40"></label>
+            <label>W (mm)<input class="inp" id="lbW" type="number" min="20" max="210" step="1" value="60"></label>
+            <label>H (mm)<input class="inp" id="lbH" type="number" min="10" max="297" step="1" value="40"></label>
           </div>
         </section>
 
         <section class="g-sec">
-          <div class="g-sec-h"><h2><span class="idx">PICK</span> 개체</h2><span class="hint" id="lbCount"></span></div>
+          <div class="g-sec-h"><h2><span class="idx">PICK</span> Specimens</h2><span class="hint" id="lbCount"></span></div>
           <div id="lbList"></div>
         </section>
 
         <section class="g-sec">
-          <div class="g-sec-h"><h2><span class="idx">PREVIEW</span> 미리보기</h2></div>
+          <div class="g-sec-h"><h2><span class="idx">PREVIEW</span> Preview</h2></div>
           <div id="lbPreview"></div>
           <div class="lbl-acts">
-            <button class="g-btn g-btn--primary" id="lbPrint" type="button">🖨️ 인쇄</button>
-            <button class="g-btn g-btn--ghost" id="lbPng" type="button">PNG 저장</button>
+            <button class="g-btn g-btn--primary" id="lbPrint" type="button">🖨️ Print</button>
+            <button class="g-btn g-btn--ghost" id="lbPng" type="button">Save PNG</button>
           </div>
         </section>
       </div>
 
       <a class="my-cta" href="../my/">
         <span class="ic">🦎</span>
-        <span><b>내 개체함에서 관리하기</b><span>급여·체중·탈피부터 메이팅·산란·해칭 D-day까지 한곳에서</span></span>
+        <span><b>Manage in My Collection</b><span>Feeding, weight, shed, mating, clutch, and hatch D-day</span></span>
         <span class="ar">→</span>
       </a>
 
@@ -485,10 +485,10 @@
     <div class="foot-top">
       <div class="foot-brand">
         <div class="lock">
-          <img class="gk" src="../assets/pm_white_t.png" alt="PRIMALMORPH 프라이멀모프">
+          <img class="gk" src="../assets/pm_white_t.png" alt="PRIMALMORPH">
           <span class="div" aria-hidden="true"></span>
         </div>
-        <div class="in"><b>SEMINARIUM</b> 프라이멀모프 세미나리움</div>
+        <div class="in"><b>SEMINARIUM</b></div>
         <div class="foot-slogan">Primalmorph · Create New Pet</div>
       </div>
       <div class="foot-cols">
@@ -501,15 +501,15 @@
     </div>
     <div class="foot-bottom">
       <span>© <span id="year">2026</span> PRIMALMORPH SEMINARIUM</span>
-      <span>운영 프라이멀모프 세미나리움 · 프라이멀모프 브리딩</span>
+      <span>Primalmorph Seminarium · Primalmorph breeding</span>
     </div>
   </div>
 </footer>
 
 <script src="../crew/qr.js"></script>
-<script src="care.js?v=20261207b"></script>
-<script src="label.js?v=20261207f"></script>
-<script src="../crew/nemonic.js?v=20261207c"></script>
+<script src="care.js?v=20261207c"></script>
+<script src="label.js?v=20261207g"></script>
+<script src="../crew/nemonic.js?v=20261207d"></script>
 <script>
 (function () {
   "use strict";
@@ -523,15 +523,23 @@
   var CONSULT = '../consult/';
   var SITE = 'https://conellion.github.io/primalmorph';
 
+  function roleLabel(r) { return r === '대표' ? 'Lead' : (r === '직원' ? 'Crew' : (r || 'Crew')); }
+  var SELL_LABEL = {
+    '분양가능': 'Available', '예약진행': 'Reserved', '예약': 'Reserved', '분양완료': 'Sold',
+    '판매완료': 'Sold', '비분양': 'NFS', '판매안함': 'NFS', '보류': 'Hold', '미정': 'TBD',
+    '운영종료': 'Archived', '폐사': 'Archived', '문의': 'Enquire'
+  };
+  function sellLabel(v) { return SELL_LABEL[v] || v || 'Enquire'; }
+
   var STATUS = [
-    { key: 'available', label: '분양가능' },
-    { key: 'pending',   label: '예약진행' },
-    { key: 'soldout',   label: '분양완료' },
-    { key: 'nfs',       label: '비분양' },
-    { key: 'hold back', label: '보류' },
-    { key: 'undecided', label: '미정' },
-    { key: 'heaven',    label: '운영종료' },
-    { key: '',          label: '미지정' }
+    { key: 'available', label: 'Available' },
+    { key: 'pending',   label: 'Reserved' },
+    { key: 'soldout',   label: 'Sold' },
+    { key: 'nfs',       label: 'NFS' },
+    { key: 'hold back', label: 'Hold' },
+    { key: 'undecided', label: 'TBD' },
+    { key: 'heaven',    label: 'Archived' },
+    { key: '',          label: 'Unset' }
   ];
 
   var $ = function (id) { return document.getElementById(id); };
@@ -541,17 +549,17 @@
     });
   }
   function digit(v) { return String(v == null ? '' : v).replace(/[^0-9]/g, ''); }
-  function won(v) { var n = digit(v); return n ? Number(n).toLocaleString('ko-KR') + '원' : ''; }
+  function won(v) { var n = digit(v); return n ? '₩' + Number(n).toLocaleString('ko-KR') : ''; }
   function sexMark(v) {
     var t = String(v || '').toLowerCase().trim();
-    if (t === 'male' || t === 'm' || t === '수컷' || t === '수') return '♂ 수컷';
-    if (t === 'female' || t === 'f' || t === '암컷' || t === '암') return '♀ 암컷';
-    if (!t) return '미구분';
+    if (t === 'male' || t === 'm' || t === '수컷' || t === '수') return '♂ Male';
+    if (t === 'female' || t === 'f' || t === '암컷' || t === '암') return '♀ Female';
+    if (!t) return 'Unsexed';
     return v;
   }
   function sizeKo(v) {
     var t = String(v || '').toLowerCase().trim();
-    var m = { adult: '성체', 'semi adult': '준성체', juvernile: '유체', juvenile: '유체', hatchling: '해칭', baby: '베이비' };
+    var m = { adult: 'Adult', 'semi adult': 'Sub-adult', juvernile: 'Juvenile', juvenile: 'Juvenile', hatchling: 'Hatchling', baby: 'Baby' };
     return m[t] || v || '';
   }
 
@@ -575,13 +583,13 @@
   if (!CODE && !CID) {
     $('loading').hidden = true;
     $('notfound').hidden = false;
-    $('nfText').textContent = 'QR 주소에 개체 코드가 없습니다. 라벨의 QR을 다시 찍거나 프라이멀모프로 문의해 주세요.';
+    $('nfText').textContent = 'No specimen code in the QR link. Scan the label again or contact the Seminarium.';
     return;
   }
   if (!API) {
     $('loading').hidden = true;
     $('notfound').hidden = false;
-    $('nfText').textContent = '서버 주소가 설정되지 않았습니다. 프라이멀모프로 문의해 주세요.';
+    $('nfText').textContent = 'Server address is not set. Contact the Seminarium.';
     return;
   }
 
@@ -602,7 +610,7 @@
         signal: ctrl ? ctrl.signal : undefined
       });
       var txt = await r.text();
-      try { return JSON.parse(txt); } catch (e) { throw new Error('서버 응답을 읽을 수 없습니다.'); }
+      try { return JSON.parse(txt); } catch (e) { throw new Error('Could not read the server response.'); }
     } catch (err) {
       var q = Object.keys(body).map(function (k) {
         var v = body[k];
@@ -611,7 +619,7 @@
       }).join('&');
       var res = await fetch(API + '?' + q, { method: 'GET', redirect: 'follow' });
       var t2 = await res.text();
-      try { return JSON.parse(t2); } catch (e2) { throw new Error('서버에 연결하지 못했습니다.'); }
+      try { return JSON.parse(t2); } catch (e2) { throw new Error('Could not reach the server.'); }
     } finally {
       clearTimeout(timer);
     }
@@ -637,18 +645,18 @@
 
   function photoBlock(p) {
     if (p.photo) {
-      return '<div class="g-photo"><img src="' + esc(p.photo) + '" alt="' + esc(p.code || p.name) + ' 개체 사진" loading="lazy" ' +
-        'onerror="this.parentNode.outerHTML=\'<div class=&quot;g-photo-none&quot;><span class=&quot;ic&quot;>🦎</span><b>사진을 불러오지 못했습니다</b><span>개체 실물 사진은 상담 시 확인하실 수 있어요.</span></div>\'"></div>';
+      return '<div class="g-photo"><img src="' + esc(p.photo) + '" alt="' + esc(p.code || p.name) + ' specimen photo" loading="lazy" ' +
+        'onerror="this.parentNode.outerHTML=\'<div class=&quot;g-photo-none&quot;><span class=&quot;ic&quot;>🦎</span><b>Photo unavailable</b><span>Ask the Seminarium to see the specimen.</span></div>\'"></div>';
     }
     return '<div class="g-photo"><div class="g-photo-none">' +
-      '<span class="ic">🦎</span><b>사진 준비 중</b>' +
-      '<span>개체 실물 사진은 직접 확인하시거나<br>상담으로 요청해 주세요.</span>' +
+      '<span class="ic">🦎</span><b>Photo pending</b>' +
+      '<span>Ask the Seminarium<br>for a current photo.</span>' +
       '</div></div>';
   }
 
   function parentCard(role, name, info) {
     if (!name) {
-      return '<div class="pcard none"><div class="role">' + role + '</div><div class="nm">등록된 정보 없음</div></div>';
+      return '<div class="pcard none"><div class="role">' + role + '</div><div class="nm">Not recorded</div></div>';
     }
     var meta = [];
     if (info) {
@@ -668,29 +676,29 @@
     state.pub = p;
     state.name = p.code || CODE;
     state.ref = p.code || CODE;
-    document.title = p.code + ' · 개체 프로필 | PRIMALMORPH';
+    document.title = p.code + ' · Specimen | PRIMALMORPH';
     $('gCode').textContent = p.code || CODE;
     var bits = [];
     if (p.morph) bits.push(p.morph);
     if (p.color) bits.push(p.color);
-    $('gSub').textContent = bits.length ? bits.join(' · ') : '프라이멀모프 개체 프로필';
+    $('gSub').textContent = bits.length ? bits.join(' · ') : 'Specimen profile';
 
     var badges = [];
-    badges.push('<span class="g-badge ' + (p.available ? 'on' : 'dim') + '">' + esc(p.sellingLabel || '문의') + '</span>');
+    badges.push('<span class="g-badge ' + (p.available ? 'on' : 'dim') + '">' + esc(sellLabel(p.sellingLabel)) + '</span>');
     if (p.sex) badges.push('<span class="g-badge">' + esc(sexMark(p.sex)) + '</span>');
     if (p.borned) badges.push('<span class="g-badge">BORN ' + esc(p.borned) + '</span>');
     if (p.available && p.price) badges.push('<span class="g-badge">' + esc(won(p.price)) + '</span>');
     $('gBadges').innerHTML = badges.join('');
 
     var rows = [];
-    rows.push(['개체코드', '<span class="big">' + esc(p.code || CODE) + '</span>']);
-    rows.push(['모프', p.morph || '<span class="dim">—</span>']);
-    rows.push(['컬러', p.color || '<span class="dim">—</span>']);
-    rows.push(['스팟', p.spots || '<span class="dim">—</span>']);
-    rows.push(['성별', esc(sexMark(p.sex))]);
-    rows.push(['크기', p.size ? esc(sizeKo(p.size)) : '<span class="dim">—</span>']);
-    rows.push(['해칭일', p.borned ? esc(p.borned) : '<span class="dim">—</span>']);
-    rows.push(['분양상태', esc(p.sellingLabel || '문의') + (p.available && p.price ? ' · ' + esc(won(p.price)) : '')]);
+    rows.push(['Code', '<span class="big">' + esc(p.code || CODE) + '</span>']);
+    rows.push(['Morph', p.morph || '<span class="dim">—</span>']);
+    rows.push(['Color', p.color || '<span class="dim">—</span>']);
+    rows.push(['Spots', p.spots || '<span class="dim">—</span>']);
+    rows.push(['Sex', esc(sexMark(p.sex))]);
+    rows.push(['Size', p.size ? esc(sizeKo(p.size)) : '<span class="dim">—</span>']);
+    rows.push(['Hatched', p.borned ? esc(p.borned) : '<span class="dim">—</span>']);
+    rows.push(['Status', esc(sellLabel(p.sellingLabel)) + (p.available && p.price ? ' · ' + esc(won(p.price)) : '')]);
     $('kvBase').innerHTML = rows.map(function (r) {
       return '<dt>' + esc(r[0]) + '</dt><dd>' + r[1] + '</dd>';
     }).join('');
@@ -698,12 +706,12 @@
 
     var sire = p.sire || '', dam = p.dam || '';
     if (sire || dam) {
-      $('gLine').innerHTML = '<b>PAPA</b> ' + (sire ? esc(sire) : '미기재') +
-        '<span class="x">×</span><b>MAMA</b> ' + (dam ? esc(dam) : '미기재') +
+      $('gLine').innerHTML = '<b>PAPA</b> ' + (sire ? esc(sire) : '—') +
+        '<span class="x">×</span><b>MAMA</b> ' + (dam ? esc(dam) : '—') +
         '<br><span style="font-size:12.5px;color:var(--gray-600)">' +
         [p.morph, p.color].filter(Boolean).map(esc).join(' · ') + '</span>';
     } else {
-      $('gLine').innerHTML = '<span style="color:var(--gray-600)">혈통 정보가 아직 등록되지 않았습니다. 담당자에게 문의해 주세요.</span>';
+      $('gLine').innerHTML = '<span style="color:var(--gray-600)">Lineage not recorded. Ask the Seminarium.</span>';
     }
     $('gOriginWrap').innerHTML = p.origins
       ? '<span class="g-origin">📍 ORIGIN · ' + esc(p.origins) + '</span>' : '';
@@ -711,7 +719,7 @@
     $('gPhotoWrap').innerHTML = photoBlock(p);
 
     var ps = p.parents || {};
-    $('gParents').innerHTML = parentCard('PAPA · 부', p.sire, ps.sire) + parentCard('MAMA · 모', p.dam, ps.dam);
+    $('gParents').innerHTML = parentCard('PAPA', p.sire, ps.sire) + parentCard('MAMA', p.dam, ps.dam);
 
     var acts = [];
     if (p.available) {
@@ -723,15 +731,15 @@
         }],
         m: '', n: '', p: '', e: ''
       };
-      acts.push('<a class="g-btn g-btn--primary" id="btnBuy" href="' + CONSULT + '?pick=' + b64url(payload) + '">이 개체 구매하기 →</a>');
-      acts.push('<a class="g-btn g-btn--ghost" href="' + CONSULT + '">상담 문의하기</a>');
+      acts.push('<a class="g-btn g-btn--primary" id="btnBuy" href="' + CONSULT + '?pick=' + b64url(payload) + '">Take this specimen →</a>');
+      acts.push('<a class="g-btn g-btn--ghost" href="' + CONSULT + '">Consult</a>');
       $('gNote').textContent = p.price
-        ? '분양가 ' + won(p.price) + ' · 방문 결제 또는 피들(Feedle) 결제 중 선택할 수 있습니다.'
-        : '가격과 결제 방식은 상담에서 안내드립니다.';
+        ? won(p.price) + ' · Pay on visit or with Feedle.'
+        : 'Price and payment on enquiry.';
     } else {
-      acts.push('<a class="g-btn g-btn--dark" href="' + CONSULT + '">비슷한 라인 상담 문의하기 →</a>');
-      acts.push('<a class="g-btn g-btn--ghost" href="tel:01081036240">전화로 문의하기</a>');
-      $('gNote').textContent = p.sellingNote || '이 개체는 현재 분양 목록에 없습니다. 비슷한 라인을 상담으로 안내드립니다.';
+      acts.push('<a class="g-btn g-btn--dark" href="' + CONSULT + '">Enquire on a similar line →</a>');
+      acts.push('<a class="g-btn g-btn--ghost" href="tel:01081036240">Call the Seminarium</a>');
+      $('gNote').textContent = p.sellingNote || 'Not currently available. Enquire for a similar line.';
     }
     $('gActions').innerHTML = acts.join('');
 
@@ -744,40 +752,40 @@
     state.pub = p;
     state.name = p.name || CID;
     state.ref = p.cid || CID;
-    document.title = (p.name || CID) + ' · 내 개체 | PRIMALMORPH';
+    document.title = (p.name || CID) + ' · My specimen | PRIMALMORPH';
     $('gEyebrow').textContent = 'My Collection · Registered';
     $('gCode').textContent = p.name || CID;
-    $('gSub').textContent = [p.morph, p.color].filter(Boolean).join(' · ') || '내가 등록한 개체';
-    var badges = ['<span class="g-badge on">내 등록 개체</span>'];
+    $('gSub').textContent = [p.morph, p.color].filter(Boolean).join(' · ') || 'My specimen';
+    var badges = ['<span class="g-badge on">My specimen</span>'];
     if (p.sex) badges.push('<span class="g-badge">' + esc(sexMark(p.sex)) + '</span>');
     if (p.borned) badges.push('<span class="g-badge">BORN ' + esc(p.borned) + '</span>');
     $('gBadges').innerHTML = badges.join('');
 
     $('kvBase').innerHTML = [
-      ['개체ID', '<span class="big">' + esc(p.cid) + '</span>'],
-      ['모프', p.morph || '<span class="dim">—</span>'],
-      ['컬러', p.color || '<span class="dim">—</span>'],
-      ['성별', esc(sexMark(p.sex))],
-      ['크기', p.size ? esc(sizeKo(p.size)) : '<span class="dim">—</span>'],
-      ['해칭일', p.borned ? esc(p.borned) : '<span class="dim">—</span>'],
-      ['등록일', p.created ? esc(String(p.created).slice(0, 10)) : '<span class="dim">—</span>']
+      ['ID', '<span class="big">' + esc(p.cid) + '</span>'],
+      ['Morph', p.morph || '<span class="dim">—</span>'],
+      ['Color', p.color || '<span class="dim">—</span>'],
+      ['Sex', esc(sexMark(p.sex))],
+      ['Size', p.size ? esc(sizeKo(p.size)) : '<span class="dim">—</span>'],
+      ['Hatched', p.borned ? esc(p.borned) : '<span class="dim">—</span>'],
+      ['Registered', p.created ? esc(String(p.created).slice(0, 10)) : '<span class="dim">—</span>']
     ].map(function (r) { return '<dt>' + esc(r[0]) + '</dt><dd>' + r[1] + '</dd>'; }).join('');
     $('gNoHint').textContent = 'MY';
 
     var sire = p.sire || '', dam = p.dam || '';
     $('gLine').innerHTML = (sire || dam)
-      ? '<b>PAPA</b> ' + (sire ? esc(sire) : '미기재') + '<span class="x">×</span><b>MAMA</b> ' + (dam ? esc(dam) : '미기재')
-      : '<span style="color:var(--gray-600)">부모 정보는 선택 입력입니다. 나중에 상담에서 혈통을 정리할 수 있어요.</span>';
+      ? '<b>PAPA</b> ' + (sire ? esc(sire) : '—') + '<span class="x">×</span><b>MAMA</b> ' + (dam ? esc(dam) : '—')
+      : '<span style="color:var(--gray-600)">Parents are optional. The Seminarium can complete the lineage later.</span>';
     $('gOriginWrap').innerHTML = '<span class="g-origin">📍 MY COLLECTION</span>';
 
     $('gPhotoWrap').innerHTML = photoBlock({ photo: p.photo, code: p.name });
-    $('gParents').innerHTML = parentCard('PAPA · 부', p.sire, null) + parentCard('MAMA · 모', p.dam, null);
+    $('gParents').innerHTML = parentCard('PAPA', p.sire, null) + parentCard('MAMA', p.dam, null);
 
     $('gActions').innerHTML =
-      '<button type="button" class="g-btn g-btn--primary" data-goto="care">사육 수첩 열기 →</button>' +
-      '<button type="button" class="g-btn g-btn--dark" data-goto="label">QR 라벨 인쇄 →</button>' +
-      '<a class="g-btn g-btn--ghost" href="' + CONSULT + '?care=1&code=' + encodeURIComponent(p.cid) + '&name=' + encodeURIComponent(p.name || '') + '">프라이멀모프 건강상담·호텔링</a>';
-    $('gNote').textContent = '이 개체는 내가 직접 등록했습니다. 사육 수첩 기록은 프라이멀모프 구글 시트에 저장됩니다.';
+      '<button type="button" class="g-btn g-btn--primary" data-goto="care">Open Care Log →</button>' +
+      '<button type="button" class="g-btn g-btn--dark" data-goto="label">Print QR Label →</button>' +
+      '<a class="g-btn g-btn--ghost" href="' + CONSULT + '?care=1&code=' + encodeURIComponent(p.cid) + '&name=' + encodeURIComponent(p.name || '') + '">Health · boarding</a>';
+    $('gNote').textContent = 'Registered by you. Care records are stored in the Primalmorph sheet.';
 
     if ($('crewBar')) $('crewBar').hidden = true;
     if ($('crewPanel')) $('crewPanel').hidden = true;
@@ -871,19 +879,19 @@
   function showPanel(loggedIn) {
     $('crewPanel').classList.add('on');
     $('crewToggle').classList.add('on');
-    $('crewToggle').textContent = loggedIn ? '🔓 크루 관리 모드' : '🔒 크루 로그인';
+    $('crewToggle').textContent = loggedIn ? '🔓 Crew mode' : '🔒 Crew sign in';
     $('crewLogin').hidden = !!loggedIn;
     $('crewPanelBody').hidden = !loggedIn;
-    $('crewTitle').textContent = loggedIn ? '크루 관리 모드' : '크루 로그인';
+    $('crewTitle').textContent = loggedIn ? 'Crew mode' : 'Crew sign in';
     $('crewWho').innerHTML = loggedIn
-      ? '<b>' + esc(state.user.name) + '</b> ' + esc(state.user.role || '직원') + ' · 이 화면에서 바로 수정할 수 있습니다.'
-      : '프라이멀모프 직원만 사용할 수 있습니다. 이름과 개인 PIN을 입력해 주세요.';
+      ? '<b>' + esc(state.user.name) + '</b> ' + esc(roleLabel(state.user.role)) + ' · edit here.'
+      : 'Primalmorph crew only. Name and PIN.';
   }
 
   function hidePanel() {
     $('crewPanel').classList.remove('on');
     $('crewToggle').classList.remove('on');
-    $('crewToggle').textContent = '🔒 크루 로그인';
+    $('crewToggle').textContent = '🔒 Crew sign in';
   }
 
   $('crewToggle').addEventListener('click', function () {
@@ -897,13 +905,13 @@
     var name = $('crName').value.trim();
     var pin = $('crPin').value.trim();
     var msg = $('crewLoginMsg');
-    if (!name) { setMsg(msg, '이름을 입력해 주세요.', 'err'); return; }
-    if (!/^[0-9]{3,8}$/.test(pin)) { setMsg(msg, 'PIN은 숫자로 입력해 주세요.', 'err'); return; }
+    if (!name) { setMsg(msg, 'Enter your name.', 'err'); return; }
+    if (!/^[0-9]{3,8}$/.test(pin)) { setMsg(msg, 'PIN must be numeric.', 'err'); return; }
     var btn = $('crLoginBtn');
-    btn.disabled = true; btn.textContent = '확인 중…';
+    btn.disabled = true; btn.textContent = 'Checking…';
     try {
       var res = await jsonp({ action: 'login', name: name, pin: pin });
-      if (!res.ok) throw new Error(res.error || '로그인하지 못했습니다.');
+      if (!res.ok) throw new Error(res.error || 'Could not sign in.');
       state.token = res.token;
       state.user = res.user;
       localStorage.setItem(LS_TOKEN, res.token);
@@ -914,7 +922,7 @@
     } catch (ex) {
       setMsg(msg, ex.message, 'err');
     } finally {
-      btn.disabled = false; btn.textContent = '로그인';
+      btn.disabled = false; btn.textContent = 'Sign in';
     }
   }
   $('crLoginBtn').addEventListener('click', crewLogin);
@@ -930,14 +938,14 @@
   async function loadCrewGecko() {
     try {
       var res = await jsonp({ action: 'list', token: state.token, source: 'all', q: CODE, offset: 0, limit: 50 });
-      if (!res.ok) throw new Error(res.error || '개체를 불러오지 못했습니다.');
+      if (!res.ok) throw new Error(res.error || 'Could not load the specimen.');
       var want = String(CODE).replace(/ /g, '').toUpperCase();
       var hit = null;
       (res.items || []).forEach(function (it) {
         var nm = String(it.name || '').replace(/ /g, '').toUpperCase();
         if (!hit && (nm === want || String(it.no) === String(CODE))) hit = it;
       });
-      if (!hit) throw new Error('시트에서 이 개체를 찾지 못했습니다. 크루 포털에서 검색해 주세요.');
+      if (!hit) throw new Error('Specimen not found in the sheet. Search in the crew portal.');
       state.geo = hit;
       fillPanel();
     } catch (ex) {
@@ -948,35 +956,35 @@
   $('crSave').addEventListener('click', async function () {
     var g = state.geo;
     var msg = $('crewMsg');
-    if (!g) { setMsg(msg, '개체 정보를 불러오지 못했습니다.', 'err'); return; }
+    if (!g) { setMsg(msg, 'Could not load specimen data.', 'err'); return; }
     var fields = {};
     if ((g.status || '') !== state.status) fields.status = state.status;
     var priceVal = digit($('crPrice').value);
     if (digit(g.price) !== priceVal) fields.price = priceVal;
     var memoVal = $('crMemo').value.trim();
     if ((g.memo || '') !== memoVal) fields.memo = memoVal;
-    if (!Object.keys(fields).length) { setMsg(msg, '바뀐 내용이 없습니다.'); return; }
+    if (!Object.keys(fields).length) { setMsg(msg, 'No changes.'); return; }
     var btn = $('crSave');
-    btn.disabled = true; btn.textContent = '저장 중…';
+    btn.disabled = true; btn.textContent = 'Saving…';
     try {
       var rid = 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
       var res = await jsonp({
         action: 'update', token: state.token, source: g.source, row: g.row,
         fields: fields, requestId: rid
       });
-      if (!res.ok) throw new Error(res.error || '저장하지 못했습니다.');
+      if (!res.ok) throw new Error(res.error || 'Could not save.');
       Object.assign(g, {
         status: res.item.status, memo: res.item.memo, price: res.item.price,
         updatedBy: res.item.updatedBy, updatedAt: res.item.updatedAt
       });
       state.status = g.status || '';
-      setMsg(msg, '저장했습니다 · 시트에 반영됨', 'ok');
+      setMsg(msg, 'Saved to the sheet', 'ok');
       var fresh = await jsonp({ action: 'public_gecko', id: CODE });
       if (fresh && fresh.ok) renderPublicOnly(fresh);
     } catch (ex) {
       setMsg(msg, ex.message, 'err');
     } finally {
-      btn.disabled = false; btn.textContent = '저장';
+      btn.disabled = false; btn.textContent = 'Save';
     }
   });
 
@@ -995,7 +1003,7 @@
         if (!res || !res.ok) {
           $('loading').hidden = true;
           $('notfound').hidden = false;
-          $('nfText').textContent = (res && res.error) || '등록된 개체를 찾을 수 없습니다.';
+          $('nfText').textContent = (res && res.error) || 'Specimen not found.';
           return;
         }
         renderCustom(res);
@@ -1006,7 +1014,7 @@
       if (!res || !res.ok) {
         $('loading').hidden = true;
         $('notfound').hidden = false;
-        $('nfText').textContent = (res && res.error) || '등록된 개체를 찾을 수 없습니다.';
+        $('nfText').textContent = (res && res.error) || 'Specimen not found.';
         return;
       }
       render(res);

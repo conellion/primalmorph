@@ -153,26 +153,26 @@
       sheet.className = "gdn-sheet";
 
       var h = document.createElement("h3");
-      h.textContent = "네모닉 프린터 연결";
+      h.textContent = "Nemonic printer";
       var sub = document.createElement("p");
       sub.textContent = savedName
-        ? ("저장된 「" + savedName + "」 연결이 안 됩니다. 프린터 전원을 켜고 다시 검색해 주세요.")
-        : "프린터 전원을 켜고 아래 목록에서 MIP-001L 을 선택하세요.";
+        ? ("Saved printer \"" + savedName + "\" is unavailable. Power it on and search again.")
+        : "Power on the printer and choose MIP-001L below.";
 
       var list = document.createElement("div");
       list.className = "gdn-list";
-      list.innerHTML = '<div class="gdn-item"><span>검색 중…</span></div>';
+      list.innerHTML = '<div class="gdn-item"><span>Searching…</span></div>';
 
       var row = document.createElement("div");
       row.className = "gdn-row";
       var again = document.createElement("button");
       again.type = "button";
       again.className = "gdn-btn";
-      again.textContent = "다시 검색";
+      again.textContent = "Search again";
       var cancel = document.createElement("button");
       cancel.type = "button";
       cancel.className = "gdn-btn primary";
-      cancel.textContent = "닫기";
+      cancel.textContent = "Close";
       row.appendChild(again);
       row.appendChild(cancel);
 
@@ -190,7 +190,7 @@
       function hook(ev) {
         if (ev.type === "printer") addPrinter(ev.printer);
         if (ev.type === "scan-end" && !Object.keys(seen).length) {
-          list.innerHTML = '<div class="gdn-item"><span>검색된 프린터가 없습니다 · 전원을 확인하고 다시 검색하세요</span></div>';
+          list.innerHTML = '<div class="gdn-item"><span>No printer found · check the power and search again</span></div>';
         }
       }
       gdnHooks.push(hook);
@@ -213,9 +213,9 @@
         dot.className = "gdn-dot";
         var tx = document.createElement("div");
         var nm = document.createElement("b");
-        nm.textContent = pr.name || "네모닉";
+        nm.textContent = pr.name || "Nemonic";
         var md = document.createElement("span");
-        md.textContent = (pr.label ? "라벨 프린터" : "네모닉") + " · " + pr.mac;
+        md.textContent = (pr.label ? "Label printer" : "Nemonic") + " · " + pr.mac;
         tx.appendChild(nm);
         tx.appendChild(md);
         b.appendChild(dot);
@@ -227,11 +227,11 @@
 
       function choose(pr) {
         again.disabled = true;
-        sub.textContent = "「" + (pr.name || "네모닉") + "」 연결 중…";
+        sub.textContent = "Connecting to \"" + (pr.name || "Nemonic") + "\"…";
         var r = parse(call("nemonicConnect", [pr.name || "", pr.mac || "", pr.type || "NEMONIC_LABEL"]));
         if (!r || r.ok !== true) {
           again.disabled = false;
-          sub.textContent = (r && r.message) || "연결 요청이 실패했습니다";
+          sub.textContent = (r && r.message) || "Connection failed";
           return;
         }
         once(function (ev) { return ev.type === "connect"; }, CONNECT_TIMEOUT).then(function (ev) {
@@ -239,31 +239,31 @@
           if (ev.ok) {
             done = true;
             cleanup();
-            toast("네모닉 연결됨 · " + ((ev.printer && ev.printer.name) || ""), "ok");
+            toast("Nemonic connected · " + ((ev.printer && ev.printer.name) || ""), "ok");
             resolve(ev.printer || pr);
           } else {
             again.disabled = false;
-            sub.textContent = ev.message || "연결하지 못했습니다";
+            sub.textContent = ev.message || "Could not connect";
           }
         }).catch(function () {
           again.disabled = false;
-          sub.textContent = "연결 시간이 초과되었습니다 · 프린터 전원을 확인하세요";
+          sub.textContent = "Connection timed out · check the printer power";
         });
       }
 
       function startScan() {
         var r = parse(call("nemonicScan"));
         if (!r || r.ok !== true) {
-          sub.textContent = (r && r.message) || "프린터를 검색하지 못했습니다";
+          sub.textContent = (r && r.message) || "Could not search for printers";
           if (r && r.result === -102) promptPermission(sub);
         }
       }
 
       again.addEventListener("click", function () {
         again.disabled = true;
-        list.innerHTML = '<div class="gdn-item"><span>검색 중…</span></div>';
+        list.innerHTML = '<div class="gdn-item"><span>Searching…</span></div>';
         seen = {};
-        sub.textContent = "프린터를 검색하고 있습니다…";
+        sub.textContent = "Searching for printers…";
         startScan();
         setTimeout(function () { again.disabled = false; }, 1600);
       });
@@ -297,11 +297,11 @@
   };
 
   function promptPermission(sub) {
-    sub.textContent = "블루투스 권한을 허용해 주세요";
+    sub.textContent = "Allow Bluetooth permission";
     var r = parse(call("nemonicRequestPermissions"));
-    if (r && r.granted) sub.textContent = "권한이 허용되었습니다 · 다시 검색을 눌러 주세요";
+    if (r && r.granted) sub.textContent = "Permission granted · tap search again";
     once(function (ev) { return ev.type === "permission"; }, 30000).then(function (ev) {
-      sub.textContent = ev.granted ? "권한이 허용되었습니다" : "앱 설정 › 권한에서 '근처 기기'를 허용해 주세요";
+      sub.textContent = ev.granted ? "Permission granted" : "Allow Nearby devices in app settings";
       if (ev.granted) { call("nemonicScan"); }
     }).catch(function () { });
   }
@@ -310,14 +310,14 @@
 
   function ensurePrinter() {
     var st = status();
-    if (!st.available) return Promise.reject(new Error("이 앱에서는 네모닉을 쓸 수 없습니다"));
+    if (!st.available) return Promise.reject(new Error("Nemonic is not available in this app"));
     if (st.connected && st.printer) return Promise.resolve(st.printer);
 
     if (st.permissions === false) {
       var pr = parse(call("nemonicRequestPermissions"));
       if (pr && pr.granted === false) {
         return once(function (ev) { return ev.type === "permission"; }, 30000).then(function (ev) {
-          if (!ev.granted) throw new Error("블루투스 권한이 필요합니다 · 앱 설정 › 권한");
+          if (!ev.granted) throw new Error("Bluetooth permission required · app settings");
           return ensurePrinter();
         });
       }
@@ -363,7 +363,7 @@
           resolve(c.toDataURL("image/png"));
         } catch (e) { reject(e); }
       };
-      img.onerror = function () { reject(new Error("라벨 이미지 변환 실패")); };
+      img.onerror = function () { reject(new Error("Label conversion failed")); };
       img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(doc);
     });
   }
@@ -373,16 +373,16 @@
   function printOne(dataUrl, quality, copies, dither) {
     var r = parse(call("nemonicPrintBase64", [dataUrl, quality || "MIDDLE", copies || 1, !!dither]));
     if (!r || r.ok !== true) {
-      return Promise.reject(new Error((r && r.message) || "출력 요청이 실패했습니다"));
+      return Promise.reject(new Error((r && r.message) || "Print request failed"));
     }
     var id = r.id;
     return once(function (ev) {
       return ev.type === "print" && ev.phase === "complete" && (!id || ev.id === id);
     }, PRINT_TIMEOUT).then(function (ev) {
-      if (!ev.ok) throw new Error(ev.message || ("출력 실패 (" + ev.result + ")"));
+      if (!ev.ok) throw new Error(ev.message || ("Print failed (" + ev.result + ")"));
       return ev;
     }).catch(function (e) {
-      if (e && e.message === "timeout") throw new Error("프린터 응답이 없습니다 · 전원과 라벨을 확인하세요");
+      if (e && e.message === "timeout") throw new Error("No printer response · check power and label");
       throw e;
     });
   }
@@ -393,11 +393,11 @@
    */
   async function printLabels(jobs, opts) {
     opts = opts || {};
-    if (!available()) throw new Error("네모닉 직결 출력은 크루 앱에서만 됩니다");
-    if (!jobs || !jobs.length) throw new Error("출력할 라벨이 없습니다");
+    if (!available()) throw new Error("Direct Nemonic print is available in the crew app only");
+    if (!jobs || !jobs.length) throw new Error("No labels to print");
 
     var printer = await ensurePrinter();
-    toast("네모닉 출력 · " + (printer.name || "MIP-001L") + " · " + jobs.length + "장", "ok");
+    toast("Nemonic · " + (printer.name || "MIP-001L") + " · " + jobs.length + " labels", "ok");
 
     for (var i = 0; i < jobs.length; i++) {
       var job = jobs[i];
@@ -407,7 +407,7 @@
       if (i < jobs.length - 1) await sleep(400);
     }
     if (opts.onProgress) { try { opts.onProgress(jobs.length, jobs.length, ""); } catch (e) { } }
-    toast("네모닉 출력 완료 · " + jobs.length + "장", "ok");
+    toast("Nemonic print complete · " + jobs.length + " labels", "ok");
     return true;
   }
 
@@ -452,7 +452,7 @@
     b.type = "button";
     b.id = "lbNemonic";
     b.className = (print.className || "").replace(/\bbtn-ghost\b/, "btn-primary") || "btn";
-    b.textContent = "🖨️ 네모닉 바로 출력";
+    b.textContent = "🖨️ Nemonic print";
     b.style.marginTop = "8px";
     b.addEventListener("click", function (e) {
       e.preventDefault();
@@ -478,8 +478,8 @@
     b.type = "button";
     b.id = "lbOpenApp";
     b.className = print.className || "btn";
-    b.textContent = "📱 크루 앱으로 열어 네모닉 출력";
-    b.title = "설치된 프라이멀모프 크루 앱에서 이 화면을 열어 네모닉 프린터로 바로 출력합니다";
+    b.textContent = "📱 Open in the crew app for Nemonic";
+    b.title = "Open in the Primalmorph crew app and print to Nemonic";
     b.style.width = "100%";
     b.style.marginTop = "8px";
     b.addEventListener("click", function (e) {

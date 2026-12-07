@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
-<title>손님 승인·개체 조회 | 프라이멀모프 크루</title>
+<title>Clients | PRIMALMORPH Crew</title>
 <meta name="theme-color" content="#0B0B0B">
 <meta name="robots" content="noindex,nofollow">
 <link rel="manifest" href="../../manifest.json">
@@ -113,40 +113,40 @@ header .back{margin-left:auto;font-size:12px;font-weight:800;color:rgba(255,255,
 <body>
 <header>
   <div class="wrap">
-    <span class="b"><i>MY</i> 손님 관리</span>
-    <a class="back" href="../">크루 포털</a>
+    <span class="b"><i>MY</i> Clients</span>
+    <a class="back" href="../">Crew</a>
   </div>
 </header>
 
 <div class="wrap">
   <div class="hero">
-    <h1>손님 승인 · 개체 조회</h1>
-    <p>가입한 손님을 승인하고, 손님이 공개한 개체·사육 기록을 확인합니다.</p>
+    <h1>Client approval · collections</h1>
+    <p>Approve clients and view shared specimens and care records.</p>
   </div>
 
   <div class="mailbar" id="mailbar">
-    <div class="mt">📱 앱 설치 메일 <span>구글 로그인 전 손님에게도 바로 보낼 수 있어요</span></div>
+    <div class="mt">📱 App install email <span>Send before the client signs in</span></div>
     <div class="mrow">
-      <input id="mEmail" type="email" inputmode="email" autocomplete="off" spellcheck="false" placeholder="수신 이메일">
-      <input id="mName" type="text" autocomplete="off" maxlength="40" placeholder="고객명(선택)">
-      <button id="mSend" type="button">📱 앱 설치 메일 보내기</button>
+      <input id="mEmail" type="email" inputmode="email" autocomplete="off" spellcheck="false" placeholder="Email">
+      <input id="mName" type="text" autocomplete="off" maxlength="40" placeholder="Client name (optional)">
+      <button id="mSend" type="button">📱 Send install email</button>
     </div>
   </div>
 
   <div class="mtabs" id="mtabs">
-    <button type="button" data-tab="approve" class="on">회원 승인 <span class="cnt" id="cntPending" hidden>0</span></button>
-    <button type="button" data-tab="geckos">손님 개체 조회</button>
+    <button type="button" data-tab="approve" class="on">Approval <span class="cnt" id="cntPending" hidden>0</span></button>
+    <button type="button" data-tab="geckos">Client specimens</button>
   </div>
 
   <!-- ============ 회원 승인 관리 ============ -->
   <section id="tab-approve">
-    <p class="rule">✅ <b>승인</b>하면 손님의 내 개체함이 바로 열립니다. <b>보류</b>는 다시 ‘승인 대기’로 되돌리고, <b>차단</b>은 손님 이용을 막습니다. 모든 변경은 크루 이름으로 수정로그에 남습니다.</p>
+    <p class="rule">✅ <b>Approve</b> opens the client’s collection. <b>Hold</b> returns to pending; <b>Block</b> stops access. Every change is logged under your crew name.</p>
     <div class="sum" id="ownerSum"></div>
     <div class="filters" id="ownerFilters">
-      <button type="button" data-f="all" class="on">전체</button>
-      <button type="button" data-f="pending">승인 대기</button>
-      <button type="button" data-f="approved">승인됨</button>
-      <button type="button" data-f="blocked">차단</button>
+      <button type="button" data-f="all" class="on">All</button>
+      <button type="button" data-f="pending">Pending</button>
+      <button type="button" data-f="approved">Approved</button>
+      <button type="button" data-f="blocked">Blocked</button>
     </div>
     <div class="list" id="ownerList"></div>
     <div id="ownerState"></div>
@@ -155,16 +155,16 @@ header .back{margin-left:auto;font-size:12px;font-weight:800;color:rgba(255,255,
   <!-- ============ 손님 개체 조회 ============ -->
   <section id="tab-geckos" hidden>
     <div class="search">
-      <input id="q" type="search" placeholder="개체명 · 모프 · 보호자 이름" autocomplete="off">
-      <button id="qBtn" type="button">검색</button>
+      <input id="q" type="search" placeholder="Specimen · morph · guardian" autocomplete="off">
+      <button id="qBtn" type="button">Search</button>
     </div>
-    <p class="rule">🔒 <b>프라이멀모프 연동 개체</b>와 손님이 <b>크루 공개를 켠 개체</b>만 보입니다. 비공개 개인 개체는 손님 계정에만 남고 이 화면에 나오지 않습니다.</p>
+    <p class="rule">🔒 Only <b>linked Primalmorph specimens</b> and specimens the client <b>shared</b>. Private specimens never appear here.</p>
     <div class="list" id="list"></div>
     <div id="state"></div>
   </section>
 </div>
 
-<div class="busy" id="busy">불러오는 중…</div>
+<div class="busy" id="busy">Loading…</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -178,16 +178,16 @@ header .back{margin-left:auto;font-size:12px;font-weight:800;color:rgba(255,255,
   function busy(on){$('busy').className='busy'+(on?' on':'')}
   function fmt(d){return String(d||'').replace(/^(\d{4})-(\d{2})-(\d{2})/,function(_,y,m,dd){return y+'.'+m+'.'+dd})}
   function fmtDay(d){var s=String(d||'');return s?fmt(s.slice(0,10)):''}
-  function sex(v){v=String(v||'').toLowerCase();return v==='male'?'수컷':(v==='female'?'암컷':'미구분')}
-  var TYPES={feeding:'급여',weight:'체중',shed:'탈피',mating:'메이팅',laying:'산란',hatching:'해칭',note:'메모'};
-  var STLABEL={pending:'승인 대기',approved:'승인됨',blocked:'차단'};
+  function sex(v){v=String(v||'').toLowerCase();return v==='male'?'Male':(v==='female'?'Female':'Unsexed')}
+  var TYPES={feeding:'Feeding',weight:'Weight',shed:'Shed',mating:'Mating',laying:'Laying',hatching:'Hatching',note:'Note'};
+  var STLABEL={pending:'Pending',approved:'Approved',blocked:'Blocked'};
   var toastT=null;
   function toast(msg){var t=$('toast');t.textContent=msg;t.className='toast on';clearTimeout(toastT);toastT=setTimeout(function(){t.className='toast'},2600)}
   function needLogin(){
     $('ownerList').innerHTML='';$('list').innerHTML='';
     $('mailbar').hidden=true;
-    $('ownerState').innerHTML='<div class="empty"><b>크루 로그인이 필요합니다</b>크루 포털에서 먼저 로그인해 주세요.'+
-      '<div style="margin-top:14px"><a class="btn primary" href="../">크루 포털로 이동</a></div></div>';
+    $('ownerState').innerHTML='<div class="empty"><b>Crew sign-in required</b>Sign in from the crew portal.'+
+      '<div style="margin-top:14px"><a class="btn primary" href="../">Crew portal</a></div></div>';
     $('cntPending').hidden=true;
   }
 
@@ -197,8 +197,8 @@ header .back{margin-left:auto;font-size:12px;font-weight:800;color:rgba(255,255,
     return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body),redirect:'follow'})
       .then(function(r){return r.text()})
       .then(function(t){
-        var d;try{d=JSON.parse(t)}catch(e){throw new Error('서버 응답을 읽을 수 없습니다.')}
-        if(!d.ok)throw new Error(d.error||'요청을 처리하지 못했습니다.');
+        var d;try{d=JSON.parse(t)}catch(e){throw new Error('Could not read the server response.')}
+        if(!d.ok)throw new Error(d.error||'Request failed.');
         return d;
       });
   }
@@ -210,20 +210,20 @@ header .back{margin-left:auto;font-size:12px;font-weight:800;color:rgba(255,255,
 
   function ownerCard(o){
     var memo=o.memo?'<div class="memo">'+esc(o.memo)+'</div>':'';
-    var appr=o.approved_at?('승인 '+fmtDay(o.approved_at)+(o.approved_by?' · '+esc(o.approved_by):'')):'';
+    var appr=o.approved_at?('Approved '+fmtDay(o.approved_at)+(o.approved_by?' · '+esc(o.approved_by):'')):'';
     var acts=''+
-      '<button type="button" class="go" data-act="approved"'+(o.status==='approved'?' disabled':'')+'>승인</button>'+
-      '<button type="button" class="hold" data-act="pending"'+(o.status==='pending'?' disabled':'')+'>보류</button>'+
-      '<button type="button" class="stop" data-act="blocked"'+(o.status==='blocked'?' disabled':'')+'>차단</button>';
-    var mailBtn=(o.status!=='blocked' && o.email)?'<button type="button" class="mailbtn" data-mail="1">📱 앱 설치 메일</button>':'';
+      '<button type="button" class="go" data-act="approved"'+(o.status==='approved'?' disabled':'')+' >Approve</button>'+
+      '<button type="button" class="hold" data-act="pending"'+(o.status==='pending'?' disabled':'')+' >Hold</button>'+
+      '<button type="button" class="stop" data-act="blocked"'+(o.status==='blocked'?' disabled':'')+' >Block</button>';
+    var mailBtn=(o.status!=='blocked' && o.email)?'<button type="button" class="mailbtn" data-mail="1">📱 Install email</button>':'';
     return '<article class="card" data-pid="'+esc(o.pid)+'">'+
       '<div class="top"><div class="ph">👤</div>'+
         '<div style="min-width:0;flex:1">'+
-          '<h3>'+esc(o.display_name||'이름 없음')+stPill(o.status)+'</h3>'+
-          '<div class="meta">'+esc(o.email||'이메일 없음')+'</div>'+
+          '<h3>'+esc(o.display_name||'No name')+stPill(o.status)+'</h3>'+
+          '<div class="meta">'+esc(o.email||'No email')+'</div>'+
         '</div></div>'+
-      '<div class="owner">📞 '+(o.phone?'<a href="tel:'+esc(o.phone)+'">'+esc(o.phone)+'</a>':'<span style="color:var(--gray-400)">연락처 없음</span>')+
-        ' · 가입 '+esc(fmtDay(o.created_at))+' · 개체 <b>'+Number(o.geckos||0)+'</b>마리</div>'+
+      '<div class="owner">📞 '+(o.phone?'<a href="tel:'+esc(o.phone)+'">'+esc(o.phone)+'</a>':'<span style="color:var(--gray-400)">No phone</span>')+
+        ' · joined '+esc(fmtDay(o.created_at))+' · <b>'+Number(o.geckos||0)+'</b> specimens</div>'+
       memo+
       '<div class="acts">'+acts+'</div>'+
       mailBtn+
@@ -237,13 +237,13 @@ header .back{margin-left:auto;font-size:12px;font-weight:800;color:rgba(255,255,
     var blk=OWNERS.filter(function(o){return o.status==='blocked'}).length;
     $('cntPending').hidden=pend===0;
     $('cntPending').textContent=pend;
-    $('ownerSum').innerHTML='<b>'+OWNERS.length+'</b>명 · 승인 대기 <b>'+pend+'</b> · 승인됨 '+appr+' · 차단 '+blk+
-      '<button type="button" class="ref" id="ownerRefresh">↻ 새로고침</button>';
+    $('ownerSum').innerHTML='<b>'+OWNERS.length+'</b> clients · pending <b>'+pend+'</b> · approved '+appr+' · blocked '+blk+
+      '<button type="button" class="ref" id="ownerRefresh">↻ Refresh</button>';
     $('ownerState').innerHTML='';
     var list=OWNERS.filter(function(o){return FILTER==='all'||o.status===FILTER});
     $('ownerList').innerHTML=list.length?list.map(ownerCard).join('') :
-      '<div class="empty"><b>'+(FILTER==='all'?'아직 가입한 손님이 없습니다':(STLABEL[FILTER]+' 손님이 없습니다'))+'</b>'+
-      '손님이 <b>내 개체함(/my/)</b>에서 구글로 로그인하면 이곳에 나타납니다.</div>';
+      '<div class="empty"><b>'+(FILTER==='all'?'No clients yet':(STLABEL[FILTER]+' — none'))+'</b>'+
+      'Clients appear when they sign in to <b>My Collection</b>.</div>';
     var rf=$('ownerRefresh');
     if(rf)rf.onclick=loadOwners;
   }
@@ -256,15 +256,15 @@ header .back{margin-left:auto;font-size:12px;font-weight:800;color:rgba(255,255,
       renderOwners();
     }).catch(function(e){
       $('ownerList').innerHTML='';$('ownerSum').innerHTML='';
-      $('ownerState').innerHTML='<div class="empty"><b>불러오지 못했습니다</b>'+esc(e.message)+
-        '<div style="margin-top:14px"><a class="btn primary" href="../">크루 포털로 이동</a></div></div>';
+      $('ownerState').innerHTML='<div class="empty"><b>Could not load</b>'+esc(e.message)+
+        '<div style="margin-top:14px"><a class="btn primary" href="../">Crew portal</a></div></div>';
     }).then(function(){busy(false)});
   }
 
   function setStatus(pid,status,btn){
     if(!pid)return;
     var o=OWNERS.filter(function(x){return x.pid===pid})[0];
-    if(status==='blocked' && !confirm((o?o.display_name+' 손님':'이 손님')+'의 이용을 차단할까요?'))return;
+    if(status==='blocked' && !confirm('Block '+((o&&o.display_name)||'this client')+'?'))return;
     var card=btn.closest('.card');
     card.querySelectorAll('button').forEach(function(b){b.disabled=true});
     btn.classList.add('busy');
@@ -273,7 +273,7 @@ header .back{margin-left:auto;font-size:12px;font-weight:800;color:rgba(255,255,
       var item=d.item||{};
       for(var i=0;i<OWNERS.length;i++)if(OWNERS[i].pid===pid){OWNERS[i]=Object.assign(OWNERS[i],item)}
       renderOwners();
-      toast((item.display_name||'손님')+' · '+(STLABEL[status]||status));
+      toast((item.display_name||'Client')+' · '+(STLABEL[status]||status));
     }).catch(function(e){
       card.querySelectorAll('button').forEach(function(b){b.disabled=false});
       btn.classList.remove('busy');
@@ -286,15 +286,15 @@ header .back{margin-left:auto;font-size:12px;font-weight:800;color:rgba(255,255,
   function sendApkMail(email,name,btn){
     email=String(email||'').trim();
     name=String(name||'').trim();
-    if(!email){toast('받는 분 이메일을 입력해 주세요.');return;}
-    if(!MAIL_RE.test(email)){toast('이메일 주소를 확인해 주세요.');return;}
+    if(!email){toast('Enter an email.');return;}
+    if(!MAIL_RE.test(email)){toast('Check the email address.');return;}
     if(btn && btn.disabled)return;
-    if(!confirm((name||email)+' 님께 앱 설치 메일을 보낼까요?\n\n받는 사람: '+email))return;
+    if(!confirm('Send the install email to '+(name||email)+'?\n\nTo: '+email))return;
     if(btn){btn.disabled=true;btn.classList.add('busy');}
     busy(true);
     post('my_crew_send_apk_mail',{email:email,name:name}).then(function(d){
-      if(d.sent===false) toast(d.message||'방금 보냈습니다. 잠시 뒤 다시 시도해 주세요.');
-      else toast((name||email)+' · 앱 설치 메일 발송 완료');
+      if(d.sent===false) toast(d.message||'Sent recently. Try again shortly.');
+      else toast((name||email)+' · install email sent');
     }).catch(function(e){
       toast(e.message);
     }).then(function(){
@@ -310,26 +310,26 @@ header .back{margin-left:auto;font-size:12px;font-weight:800;color:rgba(255,255,
     else if(r.type==='weight') d=(p.weight_g||'?')+'g';
     else if(r.type==='shed') d=[p.state,p.body].filter(Boolean).join(' · ');
     else if(r.type==='mating') d=[p.partner,p.method].filter(Boolean).join(' · ');
-    else if(r.type==='laying') d=[(p.eggs||'')+'개',p.clutch_no,p.egg_status].filter(Boolean).join(' · ');
-    else if(r.type==='hatching') d=[(p.hatched||'')+'마리',p.clutch_no,p.morph].filter(Boolean).join(' · ');
+    else if(r.type==='laying') d=[(p.eggs||'')+' eggs',p.clutch_no,p.egg_status].filter(Boolean).join(' · ');
+    else if(r.type==='hatching') d=[(p.hatched||''),p.clutch_no,p.morph].filter(Boolean).join(' · ');
     else d=String(p.text||'');
     return '<div class="rec"><span class="d">'+esc(fmt(r.date)).slice(5)+'</span><span><b>'+esc(t)+'</b> '+esc(d)+'</span></div>';
   }
 
   function card(g){
     var recs=(g.records||[]).slice(0,4).map(recLine).join('');
-    var meta=[g.morph,sex(g.sex),g.weight_g?g.weight_g+'g':'',g.hatch_date?fmt(g.hatch_date)+' 해칭':''].filter(Boolean).join(' · ');
+    var meta=[g.morph,sex(g.sex),g.weight_g?g.weight_g+'g':'',g.hatch_date?'hatched '+fmt(g.hatch_date):''].filter(Boolean).join(' · ');
     return '<article class="card">'+
       '<div class="top"><div class="ph">'+(g.photo_url?'<img src="'+esc(g.photo_url)+'" alt="" loading="lazy">':'🦎')+'</div>'+
       '<div style="min-width:0;flex:1"><h3>'+esc(g.name||'-')+
-        (g.linked?'<span class="badge link">연동 '+esc(g.linked_primalmorph_id||'')+'</span>':'<span class="badge">개인</span>')+
-        (g.share_with_crew?'<span class="badge share">공유</span>':'')+
+        (g.linked?'<span class="badge link">Linked '+esc(g.linked_primalmorph_id||'')+'</span>':'<span class="badge">Private</span>')+
+        (g.share_with_crew?'<span class="badge share">Shared</span>':'')+
       '</h3><div class="meta">'+esc(meta||'—')+'</div></div></div>'+
-      '<div class="owner">👤 <b>'+esc((g.owner&&g.owner.name)||'보호자 미입력')+'</b>'+
+      '<div class="owner">👤 <b>'+esc((g.owner&&g.owner.name)||'No guardian')+'</b>'+
         (g.owner&&g.owner.phone?' · <a href="tel:'+esc(g.owner.phone)+'">'+esc(g.owner.phone)+'</a>':'')+
-        (g.linked?' · <a href="../../g/?id='+encodeURIComponent(g.linked_primalmorph_id)+'" target="_blank" rel="noopener">개체 프로필 →</a>':'')+
+        (g.linked?' · <a href="../../g/?id='+encodeURIComponent(g.linked_primalmorph_id)+'" target="_blank" rel="noopener">Specimen →</a>':'')+
       '</div>'+
-      (recs?'<div class="recs">'+recs+'</div>':'<div class="recs"><div class="rec"><span>아직 기록이 없습니다.</span></div></div>')+
+      (recs?'<div class="recs">'+recs+'</div>':'<div class="recs"><div class="rec"><span>No records.</span></div></div>')+
     '</article>';
   }
 
@@ -339,11 +339,11 @@ header .back{margin-left:auto;font-size:12px;font-weight:800;color:rgba(255,255,
     return post('my_crew_geckos',{q:$('q').value.trim()}).then(function(d){
       $('state').innerHTML='';
       $('list').innerHTML = d.total ? d.items.map(card).join('') :
-        '<div class="empty"><b>공개된 손님 개체가 없습니다</b>손님이 크루 공개를 켜거나 프라이멀모프 개체를 연동하면 여기에 나옵니다.</div>';
+        '<div class="empty"><b>No shared specimens</b>They appear when a client shares a specimen or links a Primalmorph code.</div>';
     }).catch(function(e){
       $('list').innerHTML='';
-      $('state').innerHTML='<div class="empty"><b>불러오지 못했습니다</b>'+esc(e.message)+
-        '<div style="margin-top:14px"><a class="btn primary" href="../">크루 포털로 이동</a></div></div>';
+      $('state').innerHTML='<div class="empty"><b>Could not load</b>'+esc(e.message)+
+        '<div style="margin-top:14px"><a class="btn primary" href="../">Crew portal</a></div></div>';
     }).then(function(){busy(false)});
   }
 

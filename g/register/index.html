@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>내 개체 등록 | PRIMALMORPH SEMINARIUM</title>
-<meta name="description" content="프라이멀모프에서 분양받지 않은 개체도 직접 등록하고 사육 수첩과 QR 라벨을 쓸 수 있습니다.">
+<title>Register Specimen | PRIMALMORPH SEMINARIUM</title>
+<meta name="description" content="Register any specimen for a care log and QR label.">
 <meta name="theme-color" content="#0B0B0B">
 <meta name="robots" content="noindex,follow">
 <link rel="manifest" href="../manifest.json">
@@ -12,7 +12,7 @@
 <link rel="icon" type="image/png" sizes="64x64" href="../../assets/favicon-64.png">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="프라이멀모프">
+<meta name="apple-mobile-web-app-title" content="PRIMALMORPH">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
@@ -84,11 +84,11 @@
 
 <header class="site-head">
   <div class="wrap head-inner">
-    <a class="brand" href="../../" aria-label="프라이멀모프 PRIMALMORPH in 프라이멀모프 세미나리움">
-      <img class="gk" src="../../assets/pm_black_t.png" alt="PRIMALMORPH 프라이멀모프" width="76">
+    <a class="brand" href="../../" aria-label="PRIMALMORPH SEMINARIUM">
+      <img class="gk" src="../../assets/pm_black_t.png" alt="PRIMALMORPH" width="76">
       <span class="divider" aria-hidden="true"></span>
       <span class="pt">
-        <span class="in"><b>IN</b> 프라이멀모프 세미나리움</span>
+        <span class="in"><b>IN</b> SEMINARIUM</span>
       </span>
     </a>
     <a class="head-tel" href="tel:01081036240" style="margin-left:auto">
@@ -102,68 +102,68 @@
   <section class="r-hero">
     <div class="r-wrap">
       <p class="r-eyebrow">VESTIGE · My Collection</p>
-      <h1 class="r-title">내 개체 등록</h1>
-      <p class="r-lead">프라이멀모프에서 분양받지 않은 개체도 괜찮습니다.<br>등록하면 바로 사육 수첩과 QR 라벨을 쓸 수 있어요.</p>
+      <h1 class="r-title">Register</h1>
+      <p class="r-lead">Any specimen, any origin.<br>A care log and QR label, ready at once.</p>
     </div>
   </section>
 
   <div class="r-wrap">
     <form class="g-sec" id="regForm" novalidate>
-      <div class="g-sec-h"><h2><span class="idx">01</span> 개체 정보</h2><span class="hint">* 필수</span></div>
+      <div class="g-sec-h"><h2><span class="idx">01</span> Specimen</h2><span class="hint">* Required</span></div>
 
-      <div class="fldrow"><label for="rfName">개체 이름 <span style="color:#C0392B">*</span></label><input class="inp" id="rfName" maxlength="40" placeholder="예: 크림 / DAL26-777 / 내 첫 크레" required></div>
+      <div class="fldrow"><label for="rfName">Name <span style="color:#C0392B">*</span></label><input class="inp" id="rfName" maxlength="40" placeholder="Cream / DAL26-777" required></div>
 
       <div class="row2">
-        <div class="fldrow"><label for="rfMorph">모프</label><input class="inp" id="rfMorph" maxlength="60" placeholder="예: 슈퍼달마시안"></div>
-        <div class="fldrow"><label for="rfColor">컬러</label><input class="inp" id="rfColor" maxlength="40" placeholder="예: 레드"></div>
+        <div class="fldrow"><label for="rfMorph">Morph</label><input class="inp" id="rfMorph" maxlength="60" placeholder="Super Dalmatian"></div>
+        <div class="fldrow"><label for="rfColor">Color</label><input class="inp" id="rfColor" maxlength="40" placeholder="Red"></div>
       </div>
 
       <div class="row2">
-        <div class="fldrow"><label for="rfBorn">해칭일</label><input class="inp" id="rfBorn" type="date"></div>
-        <div class="fldrow"><label for="rfSex">성별</label>
+        <div class="fldrow"><label for="rfBorn">Hatched</label><input class="inp" id="rfBorn" type="date"></div>
+        <div class="fldrow"><label for="rfSex">Sex</label>
           <select class="inp" id="rfSex">
-            <option value="">미구분</option>
-            <option value="female">암컷</option>
-            <option value="male">수컷</option>
+            <option value="">Unsexed</option>
+            <option value="female">Female</option>
+            <option value="male">Male</option>
           </select>
         </div>
       </div>
 
-      <div class="fldrow"><label for="rfSize">크기</label>
+      <div class="fldrow"><label for="rfSize">Size</label>
         <select class="inp" id="rfSize">
-          <option value="">선택 안 함</option>
-          <option value="hatchling">해칭</option>
-          <option value="juvenile">유체</option>
-          <option value="semi adult">준성체</option>
-          <option value="adult">성체</option>
+          <option value="">—</option>
+          <option value="hatchling">Hatchling</option>
+          <option value="juvenile">Juvenile</option>
+          <option value="semi adult">Sub-adult</option>
+          <option value="adult">Adult</option>
         </select>
       </div>
 
       <div class="row2">
-        <div class="fldrow"><label for="rfSire">부개체 (수컷)</label><input class="inp" id="rfSire" maxlength="40" placeholder="예: 쿠마"></div>
-        <div class="fldrow"><label for="rfDam">모개체 (암컷)</label><input class="inp" id="rfDam" maxlength="40" placeholder="예: 백숙"></div>
+        <div class="fldrow"><label for="rfSire">Sire</label><input class="inp" id="rfSire" maxlength="40" placeholder="Kuma"></div>
+        <div class="fldrow"><label for="rfDam">Dam</label><input class="inp" id="rfDam" maxlength="40" placeholder="Baeksuk"></div>
       </div>
 
       <div class="g-sec" style="margin:0 0 12px;padding:13px;border-color:var(--line)">
-        <div class="fldrow" style="margin:0"><label for="rfPhoto">사진 <span style="font-weight:600;color:var(--gray-400)">선택</span></label>
+        <div class="fldrow" style="margin:0"><label for="rfPhoto">Photo <span style="font-weight:600;color:var(--gray-400)">Optional</span></label>
           <label class="photo-drop" for="rfPhoto" style="cursor:pointer">
-            <img id="rfPhotoPrev" alt="선택한 사진 미리보기">
-            <span class="tx"><b>사진 고르기</b>휴대폰 사진첩에서 고르면 자동으로 줄여서 저장합니다.</span>
+            <img id="rfPhotoPrev" alt="Selected photo">
+            <span class="tx"><b>Choose a photo</b>Resized automatically.</span>
           </label>
           <input type="file" id="rfPhoto" accept="image/*">
         </div>
       </div>
 
-      <div class="g-sec-h" style="margin-top:16px"><h2><span class="idx">02</span> 보호자 <span class="hint">선택</span></h2></div>
+      <div class="g-sec-h" style="margin-top:16px"><h2><span class="idx">02</span> Guardian <span class="hint">Optional</span></h2></div>
       <div class="row2">
-        <div class="fldrow"><label for="rfWho">이름</label><input class="inp" id="rfWho" maxlength="30" placeholder="예: 김승현"></div>
-        <div class="fldrow"><label for="rfPhone">연락처</label><input class="inp" id="rfPhone" inputmode="tel" maxlength="20" placeholder="010-0000-0000"></div>
+        <div class="fldrow"><label for="rfWho">Name</label><input class="inp" id="rfWho" maxlength="30" placeholder="Name"></div>
+        <div class="fldrow"><label for="rfPhone">Phone</label><input class="inp" id="rfPhone" inputmode="tel" maxlength="20" placeholder="010-0000-0000"></div>
       </div>
-      <div class="fldrow"><label for="rfMemo">메모</label><textarea class="inp" id="rfMemo" rows="2" maxlength="300" placeholder="예: 작년 겨울에 데려옴 / 왼쪽 눈 반점"></textarea></div>
+      <div class="fldrow"><label for="rfMemo">Note</label><textarea class="inp" id="rfMemo" rows="2" maxlength="300" placeholder="Since last winter / spot on left eye"></textarea></div>
 
-      <button class="g-btn g-btn--primary" id="rfSave" type="submit">등록하고 QR 만들기 →</button>
+      <button class="g-btn g-btn--primary" id="rfSave" type="submit">Register &amp; create QR →</button>
       <p class="msg" id="rfMsg"></p>
-      <p class="note">등록한 개체는 프라이멀모프 고객등록개체 시트에 저장되고, 이 브라우저에 ‘내 개체’로 기억됩니다. 등록한 QR은 어떤 기기에서든 찍으면 열립니다.</p>
+      <p class="note">Saved to the Primalmorph customer sheet and remembered in this browser. The QR opens on any device.</p>
     </form>
 
     <section class="g-sec" id="doneBox" hidden>
@@ -171,22 +171,22 @@
         <div class="qrbox" id="doneQr"></div>
         <div>
           <div class="code" id="doneName">—</div>
-          <p class="note" style="margin-top:4px">사육 수첩과 라벨에 쓰는 개체 ID</p>
+          <p class="note" style="margin-top:4px">Specimen ID for the care log and label</p>
           <div class="code" id="doneCid" style="font-size:16px;margin-top:6px">—</div>
         </div>
         <div class="url" id="doneUrl">—</div>
         <p class="note" id="doneNote" hidden></p>
         <div style="display:grid;gap:8px;width:100%">
-          <a class="g-btn g-btn--primary" id="doneCare" href="#">사육 수첩 열기 →</a>
-          <a class="g-btn g-btn--dark" id="doneLabel" href="#">QR 라벨 인쇄 →</a>
-          <button class="g-btn g-btn--ghost" id="doneCopy" type="button">링크 복사</button>
-          <a class="g-btn g-btn--ghost" id="doneAgain" href="#">다른 개체 등록</a>
+          <a class="g-btn g-btn--primary" id="doneCare" href="#">Open Care Log →</a>
+          <a class="g-btn g-btn--dark" id="doneLabel" href="#">Print QR Label →</a>
+          <button class="g-btn g-btn--ghost" id="doneCopy" type="button">Copy link</button>
+          <a class="g-btn g-btn--ghost" id="doneAgain" href="#">Register another</a>
         </div>
       </div>
     </section>
 
     <section class="g-sec">
-      <div class="g-sec-h"><h2><span class="idx">MY</span> 이 브라우저의 내 개체</h2><span class="hint" id="mineCount"></span></div>
+      <div class="g-sec-h"><h2><span class="idx">MY</span> In this browser</h2><span class="hint" id="mineCount"></span></div>
       <div class="mine" id="mineList"></div>
     </section>
 
@@ -203,7 +203,7 @@
   <div class="wrap">
     <div class="foot-bottom">
       <span>© <span id="year">2026</span> PRIMALMORPH SEMINARIUM</span>
-      <span>운영 프라이멀모프 세미나리움 · 프라이멀모프 브리딩</span>
+      <span>Primalmorph Seminarium · Primalmorph breeding</span>
     </div>
   </div>
 </footer>
@@ -251,7 +251,7 @@
       signal: ctrl ? ctrl.signal : undefined
     }).then(function (r) { return r.text(); })
       .then(function (txt) {
-        try { return JSON.parse(txt); } catch (e) { throw new Error('서버 응답을 읽을 수 없습니다.'); }
+        try { return JSON.parse(txt); } catch (e) { throw new Error('Could not read the server response.'); }
       })
       .catch(function () {
         var q = Object.keys(body).map(function (k) {
@@ -262,7 +262,7 @@
         return fetch(API + '?' + q, { method: 'GET', redirect: 'follow' }).then(function (res) {
           return res.text();
         }).then(function (t2) {
-          try { return JSON.parse(t2); } catch (e2) { throw new Error('서버에 연결하지 못했습니다.'); }
+          try { return JSON.parse(t2); } catch (e2) { throw new Error('Could not reach the server.'); }
         });
       })
       .finally(function () { clearTimeout(timer); });
@@ -280,15 +280,15 @@
   }
   function renderMine() {
     var list = mine();
-    $('mineCount').textContent = list.length ? list.length + '마리' : '';
+    $('mineCount').textContent = list.length ? list.length + '' : '';
     if (!list.length) {
-      $('mineList').innerHTML = '<div class="empty">아직 등록한 개체가 없습니다.<br>위에서 첫 개체를 등록해 보세요.</div>';
+      $('mineList').innerHTML = '<div class="empty">No specimens yet.<br>Register the first one above.</div>';
       return;
     }
     $('mineList').innerHTML = list.slice().reverse().map(function (m) {
       return '<a href="../?cid=' + encodeURIComponent(m.cid) + '">' +
         '<span><b>' + esc(m.name || m.cid) + '</b><span>' + esc([m.morph, m.borned, m.cid].filter(Boolean).join(' · ')) + '</span></span>' +
-        '<span style="font-size:12px;font-weight:900;color:var(--lime-ink)">열기 →</span></a>';
+        '<span style="font-size:12px;font-weight:900;color:var(--lime-ink)">Open →</span></a>';
     }).join('');
   }
 
@@ -316,7 +316,7 @@
         prev.src = photoData;
         prev.classList.add('on');
       };
-      img.onerror = function () { setMsg('사진을 읽지 못했습니다. 다른 사진으로 시도해 주세요.', 'err'); };
+      img.onerror = function () { setMsg('Could not read the photo. Try another.', 'err'); };
       img.src = reader.result;
     };
     reader.readAsDataURL(file);
@@ -339,13 +339,13 @@
   async function submit(e) {
     if (e) e.preventDefault();
     var name = $('rfName').value.trim();
-    if (!name) { setMsg('개체 이름을 입력해 주세요.', 'err'); $('rfName').focus(); return; }
+    if (!name) { setMsg('Enter a name.', 'err'); $('rfName').focus(); return; }
     var who = $('rfWho').value.trim();
     var phone = $('rfPhone').value.trim();
     var btn = $('rfSave');
     btn.disabled = true;
-    btn.textContent = '등록 중…';
-    setMsg('등록하고 QR을 만드는 중입니다…');
+    btn.textContent = 'Registering…';
+    setMsg('Registering and creating the QR…');
     try {
       var res = await call({
         action: 'register_custom_gecko',
@@ -362,7 +362,7 @@
         memo: $('rfMemo').value.trim(),
         photoData: photoData || ''
       });
-      if (!res || !res.ok) throw new Error((res && res.error) || '등록하지 못했습니다.');
+      if (!res || !res.ok) throw new Error((res && res.error) || 'Could not register.');
       var item = res.item || { cid: res.cid, name: res.name };
       var list = mine().filter(function (m) { return m.cid !== item.cid; });
       list.push(item);
@@ -379,13 +379,13 @@
       $('doneCopy').onclick = function () {
         var t = res.url;
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(t).then(function () { toast('링크를 복사했습니다'); }, function () { toast(t); });
+          navigator.clipboard.writeText(t).then(function () { toast('Link copied'); }, function () { toast(t); });
         } else { toast(t); }
       };
       var note = $('doneNote');
       if (photoData && !res.photo) {
         note.hidden = false;
-        note.textContent = '사진은 아직 저장되지 않았습니다. 상담으로 사진을 보내 주시면 등록해 드립니다.';
+        note.textContent = 'Photo not saved yet. Send it to the Seminarium to add it.';
       } else {
         note.hidden = true;
         note.textContent = '';
@@ -399,7 +399,7 @@
       setMsg(ex.message, 'err');
     } finally {
       btn.disabled = false;
-      btn.textContent = '등록하고 QR 만들기 →';
+      btn.textContent = 'Register & create QR →';
     }
   }
   $('regForm').addEventListener('submit', submit);

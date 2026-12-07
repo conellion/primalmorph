@@ -13,6 +13,14 @@
   var REACTIONS = ['잘 먹음', '보통', '무반응', '거식'];
   var SHEDS = ['했음', '진행중', '안 함'];
   var SHED_STATES = ['완전', '부분', '부전'];
+  /* 저장값은 그대로, 화면만 영문 */
+  var VIEW = {
+    '슈퍼푸드': 'Superfood', '귀뚜라미': 'Cricket', '밀웜': 'Mealworm', '두비아': 'Dubia', '기타': 'Other',
+    '잘 먹음': 'Good', '보통': 'Fair', '무반응': 'None', '거식': 'Refused',
+    '했음': 'Yes', '진행중': 'In progress', '안 함': 'No',
+    '완전': 'Complete', '부분': 'Partial', '부전': 'Incomplete'
+  };
+  function view(v) { return VIEW[v] || v; }
 
   var S = {
     type: 'g', code: '', name: '', records: [],
@@ -48,10 +56,10 @@
   function relDay(v) {
     var n = daysAgo(v);
     if (n === null) return '';
-    if (n === 0) return '오늘';
-    if (n === 1) return '어제';
-    if (n < 0) return Math.abs(n) + '일 뒤';
-    return n + '일 전';
+    if (n === 0) return 'Today';
+    if (n === 1) return 'Yesterday';
+    if (n < 0) return 'In ' + Math.abs(n) + 'd';
+    return n + 'd ago';
   }
 
   function call(params, timeoutMs) {
@@ -70,7 +78,7 @@
     }).then(function (r) {
       return r.text();
     }).then(function (txt) {
-      try { return JSON.parse(txt); } catch (e) { throw new Error('서버 응답을 읽을 수 없습니다.'); }
+      try { return JSON.parse(txt); } catch (e) { throw new Error('Could not read the server response.'); }
     }).catch(function () {
       var q = Object.keys(body).map(function (k) {
         var v = body[k];
@@ -80,7 +88,7 @@
       return fetch(API + '?' + q, { method: 'GET', redirect: 'follow' }).then(function (res) {
         return res.text();
       }).then(function (t2) {
-        try { return JSON.parse(t2); } catch (e2) { throw new Error('서버에 연결하지 못했습니다.'); }
+        try { return JSON.parse(t2); } catch (e2) { throw new Error('Could not reach the server.'); }
       });
     }).finally(function () { clearTimeout(timer); });
   }
@@ -97,7 +105,7 @@
     var box = $(id);
     if (!box) return;
     box.innerHTML = values.map(function (v) {
-      return '<button type="button" class="c-chip-btn' + (S.pick[key] === v ? ' on' : '') + '" data-chip="' + esc(key) + '" data-val="' + esc(v) + '">' + esc(v) + '</button>';
+      return '<button type="button" class="c-chip-btn' + (S.pick[key] === v ? ' on' : '') + '" data-chip="' + esc(key) + '" data-val="' + esc(v) + '">' + esc(view(v)) + '</button>';
     }).join('');
   }
   function renderChips() {
@@ -130,18 +138,18 @@
       if (/거식|무반응/.test(feeds[i].reaction)) badStreak++;
       else break;
     }
-    if (badStreak >= 2) out.push('급여 거식·무반응 ' + badStreak + '회 연속');
+    if (badStreak >= 2) out.push('Refused or no response ' + badStreak + ' feeds in a row');
 
     var ws = weightSeries();
     if (ws.length >= 2) {
       var last = ws[ws.length - 1], prev = ws[ws.length - 2];
       if (last.w < prev.w * 0.9) {
         var gap = daysAgo(prev.date);
-        if (gap === null || gap <= 14) out.push('체중 급감 ' + prev.w + 'g → ' + last.w + 'g');
+        if (gap === null || gap <= 14) out.push('Weight drop ' + prev.w + 'g → ' + last.w + 'g');
       }
     }
     var lastShed = S.records.filter(function (r) { return r.shedState; })[0];
-    if (lastShed && /부전|미완|불완/.test(lastShed.shedState)) out.push('탈피 부전 신호');
+    if (lastShed && /부전|미완|불완/.test(lastShed.shedState)) out.push('Incomplete shed');
     return out;
   }
 
@@ -172,10 +180,10 @@
     var shed = S.records.filter(function (r) { return r.shed === '했음' || r.shed === '진행중'; })[0];
 
     var cells = [
-      { k: '최근 체중', v: last ? last.w + 'g' : '—', s: last ? relDay(last.date) : '기록 없음' },
-      { k: '직전 대비', v: change || '—', s: ws.length >= 2 ? '체중 변화' : '기록 2회부터' },
-      { k: '최근 7일 급여', v: week + '회', s: '급여 기록' },
-      { k: '마지막 탈피', v: shed ? relDay(shed.date) : '—', s: shed ? fmtDate(shed.date) : '기록 없음' }
+      { k: 'Weight', v: last ? last.w + 'g' : '—', s: last ? relDay(last.date) : 'No records' },
+      { k: 'Change', v: change || '—', s: ws.length >= 2 ? 'Since last' : 'From 2 records' },
+      { k: 'Feeds · 7d', v: week + '', s: 'Feeding records' },
+      { k: 'Last shed', v: shed ? relDay(shed.date) : '—', s: shed ? fmtDate(shed.date) : 'No records' }
     ];
     box.innerHTML = cells.map(function (c) {
       return '<div class="care-stat"><span>' + esc(c.k) + '</span><b>' + esc(c.v) + '</b><i>' + esc(c.s) + '</i></div>';
@@ -189,10 +197,10 @@
     if (!sig.length) { box.hidden = true; box.innerHTML = ''; return; }
     box.hidden = false;
     box.innerHTML = '<div class="ca-ic">⚠️</div><div class="ca-tx">' +
-      '<b>컨디션 신호가 보입니다</b>' +
+      '<b>Condition signals</b>' +
       '<ul>' + sig.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>' +
-      '<p>기록이 쌓일수록 판단이 정확해집니다. 걱정되시면 개체 정보와 함께 바로 상담해 보세요.</p>' +
-      '<a class="ca-btn" href="' + esc(consultHref()) + '">프라이멀모프 건강상담·호텔링 →</a></div>';
+      '<p>More records sharpen the read. If concerned, send the record with an enquiry.</p>' +
+      '<a class="ca-btn" href="' + esc(consultHref()) + '">Health · boarding →</a></div>';
   }
 
   function renderChart() {
@@ -200,7 +208,7 @@
     if (!box) return;
     var ws = weightSeries();
     if (ws.length < 2) {
-      box.innerHTML = '<div class="empty">체중을 2회 이상 기록하면 추이가 그려집니다.</div>';
+      box.innerHTML = '<div class="empty">Two weight records draw the trend.</div>';
       return;
     }
     var W = 320, H = 120, padL = 34, padR = 10, padT = 14, padB = 24;
@@ -217,7 +225,7 @@
       return '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(p.w).toFixed(1) + '" r="2.4" fill="#0B0B0B"/>';
     }).join('');
     box.innerHTML =
-      '<svg viewBox="0 0 ' + W + ' ' + H + '" class="care-svg" role="img" aria-label="체중 추이">' +
+      '<svg viewBox="0 0 ' + W + ' ' + H + '" class="care-svg" role="img" aria-label="Weight trend">' +
       '<line x1="' + padL + '" y1="' + (H - padB) + '" x2="' + (W - padR) + '" y2="' + (H - padB) + '" stroke="#D9D9D4" stroke-width="1"/>' +
       '<polygon points="' + area + '" fill="rgba(184,80,28,.22)"/>' +
       '<polyline points="' + pts + '" fill="none" stroke="#0B0B0B" stroke-width="1.8" stroke-linejoin="round"/>' +
@@ -227,24 +235,24 @@
       '<text x="' + padL + '" y="' + (H - 8) + '" font-size="9" font-weight="700" fill="#6B6B6B">' + esc(fmtDate(ws[0].date)) + '</text>' +
       '<text x="' + (W - padR) + '" y="' + (H - 8) + '" font-size="9" font-weight="700" fill="#6B6B6B" text-anchor="end">' + esc(fmtDate(ws[ws.length - 1].date)) + '</text>' +
       '</svg>' +
-      '<p class="care-chart-cap">최근 체중 ' + ws[ws.length - 1].w + 'g · 총 ' + ws.length + '회 기록</p>';
+      '<p class="care-chart-cap">Last ' + ws[ws.length - 1].w + 'g · ' + ws.length + ' records</p>';
   }
 
   function renderList() {
     var box = $('careList');
     if (!box) return;
-    $('careCount').textContent = S.records.length ? S.records.length + '건' : '';
+    $('careCount').textContent = S.records.length ? S.records.length : '';
     if (!S.records.length) {
-      box.innerHTML = '<div class="empty"><b>아직 기록이 없습니다</b>오늘 급여·체중·탈피를 한 줄씩 남겨 보세요. 기록은 프라이멀모프 구글 시트에 저장됩니다.</div>';
+      box.innerHTML = '<div class="empty"><b>No records yet</b>Start with today\'s feeding, weight, or shed. Records go to the Primalmorph sheet.</div>';
       return;
     }
     box.innerHTML = S.records.slice(0, 60).map(function (r) {
       var chips = [];
       if (r.food || r.amount || r.reaction) {
-        chips.push('<span class="c-chip">🍽 ' + esc([r.food, r.amount, r.reaction].filter(Boolean).join(' · ')) + '</span>');
+        chips.push('<span class="c-chip">🍽 ' + esc([view(r.food), r.amount, view(r.reaction)].filter(Boolean).join(' · ')) + '</span>');
       }
       if (r.weight) chips.push('<span class="c-chip">⚖️ ' + esc(r.weight) + 'g</span>');
-      if (r.shed || r.shedState) chips.push('<span class="c-chip">🌀 탈피 ' + esc([r.shed, r.shedState].filter(Boolean).join(' · ')) + '</span>');
+      if (r.shed || r.shedState) chips.push('<span class="c-chip">🌀 Shed ' + esc([view(r.shed), view(r.shedState)].filter(Boolean).join(' · ')) + '</span>');
       return '<div class="care-item">' +
         '<div class="care-item-h"><b>' + esc(fmtDate(r.date)) + '</b><span>' + esc(relDay(r.date)) + '</span></div>' +
         (chips.length ? '<div class="care-chips">' + chips.join('') + '</div>' : '') +
@@ -269,10 +277,10 @@
 
   async function load() {
     if (!S.code) return;
-    setMsg('기록을 불러오는 중…');
+    setMsg('Loading…');
     try {
       var res = await call({ action: 'get_care_logs', type: S.type, code: S.code, limit: 200 });
-      if (!res || !res.ok) throw new Error((res && res.error) || '기록을 불러오지 못했습니다.');
+      if (!res || !res.ok) throw new Error((res && res.error) || 'Could not load records.');
       S.records = (res.items || []).map(function (r) { r.date = fmtDate(r.date); return r; });
       S.loaded = true;
       setMsg('');
@@ -303,16 +311,16 @@
     };
     if (!payload.food && !payload.amount && !payload.reaction && !payload.weight &&
         !payload.shed && !payload.shedState && !payload.memo) {
-      setMsg('급여·체중·탈피·메모 중 하나는 적어 주세요.', 'err');
+      setMsg('Add a feeding, weight, shed, or note.', 'err');
       return;
     }
     var btn = $('cfSave');
     S.busy = true;
     btn.disabled = true;
-    btn.textContent = '저장 중…';
+    btn.textContent = 'Saving…';
     try {
       var res = await call(payload);
-      if (!res || !res.ok) throw new Error((res && res.error) || '저장하지 못했습니다.');
+      if (!res || !res.ok) throw new Error((res && res.error) || 'Could not save.');
       var item = res.item;
       item.date = fmtDate(item.date);
       S.records.unshift(item);
@@ -322,13 +330,13 @@
       $('cfMemo').value = '';
       S.pick = { food: '', reaction: '', shed: '', shedState: '' };
       renderChips();
-      setMsg('저장했습니다 · 프라이멀모프 시트에 반영됨', 'ok');
+      setMsg('Saved to the Primalmorph sheet', 'ok');
     } catch (ex) {
       setMsg(ex.message, 'err');
     } finally {
       S.busy = false;
       btn.disabled = false;
-      btn.textContent = '기록 저장';
+      btn.textContent = 'Save record';
     }
   }
 
@@ -343,8 +351,8 @@
     $('cfPhone').value = who.phone || '';
     $('cfDate').value = todayISO();
     $('careWho').textContent = S.type === 'c'
-      ? S.name + ' · 내가 등록한 개체'
-      : S.name + ' · 프라이멀모프 분양 개체';
+      ? S.name + ' · My specimen'
+      : S.name + ' · Primalmorph specimen';
     renderChips();
     if (!$('careForm')._bound) {
       $('careForm').addEventListener('submit', save);

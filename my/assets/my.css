@@ -12,7 +12,7 @@
   --radius:14px;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;background:#F5F5F2}
 body{
   margin:0;background:var(--cream);color:var(--ink);
   font-family:var(--font-sans);font-size:15px;line-height:1.6;letter-spacing:-.01em;
@@ -48,6 +48,16 @@ input,textarea,select{font:inherit}
 .user-chip .av{width:26px;height:26px;border-radius:50%;background:var(--lime);color:#0B0B0B;display:grid;place-items:center;font-weight:900;font-size:11px;overflow:hidden}
 .user-chip .av img{width:100%;height:100%;object-fit:cover}
 .user-chip .nm{font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+@media (max-width:540px){
+  .my-head .wrap{gap:8px}
+  .brand img.gk{height:26px}
+  .head-link{display:none}
+  .brand .t{display:none}
+  .brand .div{display:none}
+  .user-chip{max-width:40px}
+  .user-chip .nm{display:none}
+}
 
 /* ---------- banner ---------- */
 .banner{background:#FFF3CF;border-bottom:1px solid #F0DEA8;color:#6b4e00}
@@ -231,7 +241,9 @@ textarea.inp{min-height:76px;resize:vertical;line-height:1.55}
 .hw-top .dd{margin-left:auto;font-family:var(--font-display);font-size:13px;font-weight:900;padding:4px 9px;border-radius:999px;background:var(--paper-soft);border:1px solid var(--line)}
 .hw-card.alert .dd{background:#FDECEA;border-color:#F3C4BE;color:var(--red)}
 .hw-card.warn .dd{background:#FFF6DE;border-color:#F0DCA4;color:var(--amber)}
-.hw-row{display:flex;justify-content:space-between;gap:8px;font-size:12px;margin-top:8px;color:var(--gray-700)}
+.hw-row{display:grid;grid-template-columns:88px minmax(0,1fr);gap:4px 10px;align-items:baseline;font-size:12px;margin-top:8px;color:var(--gray-700)}
+.hw-row span{line-height:1.4}
+.hw-row b{font-weight:800;color:var(--gray-900);line-height:1.45;word-break:keep-all}
 .hw-row b{font-weight:800;color:var(--gray-900)}
 .bar{margin-top:8px;height:7px;border-radius:999px;background:var(--paper-soft);border:1px solid var(--line);overflow:hidden}
 .bar>i{display:block;height:100%;background:var(--lime-deep)}

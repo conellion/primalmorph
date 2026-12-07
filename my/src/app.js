@@ -16,13 +16,13 @@
   var LS = 'gd_my_auth_v1';
 
   var TYPES = [
-    { id: 'feeding', name: '급여', ic: '🍽️' },
-    { id: 'weight', name: '체중', ic: '⚖️' },
-    { id: 'shed', name: '탈피', ic: '🌿' },
-    { id: 'mating', name: '메이팅', ic: '💞' },
-    { id: 'laying', name: '산란', ic: '🥚' },
-    { id: 'hatching', name: '해칭', ic: '🐣' },
-    { id: 'note', name: '메모', ic: '📝' }
+    { id: 'feeding', name: 'Feeding', ic: '🍽️' },
+    { id: 'weight', name: 'Weight', ic: '⚖️' },
+    { id: 'shed', name: 'Shed', ic: '🌿' },
+    { id: 'mating', name: 'Mating', ic: '💞' },
+    { id: 'laying', name: 'Laying', ic: '🥚' },
+    { id: 'hatching', name: 'Hatching', ic: '🐣' },
+    { id: 'note', name: 'Note', ic: '📝' }
   ];
   var FOODS = ['슈퍼푸드', '귀뚜라미', '밀웜', '두비아', '기타'];
   var REACTIONS = ['잘 먹음', '보통', '무반응', '거식'];
@@ -30,7 +30,17 @@
   var SHED_BODY = ['전신', '부분'];
   var METHODS = ['자연', '인공'];
   var EGG_STATE = ['정상', '중지란', '곰팡이'];
-  var SEX = [{ v: 'male', t: '수컷 ♂' }, { v: 'female', t: '암컷 ♀' }, { v: '', t: '미구분' }];
+  var SEX = [{ v: 'male', t: 'Male ♂' }, { v: 'female', t: 'Female ♀' }, { v: '', t: 'Unsexed' }];
+  /* 저장값은 그대로 두고 화면에서만 영문으로 보여 준다 */
+  var VIEW = {
+    '슈퍼푸드': 'Superfood', '귀뚜라미': 'Cricket', '밀웜': 'Mealworm', '두비아': 'Dubia', '기타': 'Other',
+    '잘 먹음': 'Good', '보통': 'Fair', '무반응': 'None', '거식': 'Refused',
+    '완전': 'Complete', '부분': 'Partial', '부전': 'Incomplete', '전신': 'Full body',
+    '자연': 'Natural', '인공': 'Assisted',
+    '정상': 'Fertile', '중지란': 'Slug', '곰팡이': 'Mold',
+    '수컷': 'Male', '암컷': 'Female', '미구분': 'Unsexed'
+  };
+  function view(v) { return VIEW[v] || v; }
 
   var LAY_FROM = 21, LAY_TO = 45;         /* 메이팅 → 산란 예정창 */
   var HATCH_DUE = 60, HATCH_MIN = 55, HATCH_MAX = 75, HATCH_WARN = 70;
@@ -88,9 +98,9 @@
   }
   function sexText(v) {
     var t = String(v || '').toLowerCase();
-    if (t === 'male' || t === 'm' || t === '수컷') return '수컷';
-    if (t === 'female' || t === 'f' || t === '암컷') return '암컷';
-    return '미구분';
+    if (t === 'male' || t === 'm' || t === '수컷') return 'Male';
+    if (t === 'female' || t === 'f' || t === '암컷') return 'Female';
+    return 'Unsexed';
   }
   function toast(msg) {
     var t = $('lbToast');
@@ -118,7 +128,7 @@
 
   /* ---------------- 서버 ---------------- */
   function api(action, extra) {
-    if (!API) return Promise.reject(new Error('서버 주소가 설정되지 않았습니다.'));
+    if (!API) return Promise.reject(new Error('Server address is not set.'));
     var body = {};
     body.action = action;
     if (S.token) body.id_token = S.token;
@@ -131,8 +141,8 @@
     }).then(function (r) { return r.text(); })
       .then(function (txt) {
         var d;
-        try { d = JSON.parse(txt); } catch (e) { throw new Error('서버 응답을 읽을 수 없습니다. 잠시 후 다시 시도해 주세요.'); }
-        if (!d || !d.ok) throw new Error((d && d.error) || '요청을 처리하지 못했습니다.');
+        try { d = JSON.parse(txt); } catch (e) { throw new Error('Could not read the server response.'); }
+        if (!d || !d.ok) throw new Error((d && d.error) || 'Request failed.');
         return d;
       });
   }
@@ -156,7 +166,7 @@
 
   function initGoogle() {
     if (!CLIENT) {
-      $('gbtn').innerHTML = '<p class="tiny" style="padding:10px 0">로그인 버튼은 <b>GOOGLE_CLIENT_ID</b> 설정 후 나타납니다.</p>';
+      $('gbtn').innerHTML = '<p class="tiny" style="padding:10px 0">Sign-in appears after <b>GOOGLE_CLIENT_ID</b> is set.</p>';
       return;
     }
     var s = document.createElement('script');
@@ -176,11 +186,11 @@
           text: 'signin_with', logo_alignment: 'left', width: 300
         });
       } catch (e) {
-        $('gbtn').innerHTML = '<p class="tiny" style="color:var(--red)">구글 로그인을 불러오지 못했습니다: ' + esc(e.message) + '</p>';
+        $('gbtn').innerHTML = '<p class="tiny" style="color:var(--red)">Could not load Google sign-in: ' + esc(e.message) + '</p>';
       }
     };
     s.onerror = function () {
-      $('gbtn').innerHTML = '<p class="tiny" style="color:var(--red)">구글 로그인 스크립트를 불러오지 못했습니다. 네트워크를 확인해 주세요.</p>';
+      $('gbtn').innerHTML = '<p class="tiny" style="color:var(--red)">Could not load the Google script. Check the network.</p>';
     };
     document.head.appendChild(s);
   }
@@ -254,7 +264,7 @@
     $('userChip').hidden = true;
     var o = S.owner || {};
     var nm = o.display_name || (S.ident && S.ident.name) || '';
-    $('userName').textContent = nm || '내 계정';
+    $('userName').textContent = nm || 'My account';
     $('userAv').textContent = String(nm || '·').slice(0, 1);
     $('pendName').value = nm;
     $('pendPhone').value = o.phone || '';
@@ -269,52 +279,52 @@
     $('blocked').hidden = false;
     $('userChip').hidden = true;
     var nm = (S.owner && S.owner.display_name) || (S.ident && S.ident.name) || '';
-    $('userName').textContent = nm || '내 계정';
+    $('userName').textContent = nm || 'My account';
     $('userAv').textContent = String(nm || '·').slice(0, 1);
     window.scrollTo({ top: 0, behavior: 'auto' });
   }
 
   function savePending() {
-    if (S.demo || S.preview) { toast('미리보기에서는 저장되지 않습니다'); return; }
+    if (S.demo || S.preview) { toast('Preview only'); return; }
     var name = $('pendName').value.trim();
-    if (!name) { msg('pendMsg', '이름을 입력해 주세요.', 'err'); return; }
+    if (!name) { msg('pendMsg', 'Enter a name.', 'err'); return; }
     var btn = $('pendSave');
     btn.disabled = true;
-    msg('pendMsg', '저장 중…');
+    msg('pendMsg', 'Saving…');
     api('my_update_owner', {
       display_name: name,
       phone: $('pendPhone').value.trim(),
       memo: $('pendMemo').value.trim()
     }).then(function (d) {
       S.owner = d.owner || S.owner;
-      msg('pendMsg', '저장했습니다. 매장·크루가 확인하면 승인됩니다.', 'ok');
-      toast('승인 신청 정보를 저장했습니다');
+      msg('pendMsg', 'Saved. The crew will review it.', 'ok');
+      toast('Request saved');
     }).catch(function (e) { msg('pendMsg', e.message, 'err'); })
       .then(function () { btn.disabled = false; });
   }
 
   function refreshApproval() {
-    if (S.demo || S.preview) { toast('미리보기입니다 · 실제 계정과 무관합니다'); return; }
+    if (S.demo || S.preview) { toast('Preview · not a real account'); return; }
     var btn = $('pendRefresh');
     btn.disabled = true;
-    msg('pendMsg', '승인 상태를 확인하는 중…');
+    msg('pendMsg', 'Checking…');
     api('my_me').then(function (d) {
       var st = applyMe(d);
-      if (st === 'pending') msg('pendMsg', '아직 승인 대기 중입니다. 매장·크루에 확인해 주세요.', '');
-      else if (st === 'blocked') msg('pendMsg', '이용이 제한된 상태입니다. 매장에 문의해 주세요.', 'err');
+      if (st === 'pending') msg('pendMsg', 'Still pending. Ask the crew.', '');
+      else if (st === 'blocked') msg('pendMsg', 'Access is restricted. Contact the crew.', 'err');
     }).catch(function (e) { msg('pendMsg', e.message, 'err'); })
       .then(function () { btn.disabled = false; });
   }
 
   function showGatePreview(kind) {
     S.preview = kind;
-    S.ident = { name: '미리보기 손님', email: 'preview@primalmorph', picture: '' };
+    S.ident = { name: 'Preview guest', email: 'preview@primalmorph', picture: '' };
     S.owner = {
-      display_name: '미리보기 손님', email: 'preview@primalmorph', phone: '', memo: '',
+      display_name: 'Preview guest', email: 'preview@primalmorph', phone: '', memo: '',
       status: kind === 'blocked' ? 'blocked' : 'pending'
     };
     if (kind === 'blocked') showBlocked(); else showPending();
-    toast('미리보기입니다 · 실제 계정과 무관합니다');
+    toast('Preview · not a real account');
   }
 
   function showCfgBanner(on) {
@@ -334,10 +344,10 @@
   }
 
   function renderHead() {
-    var name = (S.owner && S.owner.display_name) || (S.ident && S.ident.name) || '내 계정';
+    var name = (S.owner && S.owner.display_name) || (S.ident && S.ident.name) || 'My account';
     var mail = (S.owner && S.owner.email) || (S.ident && S.ident.email) || '';
     $('whoName').textContent = name;
-    $('whoMail').textContent = S.demo ? '미리보기 (저장되지 않습니다)' : mail;
+    $('whoMail').textContent = S.demo ? 'Preview · not saved' : mail;
     $('userChip').hidden = false;
     $('userName').textContent = name;
     var av = $('userAv');
@@ -351,9 +361,9 @@
     S.geckos.forEach(function (g) { var b = breeding(g); if (b.state) active++; });
     var shared = S.geckos.filter(function (g) { return g.share_with_crew; }).length;
     $('statRow').innerHTML =
-      '<div class="stat"><div class="k">Geckos</div><div class="v">' + S.geckos.length + '<small>마리</small></div></div>' +
-      '<div class="stat"><div class="k">Breeding</div><div class="v">' + active + '<small>진행</small></div></div>' +
-      '<div class="stat"><div class="k">Shared</div><div class="v">' + shared + '<small>공유</small></div></div>';
+      '<div class="stat"><div class="k">Specimens</div><div class="v">' + S.geckos.length + '</div></div>' +
+      '<div class="stat"><div class="k">Breeding</div><div class="v">' + active + '</div></div>' +
+      '<div class="stat"><div class="k">Shared</div><div class="v">' + shared + '</div></div>';
   }
 
   function geckoById(id) {
@@ -374,20 +384,20 @@
       if (g.morph) bits.push(esc(g.morph));
       bits.push(sexText(g.sex));
       if (g.weight_g) bits.push('<b>' + esc(g.weight_g) + 'g</b>');
-      if (g.hatch_date) bits.push(fmtDot(g.hatch_date) + ' 해칭');
+      if (g.hatch_date) bits.push('Hatched ' + fmtDot(g.hatch_date));
       return '<article class="gcard" data-id="' + esc(g.gecko_id) + '">' +
         '<div class="ph">' + (g.photo_url ? '<img src="' + esc(g.photo_url) + '" alt="" loading="lazy">' : '🦎') + '</div>' +
         '<div class="bd">' +
-          '<h3>' + esc(g.name || '이름 없음') +
-            (g.linked ? '<span class="badge badge--link">프라이멀모프 연동</span>' : '<span class="badge badge--private">개인</span>') +
-            (g.share_with_crew ? '<span class="badge badge--shared">크루 공유중</span>' : '') +
+          '<h3>' + esc(g.name || 'Unnamed') +
+            (g.linked ? '<span class="badge badge--link">Linked</span>' : '<span class="badge badge--private">Private</span>') +
+            (g.share_with_crew ? '<span class="badge badge--shared">Shared</span>' : '') +
           '</h3>' +
-          '<div class="meta">' + (bits.join(' · ') || '정보를 채워 주세요') + '</div>' +
+          '<div class="meta">' + (bits.join(' · ') || 'Add details') + '</div>' +
           '<div class="foot">' +
             '<button type="button" class="sw' + (g.share_with_crew ? ' on' : '') + '" data-share="' + esc(g.gecko_id) + '" aria-pressed="' + (!!g.share_with_crew) + '">' +
-              '<span class="tr"></span>크루 공유</button>' +
-            '<span class="recent">' + (lr ? fmtShort(lr.date) + ' ' + typeName(lr.type) : '기록 없음') + '</span>' +
-            '<span class="go">기록 →</span>' +
+              '<span class="tr"></span>Crew share</button>' +
+            '<span class="recent">' + (lr ? fmtShort(lr.date) + ' ' + typeName(lr.type) : 'No records') + '</span>' +
+            '<span class="go">Records →</span>' +
           '</div>' +
         '</div>' +
       '</article>';
@@ -418,34 +428,34 @@
       '<div class="d-hero">' +
         '<div class="ph">' + (g.photo_url ? '<img src="' + esc(g.photo_url) + '" alt="">' : '🦎') + '</div>' +
         '<div style="min-width:0">' +
-          '<div class="code">' + esc(g.name || '이름 없음') + '</div>' +
-          '<div class="sub">' + esc([g.morph, sexText(g.sex), g.hatch_date ? fmtDot(g.hatch_date) + ' 해칭' : ''].filter(Boolean).join(' · ') || '—') + '</div>' +
+          '<div class="code">' + esc(g.name || 'Unnamed') + '</div>' +
+          '<div class="sub">' + esc([g.morph, sexText(g.sex), g.hatch_date ? 'Hatched ' + fmtDot(g.hatch_date) : ''].filter(Boolean).join(' · ') || '—') + '</div>' +
           '<div class="bs">' +
-            (g.linked ? '<span class="badge badge--link">프라이멀모프 ' + esc(g.linked_primalmorph_id) + '</span>' : '<span class="badge badge--private">개인 개체</span>') +
-            (g.share_with_crew ? '<span class="badge badge--shared">크루 공유중</span>' : '<span class="badge badge--private">비공개</span>') +
+            (g.linked ? '<span class="badge badge--link">Primalmorph ' + esc(g.linked_primalmorph_id) + '</span>' : '<span class="badge badge--private">Private</span>') +
+            (g.share_with_crew ? '<span class="badge badge--shared">Shared</span>' : '<span class="badge badge--private">Private</span>') +
           '</div>' +
         '</div>' +
       '</div>' +
       '<div class="sec">' +
-        '<div class="sec-h"><h2><span class="idx">INFO</span> 기본정보</h2><span class="hint">' + (recs.length ? '기록 ' + recs.length + '건' : '기록 없음') + '</span></div>' +
+        '<div class="sec-h"><h2><span class="idx">INFO</span> Record</h2><span class="hint">' + (recs.length ? recs.length + ' records' : 'No records') + '</span></div>' +
         '<dl class="kv">' +
-          '<dt>모프</dt><dd>' + esc(g.morph || '—') + '</dd>' +
-          '<dt>성별</dt><dd>' + sexText(g.sex) + '</dd>' +
-          '<dt>체중</dt><dd>' + (g.weight_g ? esc(g.weight_g) + ' g' : '—') + '</dd>' +
-          '<dt>해칭일</dt><dd>' + (g.hatch_date ? fmtDot(g.hatch_date) + ' (' + Math.max(0, daysBetween(g.hatch_date, todayISO()) || 0) + '일령)' : '—') + '</dd>' +
-          (p.sire || p.dam ? '<dt>부모</dt><dd>부 ' + esc(p.sire || '—') + ' · 모 ' + esc(p.dam || '—') + '</dd>' : '') +
-          (g.notes && !p.sire ? '<dt>메모</dt><dd>' + esc(g.notes) + '</dd>' : '') +
+          '<dt>Morph</dt><dd>' + esc(g.morph || '—') + '</dd>' +
+          '<dt>Sex</dt><dd>' + sexText(g.sex) + '</dd>' +
+          '<dt>Weight</dt><dd>' + (g.weight_g ? esc(g.weight_g) + ' g' : '—') + '</dd>' +
+          '<dt>Hatched</dt><dd>' + (g.hatch_date ? fmtDot(g.hatch_date) + ' (' + Math.max(0, daysBetween(g.hatch_date, todayISO()) || 0) + ' days)' : '—') + '</dd>' +
+          (p.sire || p.dam ? '<dt>Parents</dt><dd>Sire ' + esc(p.sire || '—') + ' · Dam ' + esc(p.dam || '—') + '</dd>' : '') +
+          (g.notes && !p.sire ? '<dt>Note</dt><dd>' + esc(g.notes) + '</dd>' : '') +
         '</dl>' +
         '<div class="btn-row" style="margin-top:12px">' +
-          '<button type="button" class="btn btn--sm" data-act="label">🏷️ 이 개체 라벨</button>' +
-          '<button type="button" class="btn btn--sm" data-act="edit">✏️ 정보 수정</button>' +
-          '<a class="btn btn--sm btn--ghost" href="../consult/?care=1&amp;code=' + encodeURIComponent(g.linked_primalmorph_id || g.name) + '">건강상담·호텔링</a>' +
+          '<button type="button" class="btn btn--sm" data-act="label">🏷️ Label</button>' +
+          '<button type="button" class="btn btn--sm" data-act="edit">✏️ Edit</button>' +
+          '<a class="btn btn--sm btn--ghost" href="../consult/?care=1&amp;code=' + encodeURIComponent(g.linked_primalmorph_id || g.name) + '">Health · boarding</a>' +
         '</div>' +
         '<button type="button" class="sw' + (g.share_with_crew ? ' on' : '') + '" data-share="' + esc(g.gecko_id) + '" aria-pressed="' + (!!g.share_with_crew) + '" style="margin-top:12px">' +
-          '<span class="tr"></span>크루에게 공개 (상담·호텔링)</button>' +
+          '<span class="tr"></span>Share with crew (consult · boarding)</button>' +
         '<p class="tiny" style="margin-top:6px">' + (g.share_with_crew
-          ? '센터 크루가 이 개체와 사육 기록을 상담·호텔링 목적으로 볼 수 있습니다.'
-          : '꺼 두면 센터 크루도 이 개체를 볼 수 없습니다. 개인 개체는 기본이 비공개입니다.') + '</p>' +
+          ? 'The crew can see this specimen and its records for consult and boarding.'
+          : 'Private. The crew cannot see this specimen.') + '</p>' +
       '</div>';
 
     renderRecForm();
@@ -454,9 +464,9 @@
 
   function renderTimeline() {
     var recs = recordsOf(S.geckoId);
-    $('tlHint').textContent = recs.length ? '최근 ' + Math.min(recs.length, 30) + '건' : '';
+    $('tlHint').textContent = recs.length ? 'Last ' + Math.min(recs.length, 30) : '';
     if (!recs.length) {
-      $('timeline').innerHTML = '<p class="empty">아직 기록이 없습니다.<br>오늘 급여부터 남겨 보세요.</p>';
+      $('timeline').innerHTML = '<p class="empty">No records yet.<br>Start with today\'s feed.</p>';
       return;
     }
     $('timeline').innerHTML = recs.slice(0, 30).map(function (r) {
@@ -470,23 +480,23 @@
 
   function payloadTitle(r) {
     var p = r.payload || {};
-    if (r.type === 'feeding') return [p.food, p.amount].filter(Boolean).join(' · ') || '급여';
+    if (r.type === 'feeding') return [view(p.food), p.amount].filter(Boolean).join(' · ') || 'Feeding';
     if (r.type === 'weight') return (p.weight_g || '?') + ' g';
-    if (r.type === 'shed') return '탈피 ' + (p.state || '');
-    if (r.type === 'mating') return '메이팅 ' + (p.partner || '');
-    if (r.type === 'laying') return '산란 ' + (p.eggs || '') + '개';
-    if (r.type === 'hatching') return '해칭 ' + (p.hatched || '') + '마리';
-    if (r.type === 'note') return (p.text || '메모').slice(0, 40);
+    if (r.type === 'shed') return 'Shed ' + view(p.state || '');
+    if (r.type === 'mating') return 'Mating ' + (p.partner || '');
+    if (r.type === 'laying') return 'Laying ' + (p.eggs || '') + ' eggs';
+    if (r.type === 'hatching') return 'Hatch ' + (p.hatched || '');
+    if (r.type === 'note') return (p.text || 'Note').slice(0, 40);
     return typeName(r.type);
   }
   function payloadSub(r) {
     var p = r.payload || {};
     var bits = [];
-    if (r.type === 'feeding' && p.reaction) bits.push(p.reaction);
-    if (r.type === 'shed' && p.body) bits.push(p.body);
-    if (r.type === 'mating' && p.method) bits.push(p.method);
+    if (r.type === 'feeding' && p.reaction) bits.push(view(p.reaction));
+    if (r.type === 'shed' && p.body) bits.push(view(p.body));
+    if (r.type === 'mating' && p.method) bits.push(view(p.method));
     if ((r.type === 'laying' || r.type === 'hatching') && p.clutch_no) bits.push(p.clutch_no);
-    if (r.type === 'laying' && p.egg_status) bits.push(p.egg_status);
+    if (r.type === 'laying' && p.egg_status) bits.push(view(p.egg_status));
     if (r.type === 'hatching' && p.morph) bits.push(p.morph);
     if (r.type === 'note' && String(p.text || '').length > 40) bits.push(String(p.text).slice(40));
     return bits.filter(Boolean).join(' · ');
@@ -494,7 +504,7 @@
 
   /* ---------------- 기록 폼 ---------------- */
   function renderRecForm() {
-    $('recCount').textContent = recordsOf(S.geckoId).length + '건';
+    $('recCount').textContent = recordsOf(S.geckoId).length;
     $('recTypes').innerHTML = TYPES.map(function (t) {
       return '<button type="button" class="chip' + (S.recType === t.id ? ' on' : '') + '" data-rectype="' + t.id + '">' + t.ic + ' ' + t.name + '</button>';
     }).join('');
@@ -505,7 +515,7 @@
 
   function chips(key, list, soft) {
     return '<div class="chips">' + list.map(function (v) {
-      return '<button type="button" class="chip' + (soft ? ' chip--soft' : '') + '" data-choice="' + key + '" data-val="' + esc(v) + '">' + esc(v) + '</button>';
+      return '<button type="button" class="chip' + (soft ? ' chip--soft' : '') + '" data-choice="' + key + '" data-val="' + esc(v) + '">' + esc(view(v)) + '</button>';
     }).join('') + '</div>';
   }
   function field(label, id, ph, type) {
@@ -516,32 +526,32 @@
   function renderRecFields() {
     var t = S.recType, h = '';
     if (t === 'feeding') {
-      h = '<div class="field"><label>먹이</label>' + chips('food', FOODS, true) + '</div>' +
-        field('양', 'recAmount', '예: 2마리 / 5g') +
-        '<div class="field"><label>반응</label>' + chips('reaction', REACTIONS, true) + '</div>';
+      h = '<div class="field"><label>Food</label>' + chips('food', FOODS, true) + '</div>' +
+        field('Amount', 'recAmount', '2 insects / 5 g') +
+        '<div class="field"><label>Response</label>' + chips('reaction', REACTIONS, true) + '</div>';
     } else if (t === 'weight') {
-      h = field('체중 (g)', 'recWeight', '예: 42.5', 'text');
+      h = field('Weight (g)', 'recWeight', '42.5', 'text');
     } else if (t === 'shed') {
-      h = '<div class="field"><label>탈피 상태</label>' + chips('state', SHEDS, true) + '</div>' +
-        '<div class="field"><label>범위 <span class="opt">선택</span></label>' + chips('body', SHED_BODY, true) + '</div>';
+      h = '<div class="field"><label>Shed</label>' + chips('state', SHEDS, true) + '</div>' +
+        '<div class="field"><label>Coverage <span class="opt">Optional</span></label>' + chips('body', SHED_BODY, true) + '</div>';
     } else if (t === 'mating') {
-      h = field('상대 개체', 'recPartner', '예: ALW24-0003 / 백숙이') +
-        '<div class="field"><label>방식 <span class="opt">선택</span></label>' + chips('method', METHODS, true) + '</div>';
+      h = field('Partner', 'recPartner', 'ALW24-0003 / Baeksuk') +
+        '<div class="field"><label>Method <span class="opt">Optional</span></label>' + chips('method', METHODS, true) + '</div>';
     } else if (t === 'laying') {
-      h = '<div class="two">' + field('알 개수', 'recEggs', '2') + field('차수', 'recClutch', '예: 1차') + '</div>' +
-        '<div class="field"><label>알 상태</label>' + chips('egg', EGG_STATE, true) + '</div>' +
-        field('인큐베이터 <span class="opt">선택</span>', 'recIncubator', '예: A-3');
+      h = '<div class="two">' + field('Eggs', 'recEggs', '2') + field('Clutch', 'recClutch', '1st') + '</div>' +
+        '<div class="field"><label>Egg</label>' + chips('egg', EGG_STATE, true) + '</div>' +
+        field('Incubator <span class="opt">Optional</span>', 'recIncubator', 'A-3');
     } else if (t === 'hatching') {
-      h = '<div class="two">' + field('해칭 수', 'recHatched', '1') + field('차수', 'recClutch', '예: 1차') + '</div>' +
-        field('모프 <span class="opt">선택</span>', 'recMorph', '예: 슈퍼달마시안');
+      h = '<div class="two">' + field('Hatched', 'recHatched', '1') + field('Clutch', 'recClutch', '1st') + '</div>' +
+        field('Morph <span class="opt">Optional</span>', 'recMorph', 'Super Dalmatian');
     } else {
-      h = '<div class="field"><label for="recText">메모</label><textarea class="inp" id="recText" maxlength="500" placeholder="예: 손 위에서 처음 먹음"></textarea></div>';
+      h = '<div class="field"><label for="recText">Note</label><textarea class="inp" id="recText" maxlength="500" placeholder="First feed on hand"></textarea></div>';
     }
     $('recFields').innerHTML = h;
   }
 
   function saveRecord() {
-    if (S.demo) { toast('미리보기에서는 저장되지 않습니다'); return; }
+    if (S.demo) { toast('Preview only'); return; }
     var g = geckoById(S.geckoId);
     if (!g) return;
     var t = S.recType;
@@ -557,7 +567,7 @@
 
     var btn = $('recSave');
     btn.disabled = true;
-    msg('recMsg', '저장 중…');
+    msg('recMsg', 'Saving…');
     api('my_save_record', { gecko_id: g.gecko_id, type: t, date: $('recDate').value || todayISO(), payload: payload })
       .then(function (d) {
         S.records.unshift(d.record);
@@ -566,9 +576,9 @@
           return a.created_at < b.created_at ? 1 : -1;
         });
         if (t === 'weight' && payload.weight_g) g.weight_g = String(payload.weight_g);
-        msg('recMsg', '저장했습니다.', 'ok');
+        msg('recMsg', 'Saved.', 'ok');
         renderStats(); renderGeckos(); renderDetail(); renderHusbandry();
-        toast('기록을 저장했습니다');
+        toast('Record saved');
       })
       .catch(function (e) { msg('recMsg', e.message, 'err'); })
       .then(function () { btn.disabled = false; });
@@ -597,53 +607,53 @@
       out.dday = since <= HATCH_DUE ? 'D-' + (HATCH_DUE - since) : 'D+' + (since - HATCH_DUE);
       out.level = since > 90 ? 'alert' : (since > HATCH_WARN ? 'warn' : '');
       out.pct = Math.max(0, Math.min(100, Math.round(since / HATCH_DUE * 100)));
-      out.label = since > HATCH_MAX ? '해칭 예정 지남' : '해칭 예정';
+      out.label = since > HATCH_MAX ? 'Hatch overdue' : 'Hatch due';
     } else if (mating && !laying) {
       var start = addDays(mating.date, LAY_FROM), end = addDays(mating.date, LAY_TO);
       var passed = daysBetween(mating.date, todayISO());
       out.state = 'laying';
       out.start = start; out.end = end; out.since = passed;
-      out.dday = passed < LAY_FROM ? 'D-' + (LAY_FROM - passed) : '창 ' + (passed - LAY_FROM + 1) + '일째';
+      out.dday = passed < LAY_FROM ? 'D-' + (LAY_FROM - passed) : 'Day ' + (passed - LAY_FROM + 1);
       out.level = passed > LAY_TO ? 'alert' : '';
       out.pct = Math.max(0, Math.min(100, Math.round((passed - LAY_FROM) / (LAY_TO - LAY_FROM) * 100)));
-      out.label = passed > LAY_TO ? '산란창 지남' : (passed >= LAY_FROM ? '산란 예정창' : '산란 대기');
+      out.label = passed > LAY_TO ? 'Laying window passed' : (passed >= LAY_FROM ? 'Laying window' : 'Awaiting laying');
     }
     return out;
   }
 
   function renderHusbandry() {
     var list = S.geckos.map(breeding).filter(function (b) { return b.state; });
-    $('hwHint').textContent = list.length ? list.length + '마리 진행' : '';
+    $('hwHint').textContent = list.length ? list.length + ' active' : '';
     if (!list.length) {
-      $('husbandry').innerHTML = '<p class="empty"><b>진행 중인 번식 일정이 없습니다.</b>' +
-        '개체를 열어 <b>메이팅</b>을 기록하면 산란 예정창이, <b>산란</b>을 기록하면 해칭 D-day가 자동으로 잡힙니다.</p>';
+      $('husbandry').innerHTML = '<p class="empty"><b>No active breeding.</b>' +
+        'Record <b>mating</b> for a laying window, <b>laying</b> for a hatch D-day.</p>';
       return;
     }
     $('husbandry').innerHTML = list.map(function (b) {
       var g = b.gecko;
       var rows = '';
       if (b.state === 'laying') {
-        rows = '<div class="hw-row"><span>메이팅</span><b>' + fmtDot(b.mating.date) + (b.mating.payload.partner ? ' · ' + esc(b.mating.payload.partner) : '') + '</b></div>' +
-          '<div class="hw-row"><span>산란 예정창</span><b>' + fmtDot(b.start) + ' ~ ' + fmtDot(b.end) + ' (+' + LAY_FROM + '~' + LAY_TO + '일)</b></div>' +
+        rows = '<div class="hw-row"><span>Mating</span><b>' + fmtDot(b.mating.date) + (b.mating.payload.partner ? ' · ' + esc(b.mating.payload.partner) : '') + '</b></div>' +
+          '<div class="hw-row"><span>Laying window</span><b>' + fmtDot(b.start) + ' ~ ' + fmtDot(b.end) + ' (+' + LAY_FROM + '–' + LAY_TO + ' days)</b></div>' +
           '<div class="bar"><i style="width:' + b.pct + '%"></i></div>' +
           '<p class="hw-note">' + (b.level === 'alert'
-            ? '예정창이 <b>' + (b.since - LAY_TO) + '일</b> 지났습니다. 산란 여부를 확인하고, 기록이 있으면 남겨 주세요.'
-            : (b.since >= LAY_FROM ? '지금이 산란 예정창 안입니다. 산란하면 기록해 주세요.' : '아직 예정창 전입니다. ' + (b.start ? fmtDot(b.start) : '') + '부터 확인하세요.')) + '</p>';
+            ? '<b>' + (b.since - LAY_TO) + ' days</b> past the window. Check for eggs.'
+            : (b.since >= LAY_FROM ? 'Inside the laying window.' : 'Before the window. Check from ' + (b.start ? fmtDot(b.start) : '') + '.')) + '</p>';
       } else {
-        rows = '<div class="hw-row"><span>산란</span><b>' + fmtDot(b.laying.date) + (b.laying.payload.eggs ? ' · ' + b.laying.payload.eggs + '개' : '') + (b.laying.payload.clutch_no ? ' · ' + esc(b.laying.payload.clutch_no) : '') + '</b></div>' +
-          '<div class="hw-row"><span>해칭 예정</span><b>' + fmtDot(b.due) + ' (' + (b.since != null ? b.since + '일 경과' : '') + ')</b></div>' +
+        rows = '<div class="hw-row"><span>Laying</span><b>' + fmtDot(b.laying.date) + (b.laying.payload.eggs ? ' · ' + b.laying.payload.eggs + ' eggs' : '') + (b.laying.payload.clutch_no ? ' · ' + esc(b.laying.payload.clutch_no) : '') + '</b></div>' +
+          '<div class="hw-row"><span>Hatch due</span><b>' + fmtDot(b.due) + ' (' + (b.since != null ? b.since + ' days' : '') + ')</b></div>' +
           '<div class="bar"><i style="width:' + b.pct + '%"></i></div>' +
           '<p class="hw-note">' + (b.level === 'alert'
-            ? '<b>' + b.since + '일</b>이 지났습니다. 계류·폐란 여부를 확인해 주세요.'
-            : (b.level === 'warn' ? '예정일이 지났습니다. 인큐베이터 온도·습도를 확인해 주세요.'
-              : '예정창 ' + fmtDot(b.window[0]) + '~' + fmtDot(b.window[1]) + ' · 25℃ 기준 60±5일')) + '</p>';
+            ? '<b>' + b.since + ' days</b>. Check for a retained or dead egg.'
+            : (b.level === 'warn' ? 'Due date passed. Check incubator temperature and humidity.'
+              : 'Window ' + fmtDot(b.window[0]) + '–' + fmtDot(b.window[1]) + ' · 60±5 days at 25℃')) + '</p>';
       }
       return '<div class="hw-card ' + (b.level || '') + '">' +
         '<div class="hw-top"><h3>' + sexText(g.sex) + ' ' + esc(g.name) + '</h3>' +
           '<span class="dd">' + esc(b.dday || '') + '</span></div>' +
         rows +
         '<div class="btn-row" style="margin-top:10px">' +
-          '<button type="button" class="btn btn--sm" data-open="' + esc(g.gecko_id) + '">기록 열기</button>' +
+          '<button type="button" class="btn btn--sm" data-open="' + esc(g.gecko_id) + '">Open records</button>' +
         '</div>' +
       '</div>';
     }).join('');
@@ -677,17 +687,17 @@
     if (!S.owner) return;
     $('setName').value = S.owner.display_name || '';
     $('setPhone').value = S.owner.phone || '';
-    $('setAccount').innerHTML = '로그인 계정 <b>' + esc(S.owner.email || (S.ident && S.ident.email) || '') + '</b>' +
-      '<br>개체 ' + S.geckos.length + '마리 · 기록 ' + S.records.length + '건' +
-      '<br>이용 상태 <b>승인됨</b>' +
+    $('setAccount').innerHTML = 'Account <b>' + esc(S.owner.email || (S.ident && S.ident.email) || '') + '</b>' +
+      '<br>' + S.geckos.length + ' specimens · ' + S.records.length + ' records' +
+      '<br>Status <b>Approved</b>' +
       (S.owner.approved_at ? ' · ' + esc(fmtDot(String(S.owner.approved_at).slice(0, 10))) : '');
   }
 
   function saveOwner() {
-    if (S.demo) { toast('미리보기에서는 저장되지 않습니다'); return; }
-    msg('setMsg', '저장 중…');
+    if (S.demo) { toast('Preview only'); return; }
+    msg('setMsg', 'Saving…');
     api('my_update_owner', { display_name: $('setName').value.trim(), phone: $('setPhone').value.trim() })
-      .then(function (d) { S.owner = d.owner; renderHead(); msg('setMsg', '저장했습니다.', 'ok'); toast('저장했습니다'); })
+      .then(function (d) { S.owner = d.owner; renderHead(); msg('setMsg', 'Saved.', 'ok'); toast('Saved'); })
       .catch(function (e) { msg('setMsg', e.message, 'err'); });
   }
 
@@ -726,13 +736,13 @@
   }
 
   function shareToggle(g) {
-    if (S.demo) { toast('미리보기에서는 바뀌지 않습니다'); return; }
+    if (S.demo) { toast('Preview only'); return; }
     var next = !g.share_with_crew;
     g.share_with_crew = next;
     renderGeckos(); renderStats();
     if (S.geckoId === g.gecko_id) renderDetail();
     api('my_update_gecko', { gecko_id: g.gecko_id, share_with_crew: next })
-      .then(function () { toast(next ? '크루에게 공개했습니다' : '크루 공개를 껐습니다'); })
+      .then(function () { toast(next ? 'Shared with crew' : 'Sharing off'); })
       .catch(function (e) {
         g.share_with_crew = !next;
         renderGeckos(); renderStats();
@@ -742,23 +752,23 @@
   }
 
   function optLinkSheet() {
-    openSheet('프라이멀모프 개체 담기',
-      '<p class="tiny">분양받은 개체의 QR·라벨에 적힌 <b>개체 코드</b>를 넣어 주세요. 기본 정보(모프·성별·해칭일·부모)가 자동으로 채워집니다.</p>' +
-      '<div class="field"><label for="lnkCode">개체 코드</label><input class="inp" id="lnkCode" placeholder="예: ALW24-0002 / DAL26-011" autocapitalize="characters"></div>' +
-      '<button type="button" class="btn btn--primary" id="lnkGo" style="width:100%;margin-top:12px">내 개체함에 담기</button>' +
+    openSheet('Link Primalmorph specimen',
+      '<p class="tiny">Enter the <b>specimen code</b> from the QR or label. Morph, sex, hatch date, and parents fill in.</p>' +
+      '<div class="field"><label for="lnkCode">Specimen code</label><input class="inp" id="lnkCode" placeholder="ALW24-0002 / DAL26-011" autocapitalize="characters"></div>' +
+      '<button type="button" class="btn btn--primary" id="lnkGo" style="width:100%;margin-top:12px">Add to collection</button>' +
       '<p class="msg" id="lnkMsg"></p>',
       function () {
         $('lnkCode').focus();
         $('lnkGo').onclick = function () {
           var code = $('lnkCode').value.trim();
-          if (!code) { msg('lnkMsg', '개체 코드를 입력해 주세요.', 'err'); return; }
+          if (!code) { msg('lnkMsg', 'Enter a specimen code.', 'err'); return; }
           this.disabled = true;
-          msg('lnkMsg', '확인 중…');
+          msg('lnkMsg', 'Checking…');
           api('my_link_gecko', { code: code }).then(function (d) {
             S.geckos.push(d.gecko);
             closeSheet();
             renderAll();
-            toast(d.gecko.name + ' 를 담았습니다');
+            toast(d.gecko.name + ' added');
           }).catch(function (e) { msg('lnkMsg', e.message, 'err'); })
             .then(function () { $('lnkGo').disabled = false; });
         };
@@ -772,7 +782,7 @@
   }
 
   function photoField() {
-    return '<div class="field"><label>사진 <span class="opt">선택</span></label>' +
+    return '<div class="field"><label>Photo <span class="opt">Optional</span></label>' +
       '<input class="inp" type="file" id="gPhoto" accept="image/*" style="padding:8px">' +
       '<div id="gPhotoPrev" style="margin-top:8px"></div></div>';
   }
@@ -799,20 +809,20 @@
 
   function ownGeckoSkin(g) {
     var isEdit = !!g;
-    return (isEdit ? '' : '<div class="field"><label>개체 이름</label><input class="inp" id="gName" maxlength="40" placeholder="예: 백숙이"></div>') +
-      '<div class="field"><label>모프 <span class="opt">선택</span></label><input class="inp" id="gMorph" maxlength="80" placeholder="예: 슈퍼달마시안"></div>' +
-      '<div class="field"><label>성별</label>' + sexChips() + '</div>' +
-      '<div class="two"><div class="field"><label>체중 (g) <span class="opt">선택</span></label><input class="inp" id="gWeight" inputmode="decimal" placeholder="예: 38.4"></div>' +
-      '<div class="field"><label>해칭일 <span class="opt">선택</span></label><input class="inp" type="date" id="gHatch"></div></div>' +
+    return (isEdit ? '' : '<div class="field"><label>Name</label><input class="inp" id="gName" maxlength="40" placeholder="Baeksuk"></div>') +
+      '<div class="field"><label>Morph <span class="opt">Optional</span></label><input class="inp" id="gMorph" maxlength="80" placeholder="Super Dalmatian"></div>' +
+      '<div class="field"><label>Sex</label>' + sexChips() + '</div>' +
+      '<div class="two"><div class="field"><label>Weight (g) <span class="opt">Optional</span></label><input class="inp" id="gWeight" inputmode="decimal" placeholder="38.4"></div>' +
+      '<div class="field"><label>Hatched <span class="opt">Optional</span></label><input class="inp" type="date" id="gHatch"></div></div>' +
       photoField() +
-      '<div class="field"><label>메모 <span class="opt">선택</span></label><textarea class="inp" id="gNotes" maxlength="500" placeholder="예: 부 Zeus · 모 Cuma"></textarea></div>';
+      '<div class="field"><label>Note <span class="opt">Optional</span></label><textarea class="inp" id="gNotes" maxlength="500" placeholder="Sire Zeus · Dam Cuma"></textarea></div>';
   }
 
   function ownGeckoSheet() {
-    openSheet('새 개체 등록',
-      '<p class="tiny">프라이멀모프에서 분양받지 않은 <b>내 개체</b>를 등록합니다. 기본은 <b>비공개</b>이고, 필요할 때 크루 공개를 켜면 됩니다.</p>' +
+    openSheet('New specimen',
+      '<p class="tiny">Register <b>your own</b> specimen. <b>Private</b> by default; share with crew when needed.</p>' +
       ownGeckoSkin(null) +
-      '<button type="button" class="btn btn--primary" id="gSave" style="width:100%;margin-top:12px">등록하기</button>' +
+      '<button type="button" class="btn btn--primary" id="gSave" style="width:100%;margin-top:12px">Register</button>' +
       '<p class="msg" id="gMsg"></p>',
       function () {
         var photo = '';
@@ -825,10 +835,10 @@
         });
         $('gSave').onclick = function () {
           var name = $('gName').value.trim();
-          if (!name) { msg('gMsg', '개체 이름을 입력해 주세요.', 'err'); return; }
+          if (!name) { msg('gMsg', 'Enter a name.', 'err'); return; }
           var sexEl = document.querySelector('#gSex .chip.on');
           this.disabled = true;
-          msg('gMsg', '등록 중…');
+          msg('gMsg', 'Registering…');
           api('my_save_gecko', {
             name: name, morph: $('gMorph').value.trim(),
             sex: sexEl ? sexEl.getAttribute('data-sex') : '',
@@ -836,7 +846,7 @@
             notes: $('gNotes').value.trim(), photoData: photo || ''
           }).then(function (d) {
             S.geckos.push(d.gecko);
-            closeSheet(); renderAll(); toast('개체를 등록했습니다');
+            closeSheet(); renderAll(); toast('Specimen registered');
           }).catch(function (e) { msg('gMsg', e.message, 'err'); })
             .then(function () { $('gSave').disabled = false; });
         };
@@ -844,10 +854,10 @@
   }
 
   function editGeckoSheet(g) {
-    openSheet('개체 정보 수정',
-      '<div class="field"><label>개체 이름</label><input class="inp" id="gName" maxlength="40" value="' + esc(g.name) + '"></div>' +
+    openSheet('Edit specimen',
+      '<div class="field"><label>Name</label><input class="inp" id="gName" maxlength="40" value="' + esc(g.name) + '"></div>' +
       ownGeckoSkin(g) +
-      '<button type="button" class="btn btn--primary" id="gSave" style="width:100%;margin-top:12px">저장</button>' +
+      '<button type="button" class="btn btn--primary" id="gSave" style="width:100%;margin-top:12px">Save</button>' +
       '<p class="msg" id="gMsg"></p>',
       function () {
         $('gMorph').value = g.morph || '';
@@ -866,7 +876,7 @@
         $('gSave').onclick = function () {
           var sexEl = document.querySelector('#gSex .chip.on');
           this.disabled = true;
-          msg('gMsg', '저장 중…');
+          msg('gMsg', 'Saving…');
           api('my_update_gecko', {
             gecko_id: g.gecko_id, name: $('gName').value.trim(),
             morph: $('gMorph').value.trim(), sex: sexEl ? sexEl.getAttribute('data-sex') : '',
@@ -874,7 +884,7 @@
             notes: $('gNotes').value.trim(), photoData: photo || ''
           }).then(function (d) {
             for (var i = 0; i < S.geckos.length; i++) if (S.geckos[i].gecko_id === d.gecko.gecko_id) S.geckos[i] = d.gecko;
-            closeSheet(); renderAll(); toast('저장했습니다');
+            closeSheet(); renderAll(); toast('Saved');
           }).catch(function (e) { msg('gMsg', e.message, 'err'); })
             .then(function () { $('gSave').disabled = false; });
         };
@@ -884,26 +894,26 @@
   /* ---------------- 미리보기 ---------------- */
   function demoData() {
     var g1 = { gecko_id: 'demo-linked', linked_primalmorph_id: 'ALW24-0002', linked: true, share_with_crew: true,
-      name: 'ALW24-0002', morph: '릴리 화이트 액산틱', sex: 'female', weight_g: '52.1', hatch_date: '2024-05-01',
+      name: 'ALW24-0002', morph: 'Lilly White Axanthic', sex: 'female', weight_g: '52.1', hatch_date: '2024-05-01',
       photo_url: '../assets/specimen-demo.jpg', notes: '부 Zeus · 모 Cuma', created_at: '', updated_at: '' };
     var g2 = { gecko_id: 'demo-own-1', linked_primalmorph_id: '', linked: false, share_with_crew: false,
-      name: '백숙이', morph: '슈퍼달마시안', sex: 'female', weight_g: '41.2', hatch_date: '2026-09-08',
-      photo_url: '', notes: '집에서 태어남', created_at: '', updated_at: '' };
+      name: 'Baeksuk', morph: 'Super Dalmatian', sex: 'female', weight_g: '41.2', hatch_date: '2026-09-08',
+      photo_url: '', notes: 'Born at home', created_at: '', updated_at: '' };
     var g3 = { gecko_id: 'demo-own-2', linked_primalmorph_id: '', linked: false, share_with_crew: true,
-      name: '삼백이', morph: '아잔틱', sex: 'male', weight_g: '47.8', hatch_date: '2025-06-20',
+      name: 'Sambaeksi', morph: 'Axanthic', sex: 'male', weight_g: '47.8', hatch_date: '2025-06-20',
       photo_url: '', notes: '', created_at: '', updated_at: '' };
     var d = function (n) { return addDays(todayISO(), n); };
     var recs = [
-      { record_id: 'r1', gecko_id: 'demo-own-1', type: 'laying', date: d(-64), payload: { eggs: '2', clutch_no: '1차', egg_status: '정상' }, created_at: '' },
-      { record_id: 'r2', gecko_id: 'demo-own-1', type: 'mating', date: d(-95), payload: { partner: '삼백이', method: '자연' }, created_at: '' },
+      { record_id: 'r1', gecko_id: 'demo-own-1', type: 'laying', date: d(-64), payload: { eggs: '2', clutch_no: '1st', egg_status: '정상' }, created_at: '' },
+      { record_id: 'r2', gecko_id: 'demo-own-1', type: 'mating', date: d(-95), payload: { partner: 'Sambaeksi', method: '자연' }, created_at: '' },
       { record_id: 'r3', gecko_id: 'demo-own-1', type: 'weight', date: d(-3), payload: { weight_g: 41.2 }, created_at: '' },
-      { record_id: 'r4', gecko_id: 'demo-own-1', type: 'feeding', date: d(-2), payload: { food: '슈퍼푸드', amount: '2마리', reaction: '잘 먹음' }, created_at: '' },
+      { record_id: 'r4', gecko_id: 'demo-own-1', type: 'feeding', date: d(-2), payload: { food: '슈퍼푸드', amount: '2', reaction: '잘 먹음' }, created_at: '' },
       { record_id: 'r5', gecko_id: 'demo-own-1', type: 'shed', date: d(-9), payload: { state: '완전', body: '전신' }, created_at: '' },
-      { record_id: 'r6', gecko_id: 'demo-linked', type: 'mating', date: d(-30), payload: { partner: '삼백이', method: '자연' }, created_at: '' },
-      { record_id: 'r7', gecko_id: 'demo-linked', type: 'note', date: d(-1), payload: { text: '산란 자리 파고 있음' }, created_at: '' }
+      { record_id: 'r6', gecko_id: 'demo-linked', type: 'mating', date: d(-30), payload: { partner: 'Sambaeksi', method: '자연' }, created_at: '' },
+      { record_id: 'r7', gecko_id: 'demo-linked', type: 'note', date: d(-1), payload: { text: 'Digging a laying spot' }, created_at: '' }
     ];
     recs.sort(function (a, b) { return a.date < b.date ? 1 : -1; });
-    return { owner: { display_name: '미리보기 모드', email: 'preview@primalmorph', phone: '' }, geckos: [g1, g2, g3], records: recs };
+    return { owner: { display_name: 'Preview mode', email: 'preview@primalmorph', phone: '' }, geckos: [g1, g2, g3], records: recs };
   }
 
   function startDemo() {
@@ -913,7 +923,7 @@
     S.owner = d.owner; S.geckos = d.geckos; S.records = d.records;
     showApp();
     renderAll();
-    toast('미리보기입니다 · 실제 저장은 되지 않습니다');
+    toast('Preview · nothing is saved');
   }
 
   /* ---------------- 이벤트 ---------------- */
@@ -986,7 +996,7 @@
     S.status = ''; S.preview = '';
     try { if (window.google && google.accounts && google.accounts.id) google.accounts.id.disableAutoSelect(); } catch (e) {}
     showGate();
-    toast('로그아웃했습니다');
+    toast('Signed out');
   }
 
   /* ---------------- 시작 ---------------- */

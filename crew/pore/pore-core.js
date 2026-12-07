@@ -10,14 +10,14 @@
   var LS_DRAFT = 'pore:draft';
 
   var RES = {
-    male:   { label: '수컷', sub: '천공 확인' },
-    unseen: { label: '미구분',   sub: '추후 재확인' },
-    female: { label: '암컷 추정', sub: '무천공' }
+    male:   { label: 'Male', sub: 'Pores seen' },
+    unseen: { label: 'Unclassified', sub: 'Recheck later' },
+    female: { label: 'Female (est.)', sub: 'No pores' }
   };
 
   /* 보조 판독 — 화면과 메모, app.py가 같은 문구를 쓴다 */
-  var SPUR = { thick: '스퍼 굵음', small: '스퍼 작음', unknown: '스퍼 미확인' };
-  var BULGE = { out: '돌출 있음', flat: '돌출 평평', unknown: '돌출 미확인' };
+  var SPUR = { thick: 'Spur thick', small: 'Spur small', unknown: 'Spur unseen' };
+  var BULGE = { out: 'Bulge present', flat: 'Bulge flat', unknown: 'Bulge unseen' };
 
   var ICON = {
     camera: '<svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>',
@@ -44,7 +44,7 @@
   function pad(n) { return String(n).padStart(2, '0'); }
   function mmdd(d) { return pad(d.getMonth() + 1) + '/' + pad(d.getDate()); }
   function stamp(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); }
-  function sexLabel(s) { return s === 'male' ? '수컷' : s === 'female' ? '암컷' : s === 'unseen' ? '미구분' : '미기록'; }
+  function sexLabel(s) { return s === 'male' ? 'Male' : s === 'female' ? 'Female' : s === 'unseen' ? 'Unclassified' : 'Unrecorded'; }
   function sexBadge(s) { return s === 'male' ? 'M' : s === 'female' ? 'F' : s === 'unseen' ? '–' : ''; }
   /* '2026.07.28' · '26.07.28' · '2026-7-28' → 'YYYY-MM-DD' (date 입력값) */
   function toDateVal(s) {
@@ -64,8 +64,8 @@
 
   /* memo: one format in both hosts and in app.py */
   function composeMemo(base, sex, count, note, spur, bulge, weight, hatch) {
-    var lbl = sex === 'male' ? '수컷' : sex === 'female' ? '암컷' : '미구분';
-    var tag = '천공확인 ' + mmdd(new Date()) + ' · ' + lbl + (count > 0 ? ' (' + count + '개)' : '');
+    var lbl = sex === 'male' ? 'Male' : sex === 'female' ? 'Female' : 'Unclassified';
+    var tag = 'Pore check ' + mmdd(new Date()) + ' · ' + lbl + (count > 0 ? ' (' + count + ')' : '');
     if (spur && SPUR[spur]) tag += ' · ' + SPUR[spur];
     if (bulge && BULGE[bulge]) tag += ' · ' + BULGE[bulge];
     var n = String(note || '').replace(/\s+/g, ' ').trim().slice(0, 80);
@@ -73,7 +73,7 @@
     var w = numVal(weight);
     var h = toDateVal(hatch);
     if (w) tag += ' · ' + w + 'g';
-    if (h) tag += ' · ' + h.slice(2).replace(/-/g, '.') + '생';
+    if (h) tag += ' · hatched ' + h.slice(2).replace(/-/g, '.');
     var b = String(base || '').trim();
     var out = b ? b + ' · ' + tag : tag;
     if (out.length > 480) out = tag + ' · ' + b.slice(0, Math.max(0, 480 - tag.length - 3));
@@ -85,10 +85,10 @@
   + '  <header class="hd">'
   + '    <div class="hd-l">'
   + '      <a class="back" id="backLink" hidden></a>'
-  + '      <div class="ttl"><b>성별스캐너</b><span>CRESTED GECKO SEX SCANNER</span></div>'
+  + '      <div class="ttl"><b>Sex Scanner</b><span>CRESTED GECKO · PORES</span></div>'
   + '    </div>'
   + '    <div class="hd-sp"></div>'
-  + '    <button class="who" id="whoBtn"><i class="dot"></i><b id="whoName">개체 선택</b>' + ICON.chev + '</button>'
+  + '    <button class="who" id="whoBtn"><i class="dot"></i><b id="whoName">Specimen</b>' + ICON.chev + '</button>'
   + '  </header>'
 
   + '  <section class="viewer" id="viewer">'
@@ -96,14 +96,14 @@
   + '    <canvas id="marks"></canvas>'
   + '    <div class="reticle" id="reticle" hidden></div>'
   + '    <div class="zoomBadge" id="zoomBadge" hidden><b id="zoomTxt">1.0</b>×</div>'
-  + '    <div class="hintbar" id="hintbar" hidden><div class="step-h"><i class="step-b">STEP 2</i><p>두 손가락으로 확대해 항문 앞을 크게 보고, 희미하면 <b>흑백 · 선명</b> 버튼을 눌러 보세요.</p></div></div>'
+  + '    <div class="hintbar" id="hintbar" hidden><div class="step-h"><i class="step-b">STEP 2</i><p>Pinch to zoom on the preanal area. Faint? Try <b>Mono · Sharpen</b>.</p></div></div>'
   + '    <div class="empty" id="empty">'
   + '      <div class="ico">' + ICON.camera + '</div>'
-  + '      <div class="step-h center"><i class="step-b">STEP 1</i><p>밝은 곳에서 <b>배(항문 바로 앞)</b>가 중앙에 오게 찍거나 기존 사진·짧은 영상을 올려 주세요.</p></div>'
+  + '      <div class="step-h center"><i class="step-b">STEP 1</i><p>In good light, centre the <b>belly, just above the vent</b>. Or upload a photo or short video.</p></div>'
   + '      <div class="acts">'
-  + '        <button class="btn primary" id="pickLive">' + ICON.focus + ' 자동인식 촬영</button>'
-  + '        <button class="btn" id="pickCamera">' + ICON.camera + ' 일반수동촬영</button>'
-  + '        <button class="btn" id="pickAlbum">' + ICON.image + ' 기존 사진·동영상</button>'
+  + '        <button class="btn primary" id="pickLive">' + ICON.focus + ' Auto capture</button>'
+  + '        <button class="btn" id="pickCamera">' + ICON.camera + ' Manual capture</button>'
+  + '        <button class="btn" id="pickAlbum">' + ICON.image + ' Photo · video</button>'
   + '      </div>'
   + '    </div>'
   + '  </section>'
@@ -111,79 +111,79 @@
   + '  <input type="file" id="fileCamera" accept="image/*" capture="user" hidden>'
 
   + '  <div class="zoomrow" id="zoomRow" hidden>'
-  + '    <button class="zstep" id="zOut" aria-label="축소">−</button>'
-  + '    <input type="range" id="zoomRange" min="1" max="10" step="0.1" value="1" aria-label="확대 배율">'
-  + '    <button class="zstep" id="zIn" aria-label="확대">+</button>'
+  + '    <button class="zstep" id="zOut" aria-label="Zoom out">−</button>'
+  + '    <input type="range" id="zoomRange" min="1" max="10" step="0.1" value="1" aria-label="Zoom">'
+  + '    <button class="zstep" id="zIn" aria-label="Zoom in">+</button>'
   + '    <span class="ztag">1–10×</span>'
   + '  </div>'
 
   + '  <div class="chips" id="chips" hidden>'
-  + '    <button class="chip" id="pickAnother">' + ICON.image + ' 다른 사진</button>'
-  + '    <button class="chip" data-f="panel">' + ICON.tune + ' 보정<i hidden></i></button>'
-  + '    <button class="chip" data-f="grayscale">흑백</button>'
-  + '    <button class="chip" data-f="invert">반전</button>'
-  + '    <button class="chip" data-f="sharpen">선명</button>'
-  + '    <button class="chip" data-f="reset">' + ICON.undo + ' 리셋</button>'
+  + '    <button class="chip" id="pickAnother">' + ICON.image + ' Another photo</button>'
+  + '    <button class="chip" data-f="panel">' + ICON.tune + ' Adjust<i hidden></i></button>'
+  + '    <button class="chip" data-f="grayscale">Mono</button>'
+  + '    <button class="chip" data-f="invert">Invert</button>'
+  + '    <button class="chip" data-f="sharpen">Sharpen</button>'
+  + '    <button class="chip" data-f="reset">' + ICON.undo + ' Reset</button>'
   + '  </div>'
 
-  + '  <div class="step-h mt" id="step3" hidden><i class="step-b">STEP 3</i><p>줄지어 난 미세한 구멍(천공)을 탭해 표시하고, 아래 <b>스퍼·돌출</b> 상태도 함께 골라 주세요.</p></div>'
+  + '  <div class="step-h mt" id="step3" hidden><i class="step-b">STEP 3</i><p>Tap each preanal pore. Then set <b>spur · bulge</b> below.</p></div>'
   + '  <div class="porebar" id="porebar" hidden>'
-  + '    <div class="count"><b id="pCount">0</b><small>천공</small></div>'
+  + '    <div class="count"><b id="pCount">0</b><small>Pores</small></div>'
   + '    <div class="porerow" id="poreDots"></div>'
   + '    <div class="poreacts">'
-  + '      <button id="undo" aria-label="마지막 표시 취소" disabled>' + ICON.undo + '</button>'
-  + '      <button id="hideMarks" aria-label="표시 숨기기">' + ICON.eye + '</button>'
-  + '      <button id="clearMarks" aria-label="표시 초기화" disabled>' + ICON.trash + '</button>'
+  + '      <button id="undo" aria-label="Undo last mark" disabled>' + ICON.undo + '</button>'
+  + '      <button id="hideMarks" aria-label="Hide marks">' + ICON.eye + '</button>'
+  + '      <button id="clearMarks" aria-label="Clear marks" disabled>' + ICON.trash + '</button>'
   + '    </div>'
   + '  </div>'
 
   + '  <div class="checks" id="checks" hidden>'
   + '    <div class="crow">'
-  + '      <div class="ch"><b>스퍼</b><span>Cloacal spurs · 수컷은 굵고 뭉툭</span></div>'
+  + '      <div class="ch"><b>Spur</b><span>Cloacal spurs · thick in males</span></div>'
   + '      <div class="cv" id="spurRow">'
-  + '        <button data-spur="thick"><b>굵고 뭉툭</b><small>수컷 경향</small></button>'
-  + '        <button data-spur="small"><b>작고 뾰족</b><small>암컷 경향</small></button>'
-  + '        <button data-spur="unknown"><b>미확인</b><small>가림 · 보류</small></button>'
+  + '        <button data-spur="thick"><b>Thick</b><small>Male-leaning</small></button>'
+  + '        <button data-spur="small"><b>Small</b><small>Female-leaning</small></button>'
+  + '        <button data-spur="unknown"><b>Unseen</b><small>Obscured</small></button>'
   + '      </div>'
   + '    </div>'
   + '    <div class="crow">'
-  + '      <div class="ch"><b>돌출</b><span>Hemipenile bulge · 보조 판단</span></div>'
+  + '      <div class="ch"><b>Bulge</b><span>Hemipenile bulge</span></div>'
   + '      <div class="cv" id="bulgeRow">'
-  + '        <button data-bulge="out"><b>돌출 있음</b><small>수컷</small></button>'
-  + '        <button data-bulge="flat"><b>평평함</b><small>암컷 경향</small></button>'
-  + '        <button data-bulge="unknown"><b>미확인</b><small>저체중 등</small></button>'
+  + '        <button data-bulge="out"><b>Present</b><small>Male</small></button>'
+  + '        <button data-bulge="flat"><b>Flat</b><small>Female-leaning</small></button>'
+  + '        <button data-bulge="unknown"><b>Unseen</b><small>Underweight</small></button>'
   + '      </div>'
   + '    </div>'
   + '  </div>'
 
   + '  <section class="sect" id="resultSect" hidden>'
-  + '    <div class="sect-h"><h3>판독 결과</h3></div>'
-  + '    <div class="step-h"><i class="step-b">STEP 4</i><p><b>중량(g)·해칭일</b>을 넣으면 <b>미구분/암컷/수컷</b>이 자동 구분됩니다. 상단 <b>개체 선택</b> 후 저장하세요. <em>(※ 100% 확정이 아닌 참고용)</em></p></div>'
+  + '    <div class="sect-h"><h3>Result</h3></div>'
+  + '    <div class="step-h"><i class="step-b">STEP 4</i><p>Add <b>weight and hatch date</b> for an automatic read. Select a <b>specimen</b> to save. <em>(Estimate only)</em></p></div>'
   + '    <div class="rec" id="rec" hidden>'
-  + '      <div class="rec-h"><span class="rec-k">자동 구분</span><b id="recName">—</b><button id="recApply" type="button" hidden>이 추천으로</button></div>'
+  + '      <div class="rec-h"><span class="rec-k">Auto read</span><b id="recName">—</b><button id="recApply" type="button" hidden>Use this</button></div>'
   + '      <p id="recWhy"></p>'
   + '    </div>'
   + '    <div class="seg" id="seg">'
-  + '      <button data-r="unseen"><b>미구분</b><small>성장 후 재확인</small></button>'
-  + '      <button data-r="female"><b>암컷</b><small>무천공 · 성숙</small></button>'
-  + '      <button data-r="male"><b>수컷</b><small>천공 확인</small></button>'
+  + '      <button data-r="unseen"><b>Unclassified</b><small>Recheck later</small></button>'
+  + '      <button data-r="female"><b>Female</b><small>No pores · mature</small></button>'
+  + '      <button data-r="male"><b>Male</b><small>Pores seen</small></button>'
   + '    </div>'
   + '    <div class="meas" id="meas">'
-  + '      <div class="fldm"><label for="wWeight">중량 <span>g</span></label><input id="wWeight" type="number" inputmode="decimal" step="0.1" min="0" placeholder="예: 6.5"></div>'
-  + '      <div class="fldm"><label for="wHatch">해칭일 <em id="wAge"></em></label><input id="wHatch" type="text" inputmode="numeric" autocomplete="off" placeholder="2026-07-28"></div>'
+  + '      <div class="fldm"><label for="wWeight">Weight <span>g</span></label><input id="wWeight" type="number" inputmode="decimal" step="0.1" min="0" placeholder="6.5"></div>'
+  + '      <div class="fldm"><label for="wHatch">Hatched <em id="wAge"></em></label><input id="wHatch" type="text" inputmode="numeric" autocomplete="off" placeholder="2026-07-28"></div>'
   + '    </div>'
-  + '    <textarea id="memo" rows="2" maxlength="120" placeholder="관찰 메모 (예: 8쌍 뚜렷, 가운데 2개 흐림)"></textarea>'
-  + '    <p class="caveat" id="caveat">※ 천공·스퍼 판독은 100% 확정이 아니며, 성장·개체차에 따라 달라질 수 있습니다.</p>'
+  + '    <textarea id="memo" rows="2" maxlength="120" placeholder="Note (8 pairs clear, 2 faint)"></textarea>'
+  + '    <p class="caveat" id="caveat">Pore and spur reading is an estimate; it varies with age and specimen.</p>'
   + '  </section>'
 
   + '  <div class="savebar" id="savebar" hidden>'
-  + '    <div class="saveinfo" id="saveInfo"><i class="sw"></i><span>개체를 선택하세요</span></div>'
-  + '    <button class="btn primary" id="saveBtn" disabled>개체 DB에 반영</button>'
-  + '    <p class="note">저장하면 프라이멀모프 개체관리리스트의 성별·메모가 수정로그와 함께 바뀝니다.</p>'
+  + '    <div class="saveinfo" id="saveInfo"><i class="sw"></i><span>Select a specimen</span></div>'
+  + '    <button class="btn primary" id="saveBtn" disabled>Save to sheet</button>'
+  + '    <p class="note">Saves sex and note to the specimen sheet, with an audit entry.</p>'
   + '  </div>'
 
   + '  <section class="hist" id="hist" hidden>'
-  + '    <div class="sect-h"><h3>최근 판독</h3><span id="histCount"></span></div>'
+  + '    <div class="sect-h"><h3>Recent reads</h3><span id="histCount"></span></div>'
   + '    <div id="histList"></div>'
   + '  </section>'
   + '</div>'
@@ -192,88 +192,88 @@
 
   + '<div class="sheet" id="filterSheet" role="dialog" aria-modal="true">'
   + '  <div class="grab"></div>'
-  + '  <div class="sheet-h"><h3>보정</h3><button class="x" data-close>' + ICON.x + '</button></div>'
+  + '  <div class="sheet-h"><h3>Adjust</h3><button class="x" data-close>' + ICON.x + '</button></div>'
   + '  <div class="sheet-b">'
-  + '    <div class="fld"><label for="fBright">밝기 <var id="vBright">100%</var></label><input type="range" id="fBright" min="50" max="170" step="1" value="100"></div>'
-  + '    <div class="fld"><label for="fContrast">대비 <var id="vContrast">100%</var></label><input type="range" id="fContrast" min="50" max="230" step="1" value="100"></div>'
-  + '    <div class="fld"><label for="fGamma">감마 <var id="vGamma">1.00</var></label><input type="range" id="fGamma" min="0.5" max="2.2" step="0.05" value="1"></div>'
-  + '    <div class="fld"><label>모드</label><div class="toggles">'
-  + '      <button class="chip" data-f="grayscale">흑백</button>'
-  + '      <button class="chip" data-f="invert">반전</button>'
-  + '      <button class="chip" data-f="sharpen">선명</button>'
-  + '      <button class="chip" data-f="flipx">↔ 좌우반전</button>'
-  + '      <button class="chip" data-f="flipy">↕ 상하반전</button>'
+  + '    <div class="fld"><label for="fBright">Brightness <var id="vBright">100%</var></label><input type="range" id="fBright" min="50" max="170" step="1" value="100"></div>'
+  + '    <div class="fld"><label for="fContrast">Contrast <var id="vContrast">100%</var></label><input type="range" id="fContrast" min="50" max="230" step="1" value="100"></div>'
+  + '    <div class="fld"><label for="fGamma">Gamma <var id="vGamma">1.00</var></label><input type="range" id="fGamma" min="0.5" max="2.2" step="0.05" value="1"></div>'
+  + '    <div class="fld"><label>Mode</label><div class="toggles">'
+  + '      <button class="chip" data-f="grayscale">Mono</button>'
+  + '      <button class="chip" data-f="invert">Invert</button>'
+  + '      <button class="chip" data-f="sharpen">Sharpen</button>'
+  + '      <button class="chip" data-f="flipx">↔ Flip X</button>'
+  + '      <button class="chip" data-f="flipy">↕ Flip Y</button>'
   + '    </div></div>'
-  + '    <button class="btn ghost" data-f="reset" style="width:100%">' + ICON.undo + ' 보정 초기화</button>'
-  + '    <p class="note" style="font-size:11px;color:var(--dim);margin:10px 2px 0;line-height:1.55">감마·선명은 원본에 한 번 계산해 두고, 밝기·대비는 화면에서 바로 조절합니다.</p>'
+  + '    <button class="btn ghost" data-f="reset" style="width:100%">' + ICON.undo + ' Reset adjust</button>'
+  + '    <p class="note" style="font-size:11px;color:var(--dim);margin:10px 2px 0;line-height:1.55">Gamma and sharpen apply once to the source; brightness and contrast are live.</p>'
   + '  </div>'
   + '</div>'
 
   + '<div class="sheet" id="itemSheet" role="dialog" aria-modal="true">'
   + '  <div class="grab"></div>'
-  + '  <div class="sheet-h"><h3>개체 선택</h3><button class="x" data-close>' + ICON.x + '</button></div>'
+  + '  <div class="sheet-h"><h3>Select specimen</h3><button class="x" data-close>' + ICON.x + '</button></div>'
   + '  <div class="sheet-b">'
-  + '    <div class="listhead"><span id="itemMeta">—</span><button id="itemRefresh">목록 새로고침</button></div>'
-  + '    <div class="fld"><input type="search" id="itemQ" placeholder="개체코드 · 모프 · 부모로 검색" autocomplete="off"></div>'
+  + '    <div class="listhead"><span id="itemMeta">—</span><button id="itemRefresh">Refresh</button></div>'
+  + '    <div class="fld"><input type="search" id="itemQ" placeholder="Code · morph · parent" autocomplete="off"></div>'
   + '    <div class="itemlist" id="itemList"></div>'
   + '  </div>'
   + '</div>'
 
   + '<div class="sheet" id="confirmSheet" role="dialog" aria-modal="true">'
   + '  <div class="grab"></div>'
-  + '  <div class="sheet-h"><h3>개체 DB에 반영</h3><button class="x" data-close>' + ICON.x + '</button></div>'
+  + '  <div class="sheet-h"><h3>Save to sheet</h3><button class="x" data-close>' + ICON.x + '</button></div>'
   + '  <div class="sheet-b">'
   + '    <div class="confirm" id="confirmBody"></div>'
-  + '    <p class="caveat">※ 천공·스퍼 판독은 100% 확정이 아니며, 성장·개체차에 따라 달라질 수 있습니다.</p>'
+  + '    <p class="caveat">Pore and spur reading is an estimate; it varies with age and specimen.</p>'
   + '    <div style="display:flex;gap:8px;margin-top:16px">'
-  + '      <button class="btn ghost" data-close style="flex:0 0 96px">취소</button>'
-  + '      <button class="btn primary" id="confirmGo" style="flex:1">저장</button>'
+  + '      <button class="btn ghost" data-close style="flex:0 0 96px">Cancel</button>'
+  + '      <button class="btn primary" id="confirmGo" style="flex:1">Save</button>'
   + '    </div>'
   + '  </div>'
   + '</div>'
 
   + '<div class="toast" id="toast"></div>'
-  + '<div class="busy" id="busy"><div><span class="spin"></span><span id="busyTxt">불러오는 중…</span></div></div>'
+  + '<div class="busy" id="busy"><div><span class="spin"></span><span id="busyTxt">Loading…</span></div></div>'
 
   + '<div class="live" id="liveCam" hidden>'
   + '  <video id="liveVideo" playsinline autoplay muted></video>'
   + '  <div class="live-frame">'
-  + '    <div class="live-guide" id="liveGuide"><span><i class="step-b">STEP 1</i> 배를 위로 · 항문 두 줄</span></div>'
-  + '    <div class="live-target" id="liveTarget"><b>배 중앙</b></div>'
-  + '    <p class="live-hint" id="liveHint">카메라를 여는 중…</p>'
+  + '    <div class="live-guide" id="liveGuide"><span><i class="step-b">STEP 1</i> Belly up · vent centred</span></div>'
+  + '    <div class="live-target" id="liveTarget"><b>Centre</b></div>'
+  + '    <p class="live-hint" id="liveHint">Opening camera…</p>'
   + '  </div>'
   + '  <div class="focus-ring" id="focusRing" hidden></div>'
   + '  <div class="live-head">'
-  + '    <button class="lv-btn" id="liveClose" aria-label="닫기">' + ICON.x + '</button>'
-  + '    <button class="lv-swap" id="flipCam" type="button" aria-label="전면(셀피) 카메라 사용 중 · 눌러서 후면으로 전환">' + ICON.swap + '<b>전/후면</b></button>'
+  + '    <button class="lv-btn" id="liveClose" aria-label="Close">' + ICON.x + '</button>'
+  + '    <button class="lv-swap" id="flipCam" type="button" aria-label="Front camera · switch to rear">' + ICON.swap + '<b>Front / rear</b></button>'
   + '    <div class="lv-meter" id="liveScore"><i></i><b>—</b></div>'
   + '  </div>'
   + '  <div class="live-foot">'
   + '    <div class="lv-side">'
-  + '      <button class="lv-focus" id="refocus">🎯 초점 다시 잡기</button>'
-  + '      <button class="lv-toggle on" id="autoShot" aria-pressed="true"><i></i>자동인식</button>'
+  + '      <button class="lv-focus" id="refocus">🎯 Refocus</button>'
+  + '      <button class="lv-toggle on" id="autoShot" aria-pressed="true"><i></i>Auto</button>'
   + '    </div>'
-  + '    <button class="lv-shutter" id="shutter" aria-label="지금 촬영"></button>'
-  + '    <button class="lv-btn" id="torch" aria-label="플래시" hidden>' + ICON.bolt + '</button>'
+  + '    <button class="lv-shutter" id="shutter" aria-label="Capture"></button>'
+  + '    <button class="lv-btn" id="torch" aria-label="Flash" hidden>' + ICON.bolt + '</button>'
   + '  </div>'
   + '</div>'
 
   + '<div class="bc" id="bcSheet" hidden>'
-  + '  <div class="bc-head"><div><b>동영상 베스트 컷</b><span>가장 선명한 프레임을 찾아 판독합니다</span></div>'
-  + '    <button class="lv-btn" id="bcClose" aria-label="닫기">' + ICON.x + '</button></div>'
+  + '  <div class="bc-head"><div><b>Best frame</b><span>Find the sharpest frame</span></div>'
+  + '    <button class="lv-btn" id="bcClose" aria-label="Close">' + ICON.x + '</button></div>'
   + '  <div class="bc-stage"><video id="bcVideo" playsinline muted preload="auto"></video>'
   + '    <div class="bc-badge" id="bcBadge" hidden>BEST</div></div>'
   + '  <div class="bc-ctrl">'
-  + '    <input type="range" id="bcRange" min="0" max="1" step="0.02" value="0" aria-label="재생 위치">'
+  + '    <input type="range" id="bcRange" min="0" max="1" step="0.02" value="0" aria-label="Position">'
   + '    <div class="bc-row">'
-  + '      <button class="bc-step" id="bcPrev" aria-label="한 프레임 전">◀</button>'
+  + '      <button class="bc-step" id="bcPrev" aria-label="Previous frame">◀</button>'
   + '      <span class="bc-time" id="bcTime">0.00s</span>'
-  + '      <button class="bc-step" id="bcNext" aria-label="한 프레임 후">▶</button>'
+  + '      <button class="bc-step" id="bcNext" aria-label="Next frame">▶</button>'
   + '    </div>'
-  + '    <p class="bc-hint" id="bcHint">영상을 읽는 중…</p>'
+  + '    <p class="bc-hint" id="bcHint">Reading video…</p>'
   + '    <div class="bc-acts">'
-  + '      <button class="btn" id="bcBest">베스트 컷</button>'
-  + '      <button class="btn primary" id="bcUse" disabled>이 프레임으로 판독</button>'
+  + '      <button class="btn" id="bcBest">Best frame</button>'
+  + '      <button class="btn primary" id="bcUse" disabled>Use this frame</button>'
   + '    </div>'
   + '  </div>'
   + '</div>';
@@ -288,7 +288,7 @@
     if (opts.backHref) {
       var bl = $('backLink');
       bl.href = opts.backHref;
-      bl.innerHTML = '<svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>' + (opts.backLabel || '크루 포털');
+      bl.innerHTML = '<svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>' + (opts.backLabel || 'Crew');
       bl.hidden = false;
     }
 
@@ -385,17 +385,17 @@
        포토박스에서는 카메라–아크릴 거리가 고정이라 거리 조절 대신
        조명·렌즈·포토박스 바닥을 짚어 준다. */
     var MSG = {
-      open:   '카메라를 여는 중…',
-      dark:   '조명이 어두워요<small>조명을 켜거나 밝은 곳에서 촬영해 보세요</small>',
-      blown:  '빛 반사가 강해요<small>조명 각도를 살짝 조절해 보세요</small>',
-      base:   '기준 배경 잡는 중…<small>잠시만요</small>',
-      wait:   '개체를 가이드 중앙에<small>가져다 대세요 · 지금 찍으려면 셔터</small>',
-      focus:  '초점 맞추는 중…',
-      soft:   '초점이 흐려요<small>카메라 렌즈나 포토박스 바닥(배변·이물질)을 닦고 중앙에 맞춰 주세요</small>',
-      motion: '개체가 움직이고 있어요<small>잠깐 멈추면 자동 촬영됩니다</small>',
-      ready:  '초점 좋아요!<small>곧 자동 촬영됩니다</small>',
-      manual: '준비됐어요<small>셔터를 눌러 주세요</small>',
-      shot:   '촬영합니다…'
+      open:   'Opening camera…',
+      dark:   'Too dark<small>Turn on the light or move somewhere brighter</small>',
+      blown:  'Strong reflection<small>Adjust the light angle</small>',
+      base:   'Reading the background…<small>One moment</small>',
+      wait:   'Centre the specimen<small>In the guide · shutter to shoot now</small>',
+      focus:  'Focusing…',
+      soft:   'Soft focus<small>Clean the lens or the photo box floor, then centre</small>',
+      motion: 'Specimen moving<small>Hold still for auto capture</small>',
+      ready:  'Sharp<small>Capturing</small>',
+      manual: 'Ready<small>Press the shutter</small>',
+      shot:   'Capturing…'
     };
 
     var hintHtml = '';
@@ -437,8 +437,8 @@
       var front = LV.facing !== 'environment';
       b.setAttribute('data-facing', front ? 'user' : 'environment');
       b.setAttribute('aria-label', front
-        ? '지금 전면(셀피) 카메라 · 눌러서 후면으로 전환'
-        : '지금 후면 카메라 · 눌러서 전면(셀피)으로 전환');
+        ? 'Front camera · tap for rear'
+        : 'Rear camera · tap for front');
     }
 
     /* facing: 'user' = 전면(셀피) · 'environment' = 후면.
@@ -453,7 +453,7 @@
       LV.switching = true;
       syncFlip();
       $('flipCam').disabled = true;
-      liveHint(isSwitch ? (mode === 'user' ? '전면(셀피) 카메라로 바꾸는 중…' : '후면 카메라로 바꾸는 중…') : MSG.open);
+      liveHint(isSwitch ? (mode === 'user' ? 'Switching to front…' : 'Switching to rear…') : MSG.open);
       md.getUserMedia({
         audio: false,
         video: {
@@ -477,9 +477,9 @@
         syncFlip();
         if (isSwitch) {
           if (before && LV.deviceId && before === LV.deviceId) {
-            toast('이 기기에서는 전·후면 카메라를 바꿀 수 없습니다', 'err');
+            toast('This device cannot switch cameras', 'err');
           } else {
-            toast(LV.facing === 'user' ? '전면(셀피) 카메라로 전환' : '후면 카메라로 전환');
+            toast(LV.facing === 'user' ? 'Front camera' : 'Rear camera');
           }
         }
         try {
@@ -496,12 +496,12 @@
         $('flipCam').disabled = false;
         if (isSwitch) {
           /* 전환이 안 되면 처음 쓰던 카메라로 되돌린다 */
-          toast('카메라를 바꾸지 못해 이전 카메라로 돌아갑니다', 'err');
+          toast('Could not switch; back to the previous camera', 'err');
           startStream(mode === 'user' ? 'environment' : 'user', false);
           return;
         }
         closeLive();
-        toast('카메라를 열 수 없습니다 · 기본 카메라로 엽니다', 'err');
+        toast('Could not open the camera · using the default', 'err');
         setTimeout(function () { $('fileCamera').click(); }, 350);
       });
     }
@@ -509,7 +509,7 @@
     function openLive() {
       var md = navigator.mediaDevices;
       if (!md || !md.getUserMedia) {
-        toast('이 기기에서는 실시간 카메라를 열 수 없습니다 · 기본 카메라로 엽니다', 'err');
+        toast('Live camera unavailable · using the default', 'err');
         setTimeout(function () { $('fileCamera').click(); }, 350);
         return;
       }
@@ -694,7 +694,7 @@
       var finish = function (blob) {
         if (gen !== LV.gen) return;
         LV.busy = false;
-        if (!blob) { toast('사진을 만들지 못했습니다', 'err'); return; }
+        if (!blob) { toast('Could not capture', 'err'); return; }
         if (navigator.vibrate) { try { navigator.vibrate(20); } catch (e) {} }
         var f;
         try { f = new File([blob], 'pore-' + Date.now() + '.jpg', { type: 'image/jpeg' }); }
@@ -763,7 +763,7 @@
       $('bcUse').disabled = true;
       $('bcRange').value = 0;
       $('bcTime').textContent = '0.00s';
-      $('bcHint').textContent = '영상을 읽는 중…';
+      $('bcHint').textContent = 'Reading video…';
       document.body.style.overflow = 'hidden';
       v.onloadedmetadata = function () {
         BC.dur = v.duration || 0;
@@ -771,7 +771,7 @@
         scanBestCut();
       };
       v.onerror = function () {
-        $('bcHint').textContent = '이 동영상을 브라우저에서 읽을 수 없습니다. 다른 파일로 시도해 주세요.';
+        $('bcHint').textContent = 'This video cannot be read. Try another file.';
       };
     }
 
@@ -814,7 +814,7 @@
     function scanBestCut() {
       var v = $('bcVideo');
       if (!BC.dur || !isFinite(BC.dur)) {
-        $('bcHint').textContent = '영상 길이를 알 수 없어요 · 슬라이더로 골라 주세요';
+        $('bcHint').textContent = 'Unknown duration · use the slider';
         $('bcUse').disabled = false;
         return;
       }
@@ -829,14 +829,14 @@
           $('bcUse').disabled = false;
           bcSeek(BC.best, 60).then(function () {
             bcSync();
-            $('bcHint').textContent = '베스트 컷 ' + BC.best.toFixed(2) + 's (선명도 ' + Math.round(BC.bestScore)
-              + ') · 슬라이더로 미세 조정하세요';
+            $('bcHint').textContent = 'Best ' + BC.best.toFixed(2) + 's (sharpness ' + Math.round(BC.bestScore)
+              + ') · fine-tune with the slider';
           });
           return;
         }
         var t = Math.min(BC.dur - 0.02, i * step + 0.05);
         i++;
-        $('bcHint').textContent = '베스트 컷 찾는 중… ' + i + '/' + n;
+        $('bcHint').textContent = 'Finding the best frame… ' + i + '/' + n;
         bcSeek(t).then(function () {
           var sc = videoScore(v);
           if (sc > BC.bestScore) { BC.bestScore = sc; BC.best = Math.max(0, v.currentTime || t); }
@@ -848,14 +848,14 @@
 
     function useBestCut() {
       var v = $('bcVideo');
-      if (!v.videoWidth) { toast('아직 영상을 읽는 중입니다', 'err'); return; }
+      if (!v.videoWidth) { toast('Still reading the video', 'err'); return; }
       var c = document.createElement('canvas');
       var k = Math.min(1, MAXDIM / Math.max(v.videoWidth, v.videoHeight));
       c.width = Math.max(1, Math.round(v.videoWidth * k));
       c.height = Math.max(1, Math.round(v.videoHeight * k));
       c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
       c.toBlob(function (b) {
-        if (!b) { toast('프레임을 만들지 못했습니다', 'err'); return; }
+        if (!b) { toast('Could not capture a frame', 'err'); return; }
         var f;
         try { f = new File([b], 'pore-frame.jpg', { type: 'image/jpeg' }); }
         catch (e) { f = b; f.name = 'pore-frame.jpg'; }
@@ -901,7 +901,7 @@
       this.classList.toggle('on', LV.on);
       this.setAttribute('aria-pressed', LV.on ? 'true' : 'false');
       LV.stillAt = 0;
-      toast(LV.on ? '자동인식 켜짐 · 초점과 정지가 맞으면 자동으로 찍어요' : '자동인식 꺼짐 · 셔터로 찍으세요');
+      toast(LV.on ? 'Auto on · captures when sharp and still' : 'Auto off · use the shutter');
     });
 
     /* ---------------- 초점 유도 ----------------
@@ -937,7 +937,7 @@
       if (!can) {
         if (!LV.focusTip) {
           LV.focusTip = true;
-          toast('이 기기는 탭 초점이 안 됩니다 · 개체를 가운데 가이드에 맞춰 주세요');
+          toast('Tap focus unavailable · centre the specimen');
         }
         return;
       }
@@ -972,9 +972,9 @@
       var self = this;
       try {
         var ac = tr.applyConstraints({ advanced: [{ torch: want }] });
-        if (ac && ac.then) ac.then(function () { self.classList.toggle('on', want); }).catch(function () { toast('플래시를 바꿀 수 없습니다', 'err'); });
+        if (ac && ac.then) ac.then(function () { self.classList.toggle('on', want); }).catch(function () { toast('Cannot change the flash', 'err'); });
         else self.classList.toggle('on', want);
-      } catch (e) { toast('플래시를 바꿀 수 없습니다', 'err'); }
+      } catch (e) { toast('Cannot change the flash', 'err'); }
     });
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape') return;
@@ -983,7 +983,7 @@
     });
 
     function loadFile(file) {
-      busy(true, '사진 불러오는 중…');
+      busy(true, 'Loading photo…');
       var done = function (bmp) {
         try {
           var w = bmp.width || bmp.naturalWidth, h = bmp.height || bmp.naturalHeight;
@@ -1014,7 +1014,7 @@
           renderHist();
         } finally { busy(false); }
       };
-      var fail = function () { busy(false); toast('사진을 열지 못했습니다. 다른 사진으로 시도해 주세요.', 'err'); };
+      var fail = function () { busy(false); toast('Could not open the photo. Try another.', 'err'); };
 
       if (window.createImageBitmap) {
         var p;
@@ -1284,7 +1284,7 @@
       dots.innerHTML = html;
       var hb = $('hideMarks');
       hb.innerHTML = S.show ? ICON.eye : ICON.eyeoff;
-      hb.setAttribute('aria-label', S.show ? '표시 숨기기' : '표시 보기');
+      hb.setAttribute('aria-label', S.show ? 'Hide marks' : 'Show marks');
       if (S.img) renderRec();
       updateSaveState();
       syncStep3();
@@ -1295,7 +1295,7 @@
     $('clearMarks').addEventListener('click', function () {
       if (Date.now() - clearT > 2500) {
         clearT = Date.now();
-        toast('한 번 더 누르면 표시를 모두 지웁니다');
+        toast('Tap again to clear all marks');
         return;
       }
       S.markers = []; clearT = 0; updateMarks(); draw();
@@ -1342,7 +1342,7 @@
         S.f = { bright: 100, contrast: 100, gamma: 1, gray: 0, inv: 0, sharp: 0, flipX: 0, flipY: 0 };
         S.edge = null;
         syncFilters(); process();
-        toast('보정을 초기화했습니다');
+        toast('Adjust reset');
         return;
       }
       if (k === 'grayscale') S.f.gray = S.f.gray ? 0 : 1;
@@ -1372,8 +1372,8 @@
     }
     function ageText(days) {
       if (days == null) return '';
-      if (days < 60) return days + '일';
-      return days + '일 · 약 ' + Math.floor(days / 30.44) + '개월';
+      if (days < 60) return days + 'd';
+      return days + 'd · ~' + Math.floor(days / 30.44) + 'mo';
     }
     function weightNum() {
       var v = parseFloat(numVal(S.weight));
@@ -1390,34 +1390,34 @@
       if (n >= 1) {
         return {
           key: 'male',
-          why: '천공 ' + n + '개가 보여요 · 수컷 가능성이 높습니다'
-            + (wt ? ' (' + wt + ')' : '') + ' · 스퍼·돌출도 함께 봐 주세요'
+          why: n + ' pores visible · likely male'
+            + (wt ? ' (' + wt + ')' : '') + ' · check spur and bulge'
         };
       }
 
       /* 무천공 — 여기서 미구분과 암컷을 가른다 */
       if (!mature) {
         var miss = [];
-        if (w == null) miss.push('중량 미입력');
-        else if (w < MATURE_G) miss.push(wt + ' 저체중');
-        if (days == null) miss.push('해칭일 미입력');
+        if (w == null) miss.push('no weight');
+        else if (w < MATURE_G) miss.push(wt + ' underweight');
+        if (days == null) miss.push('no hatch date');
         else if (days < MATURE_DAYS) miss.push(at);
         return {
           key: 'unseen',
-          why: '무천공 · ' + miss.join(' · ') + ' — 아직 판단 일러요. 천공이 늦게 올라오는 수컷이 있어요. 성장 후 재확인'
+          why: 'No pores · ' + miss.join(' · ') + ' — too early. Some males show pores late; recheck after growth'
         };
       }
       if (S.bulge === 'out') {
-        return { key: 'unseen', why: '무천공인데 돌출 있음 · 지표가 엇갈려요. 천공을 한 번 더 확인하세요' };
+        return { key: 'unseen', why: 'No pores but a bulge · mixed signals. Check the pores again' };
       }
       if (S.spur === 'thick') {
-        return { key: 'unseen', why: '무천공인데 스퍼 굵음 · 천공을 한 번 더 확인하세요' };
+        return { key: 'unseen', why: 'No pores but thick spurs · check the pores again' };
       }
       return {
         key: 'female',
-        why: '무천공 · ' + wt + ' · ' + at + ' 성숙'
-          + (S.bulge === 'flat' ? ' · 돌출 평평' : '') + (S.spur === 'small' ? ' · 스퍼 작음' : '')
-          + ' — 암컷 가능성이 높습니다 (드물게 늦게 발현되는 개체가 있어요)'
+        why: 'No pores · ' + wt + ' · ' + at + ' mature'
+          + (S.bulge === 'flat' ? ' · flat' : '') + (S.spur === 'small' ? ' · small spur' : '')
+          + ' — likely female (rare late developers exist)'
       };
     }
 
@@ -1551,7 +1551,7 @@
         n.textContent = S.item.name + (S.item.sex ? ' · ' + sexLabel(S.item.sex) : '');
       } else {
         b.classList.remove('on');
-        n.textContent = '개체 선택';
+        n.textContent = 'Specimen';
       }
     }
     $('whoBtn').addEventListener('click', function () { openItems(); });
@@ -1559,7 +1559,7 @@
     function openItems() {
       sheet('itemSheet');
       $('itemQ').value = '';
-      renderList('불러오는 중…');
+      renderList('Loading…');
       loadItems('');
       setTimeout(function () { $('itemQ').focus(); }, 260);
     }
@@ -1574,12 +1574,12 @@
     function renderList(state, msg) {
       var box = $('itemList');
       if (state) { box.innerHTML = '<div class="listnote' + (state === 'err' ? ' err' : '') + '">' + esc(msg) + '</div>'; return; }
-      if (!items.length) { box.innerHTML = '<div class="listnote">검색 결과가 없습니다.</div>'; return; }
+      if (!items.length) { box.innerHTML = '<div class="listnote">No results.</div>'; return; }
       box.innerHTML = items.map(function (it, i) {
         return '<button class="item" data-i="' + i + '">'
           + '<span class="grow"><span class="nm">' + esc(it.name || it.no || '—') + '</span>'
           + '<span class="sub">' + esc([it.morph, it.size, it.status].filter(Boolean).join(' · ')) + '</span></span>'
-          + (it.sex ? '<span class="sx ' + esc(it.sex) + '">' + sexLabel(it.sex) + '</span>' : '<span class="sx">미기록</span>')
+          + (it.sex ? '<span class="sx ' + esc(it.sex) + '">' + sexLabel(it.sex) + '</span>' : '<span class="sx">Unrecorded</span>')
           + '</button>';
       }).join('');
     }
@@ -1601,20 +1601,20 @@
       closeSheets();
       if (S.img) renderRec();
       updateSaveState();
-      toast((it.name || '') + ' 선택 · 현재 성별 ' + sexLabel(it.sex));
+      toast((it.name || '') + ' · currently ' + sexLabel(it.sex));
     }
 
     function loadItems(q, refresh) {
       if (searching) return;
       searching = true;
-      renderList('wait', refresh ? '시트에서 새로 받는 중… (5초 정도 걸립니다)' : '불러오는 중…');
+      renderList('wait', refresh ? 'Refreshing from the sheet… (~5s)' : 'Loading…');
       Promise.resolve()
         .then(function () { return data.list(q, !!refresh); })
         .then(function (res) {
-          if (!res || res.ok !== true) throw new Error((res && res.error) || '개체 목록을 불러오지 못했습니다.');
+          if (!res || res.ok !== true) throw new Error((res && res.error) || 'Could not load specimens.');
           items = res.items || [];
           itemsAt = Date.now();
-          $('itemMeta').textContent = res.syncedAt ? '시트 ' + res.syncedAt + ' 기준' : '시트 실시간';
+          $('itemMeta').textContent = res.syncedAt ? 'Sheet ' + res.syncedAt : 'Sheet live';
           renderList(null);
           if (wantId) {
             var want = wantId.toLowerCase();
@@ -1626,14 +1626,14 @@
               return nm.indexOf(want) >= 0 || no.indexOf(want) >= 0;
             })[0];
             if (hit) { wantId = ''; pickItem(hit); }
-            else if (q) { wantId = ''; toast('개체를 찾지 못했습니다: ' + q, 'err'); }
+            else if (q) { wantId = ''; toast('Specimen not found: ' + q, 'err'); }
           }
           if (res.total && res.total > items.length) {
             $('itemList').insertAdjacentHTML('beforeend',
-              '<div class="listnote">전체 ' + res.total + '마리 중 ' + items.length + '마리만 표시합니다. 검색어를 넣어 좁혀 주세요.</div>');
+              '<div class="listnote">Showing ' + items.length + ' of ' + res.total + '. Search to narrow.</div>');
           }
         })
-        .catch(function (e) { renderList('err', e.message || '개체 목록을 불러오지 못했습니다.'); })
+        .catch(function (e) { renderList('err', e.message || 'Could not load specimens.'); })
         .finally(function () { searching = false; });
     }
 
@@ -1644,9 +1644,9 @@
       var info = $('saveInfo');
       info.classList.toggle('ready', ok);
       var msg;
-      if (!S.item && !S.result) msg = '개체와 판독 결과를 고르면 저장할 수 있습니다';
-      else if (!S.item) msg = '개체를 선택하세요';
-      else if (!S.result) msg = '판독 결과를 선택하세요';
+      if (!S.item && !S.result) msg = 'Select a specimen and a result';
+      else if (!S.item) msg = 'Select a specimen';
+      else if (!S.result) msg = 'Select a result';
       else msg = '<b>' + esc(S.item.name) + '</b> · ' + sexLabel(S.item.sex || '') + ' → <b>' + sexLabel(S.result) + '</b>';
       info.innerHTML = '<i class="sw"></i><span>' + msg + '</span>';
     }
@@ -1656,17 +1656,17 @@
       var preview = composeMemo(S.item.memo, S.result, S.markers.length, S.note, S.spur, S.bulge, S.weight, S.hatch);
       var body = $('confirmBody');
       body.innerHTML = ''
-        + '<div class="kv"><span>개체</span><b>' + esc(S.item.name) + (S.item.morph ? ' · ' + esc(S.item.morph) : '') + '</b></div>'
-        + '<div class="kv"><span>성별</span><b class="delta">' + sexLabel(S.item.sex || '') + ' → ' + sexLabel(S.result) + '</b></div>'
-        + '<div class="kv"><span>천공</span><b>' + S.markers.length + '개 표시</b></div>'
-        + (S.spur ? '<div class="kv"><span>스퍼</span><b>' + esc(SPUR[S.spur]) + '</b></div>' : '')
-        + (S.bulge ? '<div class="kv"><span>돌출</span><b>' + esc(BULGE[S.bulge]) + '</b></div>' : '')
-        + (numVal(S.weight) ? '<div class="kv"><span>중량</span><b>' + esc(numVal(S.weight)) + 'g</b></div>' : '')
-        + (toDateVal(S.hatch) ? '<div class="kv"><span>해칭일</span><b>' + esc(toDateVal(S.hatch)) + '</b></div>' : '')
-        + '<div class="kv" style="border:0;padding-bottom:2px"><span>메모</span><b style="flex:1"></b></div>'
+        + '<div class="kv"><span>Specimen</span><b>' + esc(S.item.name) + (S.item.morph ? ' · ' + esc(S.item.morph) : '') + '</b></div>'
+        + '<div class="kv"><span>Sex</span><b class="delta">' + sexLabel(S.item.sex || '') + ' → ' + sexLabel(S.result) + '</b></div>'
+        + '<div class="kv"><span>Pores</span><b>' + S.markers.length + ' marked</b></div>'
+        + (S.spur ? '<div class="kv"><span>Spur</span><b>' + esc(SPUR[S.spur]) + '</b></div>' : '')
+        + (S.bulge ? '<div class="kv"><span>Bulge</span><b>' + esc(BULGE[S.bulge]) + '</b></div>' : '')
+        + (numVal(S.weight) ? '<div class="kv"><span>Weight</span><b>' + esc(numVal(S.weight)) + 'g</b></div>' : '')
+        + (toDateVal(S.hatch) ? '<div class="kv"><span>Hatched</span><b>' + esc(toDateVal(S.hatch)) + '</b></div>' : '')
+        + '<div class="kv" style="border:0;padding-bottom:2px"><span>Note</span><b style="flex:1"></b></div>'
         + '<div class="memo">' + esc(preview) + '</div>';
       $('confirmGo').disabled = false;
-      $('confirmGo').textContent = '저장';
+      $('confirmGo').textContent = 'Save';
       sheet('confirmSheet');
     });
 
@@ -1674,8 +1674,8 @@
       if (S.saving) return;
       S.saving = true;
       var btn = this;
-      btn.disabled = true; btn.textContent = '저장 중…';
-      busy(true, '개체 DB에 반영 중…');
+      btn.disabled = true; btn.textContent = 'Saving…';
+      busy(true, 'Saving to the sheet…');
       var payload = {
         source: S.item.source, row: S.item.row, name: S.item.name,
         sex: S.result, count: S.markers.length, memo: S.note,
@@ -1686,20 +1686,20 @@
       Promise.resolve()
         .then(function () { return data.apply(payload); })
         .then(function (res) {
-          if (!res || res.ok !== true) throw new Error((res && res.error) || '저장하지 못했습니다.');
+          if (!res || res.ok !== true) throw new Error((res && res.error) || 'Could not save.');
           var memo = res.memo || composeMemo(S.item.memo, S.result, S.markers.length, S.note, S.spur, S.bulge, S.weight, S.hatch);
           S.item.sex = S.result;
           S.item.memo = memo;
           whoBar();
           addRecord({ name: S.item.name, sex: S.result, count: S.markers.length, memo: S.note, spur: S.spur, bulge: S.bulge, row: S.item.row, source: S.item.source });
           closeSheets();
-          toast(S.item.name + ' · ' + sexLabel(S.result) + ' 반영 완료');
+          toast(S.item.name + ' · ' + sexLabel(S.result) + ' saved');
           updateSaveState();
           if (res.warn) toast(res.warn, 'err');
         })
         .catch(function (e) {
-          btn.disabled = false; btn.textContent = '저장';
-          var msg = e.message || '저장하지 못했습니다.';
+          btn.disabled = false; btn.textContent = 'Save';
+          var msg = e.message || 'Could not save.';
           $('confirmBody').insertAdjacentHTML('beforeend', '<div class="listnote err">' + esc(msg) + '</div>');
           toast(msg, 'err');
         })
@@ -1730,13 +1730,13 @@
       var box = $('histList'), sec = $('hist');
       if (!keys.length) { sec.hidden = true; return; }
       sec.hidden = false;
-      $('histCount').textContent = keys.length + '건';
+      $('histCount').textContent = keys.length;
       box.innerHTML = keys.slice(0, 6).map(function (k) {
         var r = {};
         try { r = JSON.parse(localStorage.getItem(k) || '{}'); } catch (e) {}
         return '<div class="hist-item">'
           + '<span class="n">' + esc(r.name || '—') + '</span>'
-          + '<span class="r ' + esc(r.sex || '') + '">' + sexLabel(r.sex) + (r.count ? ' ' + r.count + '개' : '') + '</span>'
+          + '<span class="r ' + esc(r.sex || '') + '">' + sexLabel(r.sex) + (r.count ? ' ' + r.count : '') + '</span>'
           + '<span class="m">' + esc((r.at || '').slice(5)) + '</span>'
           + '</div>';
       }).join('');

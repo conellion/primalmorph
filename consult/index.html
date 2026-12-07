@@ -1,19 +1,19 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>상담 · 문의 | PRIMALMORPH SEMINARIUM</title>
-<meta name="description" content="PRIMALMORPH SEMINARIUM 상담·문의. 분양·개체 상담, 혈통·페노타입 리서치, 비바리움·테라스케이핑, 개체 건강 상담, 세미나리움 프로그램 문의를 한 곳에서. 프라이멀모프렙타일.">
+<title>Consult | PRIMALMORPH SEMINARIUM</title>
+<meta name="description" content="Specimens, lineage research, vivarium, health consult, and Seminarium programs. PRIMALMORPH SEMINARIUM.">
 <meta name="theme-color" content="#0B0B0B">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="프라이멀모프 상담">
-<meta property="og:title" content="상담 · 문의 | PRIMALMORPH SEMINARIUM">
-<meta property="og:description" content="PRIMALMORPH SEMINARIUM — 분양·혈통 상담, 페노타입 리서치, 비바리움, 개체 건강 상담, 세미나리움 프로그램. 원하시는 서비스와 연락처를 남겨 주세요.">
+<meta name="apple-mobile-web-app-title" content="PRIMALMORPH">
+<meta property="og:title" content="Consult | PRIMALMORPH SEMINARIUM">
+<meta property="og:description" content="Specimens, lineage, vivarium, health, and Seminarium programs.">
 <!-- 전화 상담 번호: 현재 은석님 번호(010-8103-6240) 사용 중 — 대표번호 개통 후 변경 가능 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -141,12 +141,12 @@
   }
   .choice-meta .arrow{margin-left:auto;color:var(--lime);font-weight:700;transition:transform .2s ease}
   .choice:hover .arrow{transform:translateX(4px)}
-  .choice--call{background:var(--lime);border-color:var(--lime);color:var(--black)}
-  .choice--call .choice-kicker{color:rgba(11,11,11,0.68)}
-  .choice--call h2{color:var(--black)}
-  .choice--call p{color:rgba(11,11,11,0.66)}
-  .choice--call .choice-meta{border-top-color:rgba(11,11,11,0.16);color:var(--black)}
-  .choice--call .choice-meta .arrow{color:var(--black)}
+  .choice--call{background:var(--lime);border-color:var(--lime);color:#FBF7EE}
+  .choice--call .choice-kicker{color:rgba(255,255,255,0.72)}
+  .choice--call h2{color:#FBF7EE}
+  .choice--call p{color:rgba(255,255,255,0.8)}
+  .choice--call .choice-meta{border-top-color:rgba(255,255,255,0.26);color:#FBF7EE}
+  .choice--call .choice-meta .arrow{color:#FBF7EE}
   .choice--call:hover{border-color:var(--black);transform:translateY(-3px)}
 
   /* ---------- form ---------- */
@@ -366,9 +366,9 @@
   .actbtn .sub{display:block;font-size:11.5px;font-weight:400;color:var(--gray-600);margin-top:2px;line-height:1.4}
   .actbtn[aria-pressed="true"]{background:var(--black);color:#fff}
   .actbtn[aria-pressed="true"] .sub{color:rgba(255,255,255,.66)}
-  .actbtn.approve{background:var(--lime);box-shadow:3px 3px 0 var(--black);border-color:var(--black);color:var(--black)}
-  .actbtn.approve[aria-pressed="true"]{background:var(--lime);color:var(--black);box-shadow:1px 1px 0 var(--black)}
-  .actbtn.approve[aria-pressed="true"] .sub{color:rgba(11,11,11,.62)}
+  .actbtn.approve{background:var(--lime);box-shadow:3px 3px 0 var(--black);border-color:var(--black);color:#FBF7EE}
+  .actbtn.approve[aria-pressed="true"]{background:var(--lime);color:#FBF7EE;box-shadow:1px 1px 0 var(--black)}
+  .actbtn.approve[aria-pressed="true"] .sub{color:rgba(255,255,255,.78)}
   .payzone{margin-top:12px;padding:14px;border:1.5px dashed var(--black);border-radius:6px;background:#F7FFF4}
   .payzone .lab{font-size:12.5px;font-weight:800;letter-spacing:-.01em;margin-bottom:2px}
   .payzone .hint2{font-size:11.5px;color:var(--gray-600);font-weight:300;line-height:1.55;margin-bottom:9px}
@@ -484,7 +484,7 @@
   .brand .pk{width:86px;height:auto;display:block}
   .brand .pt{display:flex;flex-direction:column;gap:5px;min-width:0}
   .brand .in{font-size:9.5px;letter-spacing:.11em;color:var(--gray-600);line-height:1.2;white-space:nowrap}
-  .brand .in b{color:#3F8F2A;font-weight:900;letter-spacing:.18em;margin-right:5px}
+  .brand .in b{color:var(--lime-ink);font-weight:900;letter-spacing:.18em;margin-right:5px}
   @media(max-width:420px){
     .head-inner{min-height:82px}
     .brand .gk{width:60px}
@@ -498,19 +498,19 @@
 
 <header class="site-head">
   <div class="wrap head-inner">
-    <a class="brand" href="#top" aria-label="PRIMALMORPH SEMINARIUM 프라이멀모프 세미나리움">
+    <a class="brand" href="#top" aria-label="PRIMALMORPH SEMINARIUM">
       <img class="gk" src="../assets/pm_black_t.png" alt="PRIMALMORPH" width="120">
       <span class="divider"></span>
       <span class="pt">
-        <span class="in"><b>SEMINARIUM</b> 프라이멀모프 세미나리움</span>
+        <span class="in"><b>SEMINARIUM</b></span>
       </span>
     </a>
     <div class="head-actions">
-      <a class="head-link" href="https://www.instagram.com/primalmorphreptile/" target="_blank" rel="noopener">인스타그램 <span>↗</span></a>
-      <a class="head-link" href="https://www.feedle.me/profile/ee5f8fff-68f1-4e6b-b10d-34eb202caab1" target="_blank" rel="noopener">피들 <span>↗</span></a>
+      <a class="head-link" href="https://www.instagram.com/primalmorphreptile/" target="_blank" rel="noopener">Instagram <span>↗</span></a>
+      <a class="head-link" href="https://www.feedle.me/profile/ee5f8fff-68f1-4e6b-b10d-34eb202caab1" target="_blank" rel="noopener">Feedle <span>↗</span></a>
       <a class="head-call" href="tel:01081036240">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5Z" stroke-linejoin="round"/></svg>
-        전화 상담
+        Call
       </a>
     </div>
   </div>
@@ -520,31 +520,31 @@
   <section class="hero">
     <div class="wrap">
       <p class="hero-eyebrow">Seminarium · Consult</p>
-      <h1>기록으로 이어지는 혈통,<br><em>프라이멀모프</em>와 상담하세요.</h1>
-      <p class="slogan"><span>PRIMALMORPH · SEMINARIUM</span><span class="dot" aria-hidden="true">·</span><span class="ko">페노타입 리서치 · 혈통 아카이브 · 브리딩</span></p>
-      <p class="lead">개체 소개와 혈통 자료, 사육 상담, 세미나리움 프로그램까지. 아래에서 필요한 항목을 골라 남겨 주시면 확인 후 순서대로 안내드립니다.</p>
+      <h1>Lineage, kept in records.<br><em>Consult</em> the Seminarium.</h1>
+      <p class="slogan"><span>PRIMALMORPH · SEMINARIUM</span><span class="dot" aria-hidden="true">·</span><span class="ko">Phenotype · Lineage · Breeding</span></p>
+      <p class="lead">Specimens, lineage files, husbandry, and Seminarium programs. Choose a line below.</p>
 
-      <ul class="hero-svc" aria-label="프라이멀모프 상담 항목">
-        <li><span class="n">01</span><b>분양 · 개체 상담</b><span class="d">개체 소개 · 혈통 · 사진 · 1:1 매칭</span></li>
-        <li><span class="n">02</span><b>혈통 · 페노타입 리서치</b><span class="d">BOBA · 릴리 · 슈퍼달마시안 계보 확인</span></li>
-        <li><span class="n">03</span><b>비바리움 · 테라스케이핑</b><span class="d">자연주의 세팅 · 이끼 · 유지관리</span></li>
-        <li><span class="n">04</span><b>개체 건강 상담</b><span class="d">컨디션 · 탈피 · 먹이 반응 · 사육 환경</span></li>
-        <li><span class="n">05</span><b>세미나리움 프로그램</b><span class="d">브리딩 클래스 · 스터디 · 초청 강연</span></li>
+      <ul class="hero-svc" aria-label="Consult lines">
+        <li><span class="n">01</span><b>Sales · Specimen</b><span class="d">Available · lineage · photos · matching</span></li>
+        <li><span class="n">02</span><b>Lineage · Phenotype</b><span class="d">BOBA · Lilly White · Super Dalmatian</span></li>
+        <li><span class="n">03</span><b>Vivarium · Terracing</b><span class="d">Naturalistic setting · moss · care</span></li>
+        <li><span class="n">04</span><b>Health Consult</b><span class="d">Condition · shed · feeding · environment</span></li>
+        <li><span class="n">05</span><b>Seminarium Programs</b><span class="d">Breeding class · study · guest lecture</span></li>
       </ul>
 
-      <div class="choices" role="group" aria-label="상담 방식 선택">
-        <a class="choice choice--call" href="tel:01081036240" aria-label="전화 상담하기, 010-8103-6240">
-          <span class="choice-kicker">Call · 바로 연결</span>
-          <h2>📞 전화 상담하기</h2>
-          <p>지금 궁금한 점을 바로 물어보세요. 대표번호로 연결됩니다.</p>
+      <div class="choices" role="group" aria-label="Consult method">
+        <a class="choice choice--call" href="tel:01081036240" aria-label="Call 010-8103-6240">
+          <span class="choice-kicker">Call · Direct</span>
+          <h2>Call</h2>
+          <p>Speak to the Seminarium.</p>
           <span class="choice-meta">010-8103-6240 <span class="arrow" aria-hidden="true">→</span></span>
         </a>
 
         <a class="choice choice--form" href="#consult-form" id="gotoForm">
-          <span class="choice-kicker">Inquiry · 문의 남기기</span>
-          <h2>📝 바로 상담 문의하기</h2>
-          <p>원하시는 서비스를 골라 남겨 주세요. 확인 후 순서대로 연락드립니다.</p>
-          <span class="choice-meta">약 1분 <span style="color:#3A3A3A">/</span> 상담 문의 폼 <span class="arrow" aria-hidden="true">→</span></span>
+          <span class="choice-kicker">Inquiry · Form</span>
+          <h2>Send an inquiry</h2>
+          <p>Choose a line and leave your contact.</p>
+          <span class="choice-meta">1 min <span style="color:#3A3A3A">/</span> Form <span class="arrow" aria-hidden="true">→</span></span>
         </a>
       </div>
     </div>
@@ -555,10 +555,10 @@
       <div class="form-card" id="consult-form">
         <div class="form-head">
           <div class="form-head-top">
-            <h2>상담 문의 남기기</h2>
-            <span class="reqnote"><b>*</b> 필수 항목</span>
+            <h2>Inquiry</h2>
+            <span class="reqnote"><b>*</b> Required</span>
           </div>
-          <p class="sub">원하시는 서비스와 연락처를 남겨 주시면 확인 후 안내드리겠습니다.</p>
+          <p class="sub">Choose a line and leave your contact.</p>
         </div>
 
         <form id="consultForm"
@@ -569,44 +569,44 @@
 
           <!-- 1. 원하시는 서비스 / checkboxes / entry.6f1e510d -->
           <div class="field">
-            <div class="field-label" id="svc-label">원하시는 서비스 <span class="req" aria-hidden="true">*</span><span class="opt">중복 선택 가능</span></div>
+            <div class="field-label" id="svc-label">Line <span class="req" aria-hidden="true">*</span><span class="opt">Multiple</span></div>
             <div class="chips" role="group" aria-labelledby="svc-label">
-              <span class="chip"><input type="checkbox" id="svc1" name="entry.6f1e510d" value="분양 · 개체 상담" data-svc><label for="svc1">분양 · 개체 상담</label></span>
-              <span class="chip"><input type="checkbox" id="svc2" name="entry.6f1e510d" value="혈통 · 페노타입 리서치" data-svc><label for="svc2">혈통 · 페노타입 리서치</label></span>
-              <span class="chip"><input type="checkbox" id="svc3" name="entry.6f1e510d" value="비바리움 · 테라스케이핑" data-svc><label for="svc3">비바리움 · 테라스케이핑</label></span>
-              <span class="chip"><input type="checkbox" id="svc4" name="entry.6f1e510d" value="세미나리움 프로그램" data-svc><label for="svc4">세미나리움 프로그램</label></span>
-              <span class="chip"><input type="checkbox" id="svc5" name="entry.6f1e510d" value="파충류 건강" data-svc><label for="svc5">개체 건강 상담</label></span>
-              <span class="chip"><input type="checkbox" id="svc6" name="entry.6f1e510d" value="파충류 입양" data-svc><label for="svc6">크레스티드 게코 분양</label></span>
+              <span class="chip"><input type="checkbox" id="svc1" name="entry.6f1e510d" value="분양 · 개체 상담" data-svc><label for="svc1">Specimen</label></span>
+              <span class="chip"><input type="checkbox" id="svc2" name="entry.6f1e510d" value="혈통 · 페노타입 리서치" data-svc><label for="svc2">Lineage</label></span>
+              <span class="chip"><input type="checkbox" id="svc3" name="entry.6f1e510d" value="비바리움 · 테라스케이핑" data-svc><label for="svc3">Vivarium</label></span>
+              <span class="chip"><input type="checkbox" id="svc4" name="entry.6f1e510d" value="세미나리움 프로그램" data-svc><label for="svc4">Programs</label></span>
+              <span class="chip"><input type="checkbox" id="svc5" name="entry.6f1e510d" value="파충류 건강" data-svc><label for="svc5">Health</label></span>
+              <span class="chip"><input type="checkbox" id="svc6" name="entry.6f1e510d" value="파충류 입양" data-svc><label for="svc6">Crested Gecko</label></span>
             </div>
-            <p class="field-error" id="err-svc" role="alert">원하시는 서비스를 하나 이상 선택해 주세요.</p>
+            <p class="field-error" id="err-svc" role="alert">Choose at least one line.</p>
           </div>
 
           <!-- 2. 성함 / short text / entry.798f2352 -->
           <div class="field">
-            <label class="field-label" for="name">성함 <span class="req" aria-hidden="true">*</span></label>
-            <input type="text" id="name" name="entry.798f2352" autocomplete="name" placeholder="성함을 입력해 주세요" maxlength="50">
-            <p class="field-error" id="err-name" role="alert">성함을 입력해 주세요.</p>
+            <label class="field-label" for="name">Name <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="name" name="entry.798f2352" autocomplete="name" placeholder="Your name" maxlength="50">
+            <p class="field-error" id="err-name" role="alert">Enter your name.</p>
           </div>
 
           <!-- 3. 연락처 / short text / entry.725ec097 -->
           <div class="field">
-            <label class="field-label" for="phone">연락처 <span class="req" aria-hidden="true">*</span></label>
+            <label class="field-label" for="phone">Phone <span class="req" aria-hidden="true">*</span></label>
             <input type="tel" id="phone" name="entry.725ec097" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000" maxlength="20">
-            <p class="field-error" id="err-phone" role="alert">연락 가능한 전화번호를 입력해 주세요.</p>
+            <p class="field-error" id="err-phone" role="alert">Enter a reachable number.</p>
           </div>
 
           <!-- 4. 이메일 주소 / short text(optional) / entry.24d45b56 -->
           <div class="field">
-            <label class="field-label" for="email">이메일 주소 <span class="opt">선택</span></label>
+            <label class="field-label" for="email">Email <span class="opt">Optional</span></label>
             <input type="email" id="email" name="entry.24d45b56" autocomplete="email" inputmode="email" placeholder="example@email.com" maxlength="80">
-            <p class="field-error" id="err-email" role="alert">이메일 주소 형식을 확인해 주세요.</p>
+            <p class="field-error" id="err-email" role="alert">Check the email address.</p>
           </div>
 
           <!-- 5. 현재 사육 중인 개체 / short text(optional) / entry.617f3208 -->
           <div class="field">
-            <label class="field-label" for="pets">현재 사육 중인 개체 <span class="opt">선택</span></label>
-            <input type="text" id="pets" name="entry.617f3208" placeholder="예) 크레스티드게코 / 슈퍼달마시안 / 4마리" maxlength="120">
-            <p class="hint">종 · 모프 · 마릿수를 적어 주시면 상담에 도움이 됩니다.</p>
+            <label class="field-label" for="pets">Collection <span class="opt">Optional</span></label>
+            <input type="text" id="pets" name="entry.617f3208" placeholder="Crested gecko / Super Dalmatian / 4" maxlength="120">
+            <p class="hint">Species · morph · count.</p>
           </div>
 
           <!-- 6. 개체 추천을 위한 조건(선택) — 폼 필드로 직접 전송하지 않고 '상담 및 문의 내용'에 합쳐 전송 -->
@@ -614,55 +614,55 @@
             <div class="pref-panel">
               <div class="pref-head">
                 <span class="pref-badge">PICK</span>
-                <p class="pref-title">개체 추천을 위한 조건 <span class="opt">선택</span></p>
+                <p class="pref-title">For a recommendation <span class="opt">Optional</span></p>
               </div>
-              <p class="pref-lead">톡톡 골라 주시면 담당자가 조건에 맞는 개체를 직접 골라 추천드립니다. 항목별로 하나씩 선택되고, 다시 누르면 해제됩니다.</p>
+              <p class="pref-lead">One per row. Tap again to clear.</p>
 
               <div class="pref-row" role="group" aria-labelledby="pref-exp-label">
-                <span class="pref-label" id="pref-exp-label">사육 경험</span>
+                <span class="pref-label" id="pref-exp-label">Experience</span>
                 <div class="chips">
-                  <span class="chip"><input type="checkbox" id="pref-exp1" data-pref="경험" data-value="처음이에요 (입문)"><label for="pref-exp1">처음이에요 (입문)</label></span>
-                  <span class="chip"><input type="checkbox" id="pref-exp2" data-pref="경험" data-value="키워봤어요"><label for="pref-exp2">키워봤어요</label></span>
-                  <span class="chip"><input type="checkbox" id="pref-exp3" data-pref="경험" data-value="브리딩·컬렉션"><label for="pref-exp3">브리딩·컬렉션</label></span>
+                  <span class="chip"><input type="checkbox" id="pref-exp1" data-pref="경험" data-value="처음이에요 (입문)"><label for="pref-exp1">First</label></span>
+                  <span class="chip"><input type="checkbox" id="pref-exp2" data-pref="경험" data-value="키워봤어요"><label for="pref-exp2">Experienced</label></span>
+                  <span class="chip"><input type="checkbox" id="pref-exp3" data-pref="경험" data-value="브리딩·컬렉션"><label for="pref-exp3">Breeding</label></span>
                 </div>
               </div>
 
               <div class="pref-row" role="group" aria-labelledby="pref-morph-label">
-                <span class="pref-label" id="pref-morph-label">원하는 모프</span>
+                <span class="pref-label" id="pref-morph-label">Morph</span>
                 <div class="chips">
-                  <span class="chip"><input type="checkbox" id="pref-morph1" data-pref="모프" data-value="슈퍼달마시안·달마시안"><label for="pref-morph1">슈퍼달마시안·달마시안</label></span>
-                  <span class="chip"><input type="checkbox" id="pref-morph2" data-pref="모프" data-value="아잔틱·릴리화이트"><label for="pref-morph2">아잔틱·릴리화이트</label></span>
-                  <span class="chip"><input type="checkbox" id="pref-morph3" data-pref="모프" data-value="트라이·기타"><label for="pref-morph3">트라이·기타</label></span>
-                  <span class="chip"><input type="checkbox" id="pref-morph4" data-pref="모프" data-value="담당자 추천"><label for="pref-morph4">담당자 추천</label></span>
+                  <span class="chip"><input type="checkbox" id="pref-morph1" data-pref="모프" data-value="슈퍼달마시안·달마시안"><label for="pref-morph1">Super Dalmatian</label></span>
+                  <span class="chip"><input type="checkbox" id="pref-morph2" data-pref="모프" data-value="아잔틱·릴리화이트"><label for="pref-morph2">Axanthic · Lilly White</label></span>
+                  <span class="chip"><input type="checkbox" id="pref-morph3" data-pref="모프" data-value="트라이·기타"><label for="pref-morph3">Tricolor · Other</label></span>
+                  <span class="chip"><input type="checkbox" id="pref-morph4" data-pref="모프" data-value="담당자 추천"><label for="pref-morph4">Open</label></span>
                 </div>
               </div>
 
               <div class="pref-row" role="group" aria-labelledby="pref-budget-label">
-                <span class="pref-label" id="pref-budget-label">예산대</span>
+                <span class="pref-label" id="pref-budget-label">Budget</span>
                 <div class="chips">
-                  <span class="chip"><input type="checkbox" id="pref-budget1" data-pref="예산" data-value="10만 원 이하"><label for="pref-budget1">10만 원 이하</label></span>
-                  <span class="chip"><input type="checkbox" id="pref-budget2" data-pref="예산" data-value="10~30만 원"><label for="pref-budget2">10~30만 원</label></span>
-                  <span class="chip"><input type="checkbox" id="pref-budget3" data-pref="예산" data-value="30~70만 원"><label for="pref-budget3">30~70만 원</label></span>
-                  <span class="chip"><input type="checkbox" id="pref-budget4" data-pref="예산" data-value="70만 원 이상"><label for="pref-budget4">70만 원 이상</label></span>
-                  <span class="chip"><input type="checkbox" id="pref-budget5" data-pref="예산" data-value="상담 후 결정"><label for="pref-budget5">상담 후 결정</label></span>
+                  <span class="chip"><input type="checkbox" id="pref-budget1" data-pref="예산" data-value="10만 원 이하"><label for="pref-budget1">Under ₩100k</label></span>
+                  <span class="chip"><input type="checkbox" id="pref-budget2" data-pref="예산" data-value="10~30만 원"><label for="pref-budget2">₩100–300k</label></span>
+                  <span class="chip"><input type="checkbox" id="pref-budget3" data-pref="예산" data-value="30~70만 원"><label for="pref-budget3">₩300–700k</label></span>
+                  <span class="chip"><input type="checkbox" id="pref-budget4" data-pref="예산" data-value="70만 원 이상"><label for="pref-budget4">₩700k+</label></span>
+                  <span class="chip"><input type="checkbox" id="pref-budget5" data-pref="예산" data-value="상담 후 결정"><label for="pref-budget5">Decide later</label></span>
                 </div>
               </div>
 
               <div class="pref-row" role="group" aria-labelledby="pref-sex-label">
-                <span class="pref-label" id="pref-sex-label">선호 성별</span>
+                <span class="pref-label" id="pref-sex-label">Sex</span>
                 <div class="chips">
-                  <span class="chip"><input type="checkbox" id="pref-sex1" data-pref="성별" data-value="암컷"><label for="pref-sex1">암컷</label></span>
-                  <span class="chip"><input type="checkbox" id="pref-sex2" data-pref="성별" data-value="수컷"><label for="pref-sex2">수컷</label></span>
-                  <span class="chip"><input type="checkbox" id="pref-sex3" data-pref="성별" data-value="무관"><label for="pref-sex3">무관</label></span>
+                  <span class="chip"><input type="checkbox" id="pref-sex1" data-pref="성별" data-value="암컷"><label for="pref-sex1">Female</label></span>
+                  <span class="chip"><input type="checkbox" id="pref-sex2" data-pref="성별" data-value="수컷"><label for="pref-sex2">Male</label></span>
+                  <span class="chip"><input type="checkbox" id="pref-sex3" data-pref="성별" data-value="무관"><label for="pref-sex3">Any</label></span>
                 </div>
               </div>
 
               <div class="pref-row" role="group" aria-labelledby="pref-size-label">
-                <span class="pref-label" id="pref-size-label">선호 크기</span>
+                <span class="pref-label" id="pref-size-label">Size</span>
                 <div class="chips">
-                  <span class="chip"><input type="checkbox" id="pref-size1" data-pref="크기" data-value="성체"><label for="pref-size1">성체</label></span>
-                  <span class="chip"><input type="checkbox" id="pref-size2" data-pref="크기" data-value="아성체·베이비"><label for="pref-size2">아성체·베이비</label></span>
-                  <span class="chip"><input type="checkbox" id="pref-size3" data-pref="크기" data-value="무관"><label for="pref-size3">무관</label></span>
+                  <span class="chip"><input type="checkbox" id="pref-size1" data-pref="크기" data-value="성체"><label for="pref-size1">Adult</label></span>
+                  <span class="chip"><input type="checkbox" id="pref-size2" data-pref="크기" data-value="아성체·베이비"><label for="pref-size2">Sub-adult · Baby</label></span>
+                  <span class="chip"><input type="checkbox" id="pref-size3" data-pref="크기" data-value="무관"><label for="pref-size3">Any</label></span>
                 </div>
               </div>
 
@@ -672,9 +672,9 @@
 
           <!-- 7. 상담 및 문의 내용 / paragraph / entry.3abcc196 -->
           <div class="field">
-            <label class="field-label" for="message">상담 및 문의 내용 <span class="req" aria-hidden="true">*</span></label>
-            <textarea id="message" name="entry.3abcc196" rows="5" placeholder="궁금하신 점이나 원하시는 일정을 편하게 적어 주세요." maxlength="2000"></textarea>
-            <p class="field-error" id="err-message" role="alert">상담 및 문의 내용을 입력해 주세요.</p>
+            <label class="field-label" for="message">Message <span class="req" aria-hidden="true">*</span></label>
+            <textarea id="message" name="entry.3abcc196" rows="5" placeholder="Your question or preferred date." maxlength="2000"></textarea>
+            <p class="field-error" id="err-message" role="alert">Enter a message.</p>
           </div>
 
           <!-- 8. 개인정보 수집·이용 동의 / checkbox / entry.122358c5 -->
@@ -685,18 +685,18 @@
                 <label for="agree"><span class="req" aria-hidden="true">*</span> 상담 안내 및 일정 조율을 위한 성함·연락처·문의 내용 수집·이용에 동의합니다.</label>
               </div>
             </div>
-            <p class="field-error" id="err-agree" role="alert">개인정보 수집·이용에 동의해 주세요.</p>
+            <p class="field-error" id="err-agree" role="alert">Consent is required.</p>
           </div>
 
           <div class="submit-row">
             <button type="submit" class="btn-primary" id="submitBtn">
-              <span id="submitLabel">상담 문의 보내기</span>
+              <span id="submitLabel">Send inquiry</span>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
-            <p class="submit-note">보내 주신 내용은 확인 후 순차적으로 연락드립니다.</p>
+            <p class="submit-note">We reply in order.</p>
           </div>
 
-          <p class="privacy-note">입력하신 성함·연락처·문의 내용은 상담 안내와 일정 조율을 위해서만 사용되며, 목적을 달성한 뒤 안전하게 파기합니다.</p>
+          <p class="privacy-note">Name, phone, and message are used only for this inquiry.</p>
         </form>
       </div>
     </div>
@@ -708,14 +708,14 @@
         <div class="success-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><path d="M4.5 12.5l5 5 10-10"/></svg>
         </div>
-        <h2>상담 문의가 접수되었습니다</h2>
-        <p id="successText">남겨 주신 내용을 확인한 뒤 순차적으로 연락드리겠습니다. 조금만 기다려 주세요.</p>
+        <h2>Inquiry received.</h2>
+        <p id="successText">We will reply in order.</p>
         <p class="success-tag">PRIMALMORPH · Create New Pet</p>
         <div class="success-actions">
-          <a class="btn-ghost btn-ghost--solid" href="tel:01081036240">📞 전화로 상담하기</a>
-          <button type="button" class="btn-ghost" id="resetBtn">다시 작성하기</button>
+          <a class="btn-ghost btn-ghost--solid" href="tel:01081036240">Call</a>
+          <button type="button" class="btn-ghost" id="resetBtn">Write again</button>
         </div>
-        <p class="success-fallback">접수 확인이 필요하시면 <a href="https://docs.google.com/forms/d/e/1FAIpQLSdocZAXOMcL30yjavIspvbHgyxvpUe-rU5XXnYhHBwfc3QYDA/viewform" target="_blank" rel="noopener">원본 문의 폼</a>에서도 남기실 수 있습니다.</p>
+        <p class="success-fallback">Need a copy? <a href="https://docs.google.com/forms/d/e/1FAIpQLSdocZAXOMcL30yjavIspvbHgyxvpUe-rU5XXnYhHBwfc3QYDA/viewform" target="_blank" rel="noopener">Original form ↗</a></p>
       </div>
     </div>
   </section>
@@ -725,8 +725,8 @@
     <div class="pick-hero">
       <div class="wrap">
         <p class="pick-eyebrow">Primalmorph · Pick</p>
-        <h1><em id="pickName">고객</em>님을 위한 <br>맞춤 추천 개체</h1>
-        <p class="lead" id="pickLead">담당자가 직접 고른 분양 가능 개체입니다. 마음에 드는 개체를 골라 주세요.</p>
+        <h1>Selected for<br><em id="pickName">you</em></h1>
+        <p class="lead" id="pickLead">Chosen by the Seminarium.</p>
       </div>
     </div>
 
@@ -734,80 +734,80 @@
       <div class="wrap">
         <div class="pick-stack" id="pickStack">
           <div class="pick-card">
-            <h2>🦎 추천 개체 <span class="cnt" id="pickCount"></span></h2>
-            <p class="cap" id="pickPickCap">여러 마리 중 마음에 드는 개체를 눌러 선택해 주세요. 하나만 골라도 좋아요.</p>
+            <h2>Specimens <span class="cnt" id="pickCount"></span></h2>
+            <p class="cap" id="pickPickCap">Tap to select. One is enough.</p>
             <div class="glist" id="pickGeckos"></div>
-            <div class="pick-memo" id="pickMemo" hidden><b>담당자 메모</b><span id="pickMemoText"></span></div>
+            <div class="pick-memo" id="pickMemo" hidden><b>Note</b><span id="pickMemoText"></span></div>
           </div>
 
           <div class="pick-card">
-            <h2>어떻게 할까요?</h2>
-            <p class="cap" id="pickActCap">아래에서 하나를 골라 주세요. 궁금한 점은 고르신 뒤 메모에 함께 적어 주시면 담당자가 답변과 함께 안내드려요.</p>
-            <div class="acts" id="pickActs" role="group" aria-label="추천 응답 선택">
+            <h2>Choose</h2>
+            <p class="cap" id="pickActCap">Select one.</p>
+            <div class="acts" id="pickActs" role="group" aria-label="Response">
               <button class="actbtn approve" type="button" data-act="approve" aria-pressed="false">
                 <span class="em" aria-hidden="true">✅</span>
-                <span class="tx">이 개체 구매하기<span class="sub">아래에서 결제 방법을 고를 수 있어요</span></span>
+                <span class="tx">Take this specimen<span class="sub">Choose a payment method</span></span>
               </button>
               <button class="actbtn" type="button" data-act="again" aria-pressed="false">
                 <span class="em" aria-hidden="true">🔄</span>
-                <span class="tx">다른 개체 추천받기<span class="sub">원하시는 조건을 알려 주시면 다시 골라 드려요</span></span>
+                <span class="tx">Recommend another<span class="sub">Tell us what you are looking for</span></span>
               </button>
               <button class="actbtn" type="button" data-act="hold" aria-pressed="false">
                 <span class="em" aria-hidden="true">⏸️</span>
-                <span class="tx">보류하기<span class="sub">지금은 결정하지 않고 나중에 다시 볼게요</span></span>
+                <span class="tx">Hold<span class="sub">Decide later</span></span>
               </button>
             </div>
 
             <div class="payzone" id="pickPay" hidden>
-              <p class="lab">결제 방법을 골라 주세요 <span style="color:var(--error)">*</span></p>
-              <p class="hint2">방문 결제는 매장에서, 계좌이체는 입금 확인 후 담당자가 안내드리고, 피들 결제는 피들(feedle.me) 결제 페이지에서 진행됩니다.</p>
+              <p class="lab">Payment method <span style="color:var(--error)">*</span></p>
+              <p class="hint2">Visit · transfer · or Feedle checkout.</p>
               <button class="paybtn" type="button" data-pay="visit" aria-pressed="false">
                 <span class="em" aria-hidden="true">🏪</span>
-                <span class="tx">직접 방문하여 결제<span class="sub">상담 전화를 드려 방문 일정을 잡아드려요</span></span>
+                <span class="tx">Pay on visit<span class="sub">We will call to arrange a time</span></span>
               </button>
               <button class="paybtn" type="button" data-pay="transfer" aria-pressed="false">
                 <span class="em" aria-hidden="true">🏦</span>
-                <span class="tx">계좌이체<span class="sub">입금 계좌를 안내드리고, 소득공제용 현금영수증도 함께 발급해 드려요</span></span>
+                <span class="tx">Bank transfer<span class="sub">Account details, with cash receipt</span></span>
               </button>
               <button class="paybtn" type="button" data-pay="feedle" aria-pressed="false">
                 <span class="em" aria-hidden="true">🦎</span>
-                <span class="tx">피들로 결제<span class="sub" id="pickFeedleSub">매물 등록 후 메일로 피들 결제 링크를 발송해 드려요</span></span>
+                <span class="tx">Pay with Feedle<span class="sub" id="pickFeedleSub">We will send a Feedle link by email</span></span>
               </button>
               <div class="paydone cashzone" id="pickCash" hidden>
-                <p class="t">🧾 현금영수증(소득공제) 발급 번호</p>
+                <p class="t">Cash receipt number</p>
                 <div class="field">
-                  <label class="field-label" for="pickCashNo">휴대폰번호 또는 현금영수증 카드번호 <span class="opt">미입력 시 등록 휴대폰번호</span></label>
+                  <label class="field-label" for="pickCashNo">Phone or receipt card <span class="opt">Defaults to your phone</span></label>
                   <input type="tel" id="pickCashNo" autocomplete="tel" inputmode="numeric" maxlength="20" placeholder="010-0000-0000">
                 </div>
-                <p class="hint2" id="pickCashHint">미입력 시 등록하신 휴대폰번호로 소득공제용 현금영수증이 신청됩니다.</p>
+                <p class="hint2" id="pickCashHint">Left blank, your phone number is used.</p>
               </div>
               <div class="paydone" id="pickFu" hidden>
-                <p class="t" id="pickFuText">✅ 이미 피들에 등록되어 있어 바로 결제하실 수 있어요.</p>
-                <a class="payopen" id="pickFuLink" href="#" target="_blank" rel="noopener">🔗 피들 결제 페이지 바로 열기</a>
+                <p class="t" id="pickFuText">Already listed on Feedle.</p>
+                <a class="payopen" id="pickFuLink" href="#" target="_blank" rel="noopener">Open Feedle checkout</a>
               </div>
             </div>
 
             <div class="pick-note" id="pickNoteWrap" hidden>
-              <label for="pickNote" id="pickNoteLabel">남기실 내용</label>
+              <label for="pickNote" id="pickNoteLabel">Note</label>
               <textarea id="pickNote" rows="4" maxlength="900"></textarea>
             </div>
             <p class="pick-err" id="pickErr" role="alert"></p>
           </div>
 
           <div class="pick-card">
-            <h2>연락처 확인</h2>
-            <p class="cap">보내 주시면 담당자가 확인하고 바로 연락드립니다. 필요하면 고쳐 주세요.</p>
+            <h2>Contact</h2>
+            <p class="cap">Confirm your details.</p>
             <div class="pick-contact">
               <div class="field">
-                <label class="field-label" for="pickCustName">성함 <span class="req" aria-hidden="true">*</span></label>
-                <input type="text" id="pickCustName" autocomplete="name" maxlength="50" placeholder="성함을 입력해 주세요">
+                <label class="field-label" for="pickCustName">Name <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="pickCustName" autocomplete="name" maxlength="50" placeholder="Your name">
               </div>
               <div class="field">
-                <label class="field-label" for="pickCustPhone">연락처 <span class="req" aria-hidden="true">*</span></label>
+                <label class="field-label" for="pickCustPhone">Phone <span class="req" aria-hidden="true">*</span></label>
                 <input type="tel" id="pickCustPhone" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="010-0000-0000">
               </div>
               <div class="field">
-                <label class="field-label" for="pickCustEmail">이메일 <span class="opt">선택</span></label>
+                <label class="field-label" for="pickCustEmail">Email <span class="opt">Optional</span></label>
                 <input type="email" id="pickCustEmail" autocomplete="email" inputmode="email" maxlength="80" placeholder="example@email.com">
               </div>
             </div>
@@ -819,23 +819,23 @@
             </div>
             <div class="pick-submit">
               <button type="button" class="btn-primary" id="pickSubmit">
-                <span id="pickSubmitLabel">추천 응답 보내기</span>
+                <span id="pickSubmitLabel">Send</span>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </button>
-              <p class="note">보내 주신 내용은 담당자가 바로 확인합니다. 급하시면 <a href="tel:01081036240" style="text-decoration:underline">010-8103-6240</a>으로 전화 주세요.</p>
+              <p class="note">The Seminarium will review it. Urgent? <a href="tel:01081036240" style="text-decoration:underline">010-8103-6240</a></p>
             </div>
           </div>
         </div>
 
         <div class="pick-done" id="pickDone" hidden>
           <div class="ic" aria-hidden="true">🦎</div>
-          <h2 id="pickDoneTitle">추천 응답이 전달되었습니다</h2>
-          <p id="pickDoneText">남겨 주신 내용을 담당자가 확인하고 바로 연락드리겠습니다.</p>
+          <h2 id="pickDoneTitle">Response sent.</h2>
+          <p id="pickDoneText">We will be in touch.</p>
           <div class="sum" id="pickDoneSum"></div>
           <div class="acts2">
-            <a class="btn-ghost btn-ghost--solid" id="pickDoneFu" href="#" target="_blank" rel="noopener" hidden>🔗 피들 결제 페이지</a>
-            <a class="btn-ghost btn-ghost--solid" href="tel:01081036240">📞 전화로 상담하기</a>
-            <button type="button" class="btn-ghost" id="pickAgainBtn">다시 선택하기</button>
+            <a class="btn-ghost btn-ghost--solid" id="pickDoneFu" href="#" target="_blank" rel="noopener" hidden>Feedle checkout</a>
+            <a class="btn-ghost btn-ghost--solid" href="tel:01081036240">Call</a>
+            <button type="button" class="btn-ghost" id="pickAgainBtn">Choose again</button>
           </div>
           <p class="tagline">PRIMALMORPH · Create New Pet</p>
         </div>
@@ -861,8 +861,8 @@
     <div class="pick-hero">
       <div class="wrap">
         <p class="pick-eyebrow">Primalmorph · Pickup</p>
-        <h1><em id="pkName">고객</em>님의 <br>위탁 개체 방문 수령 예약</h1>
-        <p class="lead" id="pkLead">방문하실 날짜와 시간을 골라 주세요. 확인 후 담당자가 안내드립니다.</p>
+        <h1>Pickup<br><em id="pkName">booking</em></h1>
+        <p class="lead" id="pkLead">Choose a date and time.</p>
       </div>
     </div>
 
@@ -870,49 +870,49 @@
       <div class="wrap">
         <div class="pick-stack" id="pkStack">
           <div class="pick-card">
-            <h2>🏠 위탁 개체 정보</h2>
+            <h2>Boarding</h2>
             <div class="pk-info">
-              <div class="cell"><div class="k">개체 코드</div><div class="v" id="pkPet">-</div></div>
-              <div class="cell"><div class="k">계약번호</div><div class="v" id="pkNo">-</div></div>
-              <div class="cell"><div class="k">위탁 기간</div><div class="v" id="pkPeriod">-</div></div>
-              <div class="cell"><div class="k">수령 장소</div><div class="v">프라이멀모프</div></div>
+              <div class="cell"><div class="k">Specimen</div><div class="v" id="pkPet">-</div></div>
+              <div class="cell"><div class="k">Contract</div><div class="v" id="pkNo">-</div></div>
+              <div class="cell"><div class="k">Period</div><div class="v" id="pkPeriod">-</div></div>
+              <div class="cell"><div class="k">Pickup</div><div class="v">Seminarium</div></div>
             </div>
-            <div class="pk-hours">🕙 <b>수령 가능 시간</b> · 매일 10:00 ~ 21:00 (30분 단위)</div>
-            <div class="pk-hours" style="border-left-color:var(--gray-400);color:var(--gray-600)">💳 결제는 담당 선생님과 상담해 주세요. (온라인 결제 추후 지원)</div>
+            <div class="pk-hours">🕙 <b>Pickup hours</b> · Daily 10:00–21:00 (30 min)</div>
+            <div class="pk-hours" style="border-left-color:var(--gray-400);color:var(--gray-600)">💳 Payment is arranged with the crew.</div>
           </div>
 
           <div class="pick-card">
-            <h2>📦 수령 방식</h2>
-            <p class="cap">직접 오셔서 받으시거나, 픽드롭서비스로 집에서 받으실 수 있어요.</p>
-            <div class="acts" id="pkMethods" role="group" aria-label="수령 방식 선택">
+            <h2>Pickup method</h2>
+            <p class="cap">Collect in person or by pick-drop.</p>
+            <div class="acts" id="pkMethods" role="group" aria-label="Pickup method">
               <button class="actbtn" type="button" data-pk-method="visit" aria-pressed="true">
                 <span class="em" aria-hidden="true">🏪</span>
-                <span class="tx">방문 수령<span class="sub">위탁 기간 내 매일 10:00~21:00 · 프라이멀모프에서 직접 수령</span></span>
+                <span class="tx">Visit<span class="sub">Daily 10:00–21:00 · at the Seminarium</span></span>
               </button>
               <button class="actbtn" type="button" data-pk-method="delivery" aria-pressed="false">
                 <span class="em" aria-hidden="true">🚗</span>
-                <span class="tx">픽드롭서비스 신청 (별도비용발생)<span class="sub">선생님이 일정조율차 전화연락드리겠습니다</span></span>
+                <span class="tx">Pick-drop (extra fee)<span class="sub">We will call to arrange</span></span>
               </button>
             </div>
-            <div class="pk-hours" id="pkDropGuide" hidden style="margin-top:12px;font-size:12px">픽드롭서비스(별도비용발생) 이용을 원하시면 아래의 버튼으로 신청해주세요. 선생님이 일정조율차 전화연락드리겠습니다.</div>
+            <div class="pk-hours" id="pkDropGuide" hidden style="margin-top:12px;font-size:12px">Pick-drop carries an extra fee. We will call to arrange.</div>
             <div class="field" id="pkAddrWrap" hidden style="margin-top:13px">
-              <label class="field-label" for="pkAddr">전달받을 주소 <span class="req" aria-hidden="true">*</span></label>
-              <input type="text" id="pkAddr" autocomplete="street-address" maxlength="200" placeholder="도로명 주소 + 상세 주소 (예: 경기도 용인시 ... 101동 1001호)">
-              <div class="hint2" style="margin-top:6px">픽드롭서비스(별도비용발생) · 담당 선생님이 일정 조율차 전화 연락드립니다.</div>
+              <label class="field-label" for="pkAddr">Delivery address <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="pkAddr" autocomplete="street-address" maxlength="200" placeholder="Street and detail">
+              <div class="hint2" style="margin-top:6px">Pick-drop · extra fee · we will call to arrange.</div>
             </div>
             <p class="pick-err" id="pkMethodErr" role="alert"></p>
           </div>
 
           <div class="pick-card">
-            <h2 id="pkWhenTitle">📅 방문 수령 일시</h2>
-            <p class="cap" id="pkWhenCap">방문하실 날짜와 시간을 골라 주세요. 위탁 만료일 이후를 고르시면 자동 연장과 추가 비용을 바로 안내해 드려요.</p>
+            <h2 id="pkWhenTitle">📅 Date &amp; time</h2>
+            <p class="cap" id="pkWhenCap">Choose a date and time. Past the boarding end date, the contract extends automatically.</p>
             <div class="pk-grid">
               <div class="field">
-                <label class="field-label" for="pkDate">방문 날짜 <span class="req" aria-hidden="true">*</span></label>
+                <label class="field-label" for="pkDate">Date <span class="req" aria-hidden="true">*</span></label>
                 <input type="date" id="pkDate">
               </div>
               <div class="field">
-                <label class="field-label" for="pkTime">방문 시간 <span class="req" aria-hidden="true">*</span></label>
+                <label class="field-label" for="pkTime">Time <span class="req" aria-hidden="true">*</span></label>
                 <select id="pkTime"></select>
               </div>
             </div>
@@ -921,25 +921,25 @@
           </div>
 
           <div class="pick-card">
-            <h2>연락처 확인</h2>
-            <p class="cap">보내 주시면 담당자가 확인하고 안내드립니다. 필요하면 고쳐 주세요.</p>
+            <h2>Contact</h2>
+            <p class="cap">Confirm your details.</p>
             <div class="pick-contact">
               <div class="field">
-                <label class="field-label" for="pkCustName">성함 <span class="req" aria-hidden="true">*</span></label>
-                <input type="text" id="pkCustName" autocomplete="name" maxlength="50" placeholder="성함을 입력해 주세요">
+                <label class="field-label" for="pkCustName">Name <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="pkCustName" autocomplete="name" maxlength="50" placeholder="Your name">
               </div>
               <div class="field">
-                <label class="field-label" for="pkCustPhone">연락처 <span class="req" aria-hidden="true">*</span></label>
+                <label class="field-label" for="pkCustPhone">Phone <span class="req" aria-hidden="true">*</span></label>
                 <input type="tel" id="pkCustPhone" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="010-0000-0000">
               </div>
               <div class="field">
-                <label class="field-label" for="pkCustEmail">이메일 <span class="opt">선택</span></label>
+                <label class="field-label" for="pkCustEmail">Email <span class="opt">Optional</span></label>
                 <input type="email" id="pkCustEmail" autocomplete="email" inputmode="email" maxlength="80" placeholder="example@email.com">
               </div>
             </div>
             <div class="pick-note" style="margin-top:14px">
-              <label for="pkNote">남기실 메모 <span class="opt">선택</span></label>
-              <textarea id="pkNote" rows="3" maxlength="600" placeholder="예: 퇴근 후 6시쯤 도착 / 주차 가능 여부 문의"></textarea>
+              <label for="pkNote">Note <span class="opt">Optional</span></label>
+              <textarea id="pkNote" rows="3" maxlength="600" placeholder="Arriving around 6 pm / parking"></textarea>
             </div>
             <div class="consent" id="pkConsentBox" style="margin-top:14px">
               <div class="consent-row">
@@ -949,22 +949,22 @@
             </div>
             <div class="pick-submit">
               <button type="button" class="btn-primary" id="pkSubmit">
-                <span id="pkSubmitLabel">수령 예약 보내기</span>
+                <span id="pkSubmitLabel">Send booking</span>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </button>
-              <p class="note">보내 주신 일정은 담당자가 확인하고 확정 안내를 드립니다. 결제는 담당 선생님과 상담해 주세요. (온라인 결제 추후 지원)<br>급하시면 <a href="tel:01081036240" style="text-decoration:underline">010-8103-6240</a>으로 전화 주세요.</p>
+              <p class="note">We will confirm the time. Payment is arranged with the crew.<br>Urgent? <a href="tel:01081036240" style="text-decoration:underline">010-8103-6240</a></p>
             </div>
           </div>
         </div>
 
         <div class="pick-done" id="pkDone" hidden>
           <div class="ic" aria-hidden="true">🏠</div>
-          <h2 id="pkDoneTitle">수령 예약이 전달되었습니다</h2>
-          <p id="pkDoneText">남겨 주신 일정을 담당자가 확인하고 확정 안내를 드리겠습니다.</p>
+          <h2 id="pkDoneTitle">Booking sent.</h2>
+          <p id="pkDoneText">We will confirm the time.</p>
           <div class="sum" id="pkDoneSum"></div>
           <div class="acts2">
-            <a class="btn-ghost btn-ghost--solid" href="tel:01081036240">📞 전화로 상담하기</a>
-            <button type="button" class="btn-ghost" id="pkAgainBtn">다시 선택하기</button>
+            <a class="btn-ghost btn-ghost--solid" href="tel:01081036240">Call</a>
+            <button type="button" class="btn-ghost" id="pkAgainBtn">Choose again</button>
           </div>
           <p class="tagline">PRIMALMORPH · Create New Pet</p>
         </div>
@@ -990,26 +990,26 @@
   <div class="wrap">
     <div class="foot-top">
       <div class="foot-brand">
-        <img src="../assets/pm_white_t.png" alt="PRIMALMORPH 프라이멀모프" width="120" height="83">
+        <img src="../assets/pm_white_t.png" alt="PRIMALMORPH" width="120" height="83">
         <p class="foot-slogan">Create New Pet</p>
-        <p class="foot-desc">모든 파충류를 위한 섬 · 파충류 라이프스타일 &amp; 비바리움</p>
+        <p class="foot-desc">A small island for reptiles · lifestyle &amp; vivarium</p>
       </div>
-      <nav class="foot-links" aria-label="프라이멀모프 채널">
-        <a href="tel:01081036240">전화 상담 010-8103-6240</a>
-        <a href="#consult-form">상담 문의</a>
-        <a href="https://www.instagram.com/primalmorphreptile/" target="_blank" rel="noopener">인스타그램 @primalmorphreptile <span class="ext" aria-hidden="true">↗</span></a>
-        <a href="https://www.feedle.me/profile/ee5f8fff-68f1-4e6b-b10d-34eb202caab1" target="_blank" rel="noopener">피들 스토어 <span class="ext" aria-hidden="true">↗</span></a>
+      <nav class="foot-links" aria-label="Channels">
+        <a href="tel:01081036240">Call 010-8103-6240</a>
+        <a href="#consult-form">Inquiry</a>
+        <a href="https://www.instagram.com/primalmorphreptile/" target="_blank" rel="noopener">Instagram @primalmorphreptile <span class="ext" aria-hidden="true">↗</span></a>
+        <a href="https://www.feedle.me/profile/ee5f8fff-68f1-4e6b-b10d-34eb202caab1" target="_blank" rel="noopener">Feedle Store <span class="ext" aria-hidden="true">↗</span></a>
       </nav>
     </div>
     <div class="foot-bottom">
       <span>© <span id="year">2026</span> PRIMALMORPH. All rights reserved.</span>
-      <span>프라이멀모프 · 파충류 라이프스타일 &amp; 비바리움</span>
+      <span>Primalmorph · Reptile lifestyle &amp; vivarium</span>
     </div>
   </div>
 </footer>
 
 <!-- Google Forms 제출용 hidden iframe -->
-<iframe name="gform_target" id="gform_target" title="상담 문의 전송" tabindex="-1" aria-hidden="true"
+<iframe name="gform_target" id="gform_target" title="Inquiry form target" tabindex="-1" aria-hidden="true"
         style="position:absolute;width:0;height:0;border:0;opacity:0;pointer-events:none;left:-9999px;"></iframe>
 
 <script>
@@ -1078,7 +1078,13 @@
     var t = prefText();
     if (!t) { prefSummary.hidden = true; prefSummary.textContent = ""; return; }
     prefSummary.hidden = false;
-    prefSummary.innerHTML = "<b>선택한 조건</b> — " + t.replace("[추천 희망 조건] ", "");
+    var picked = [];
+    prefInputs.forEach(function (i) {
+      if (!i.checked) return;
+      var lb = i.parentNode.querySelector("label");
+      picked.push(lb ? lb.textContent.trim() : i.value);
+    });
+    prefSummary.innerHTML = "<b>Selected</b> — " + picked.join(" · ");
   }
   prefInputs.forEach(function (i) {
     i.addEventListener("change", function () {
@@ -1164,7 +1170,7 @@
 
     submitting = true;
     submitBtn.disabled = true;
-    submitLabel.textContent = "보내는 중…";
+    submitLabel.textContent = "Sending…";
 
     // 선택된 추천 조건을 '상담 및 문의 내용' 맨 아래에 한 블록으로 합칩니다. (선택 없으면 그대로 전송)
     var pref = prefText();
@@ -1190,12 +1196,12 @@
       var nm = nameEl.value.trim();
       var txt = document.getElementById("successText");
       if (txt) {
-        txt.textContent = (nm ? nm + "님, " : "") +
-          "남겨 주신 내용을 확인한 뒤 순차적으로 연락드리겠습니다." +
-          (selected.length ? " (선택: " + selected.join(", ") + ")" : "");
+        txt.textContent = (nm ? nm + ", " : "") +
+          "we will reply in order." +
+          (selected.length ? " (" + selected.join(", ") + ")" : "");
       }
       submitBtn.disabled = false;
-      submitLabel.textContent = "상담 문의 보내기";
+      submitLabel.textContent = "Send inquiry";
       iframe.onload = null;
       successCard.scrollIntoView({ behavior: "smooth", block: "center" });
       var h = successCard.querySelector("h2");
@@ -1255,7 +1261,7 @@ window.gdClientResponse = function (payload) {
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(payload)
       }).then(function () { resolve({ ok: true, queued: true }); })
-        .catch(function () { reject(new Error('서버에 연결하지 못했습니다.')); });
+        .catch(function () { reject(new Error('Could not reach the server.')); });
     }
 
     if (qs.length > 5500) { postFallback(); return; }
@@ -1267,7 +1273,7 @@ window.gdClientResponse = function (payload) {
     function cleanup() { clearTimeout(timer); try { delete window[cb]; } catch (e) {} if (s.parentNode) s.parentNode.removeChild(s); }
     window[cb] = function (d) {
       if (done) return; done = true; cleanup();
-      if (d && d.ok) resolve(d); else reject(new Error((d && d.error) || '저장하지 못했습니다.'));
+      if (d && d.ok) resolve(d); else reject(new Error((d && d.error) || 'Could not save.'));
     };
     s.onerror = function () { if (done) return; done = true; cleanup(); postFallback(); };
     s.src = API + '?callback=' + cb + '&_t=' + Date.now() + '&' + qs;
@@ -1312,7 +1318,7 @@ window.gdClientResponse = function (payload) {
   var view = document.getElementById("pickView");
   if (!view) return;
   view.hidden = false;
-  document.title = "🦎 맞춤 추천 개체 | PRIMALMORPH SEMINARIUM";
+  document.title = "Selected specimens | PRIMALMORPH SEMINARIUM";
   /* 숨긴 일반 상담 영역은 화면·스크린리더 어느쪽에도 남기지 않는다. */
   var hiddenParts = document.querySelectorAll(".hero, .form-section, .success-wrap");
   for (var hp = 0; hp < hiddenParts.length; hp++) hiddenParts[hp].setAttribute("aria-hidden", "true");
@@ -1323,18 +1329,18 @@ window.gdClientResponse = function (payload) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-  function sexK(v) { return ({ male: "수컷", female: "암컷", unseen: "미확인", unsexed: "미구분" })[v] || v || ""; }
+  function sexK(v) { return ({ male: "Male", female: "Female", unseen: "Unseen", unsexed: "Unsexed" })[v] || v || ""; }
   function sizeK(v) {
-    return ({ adult: "성체", "semi adult": "준성체", juvernile: "유체", juvenile: "유체",
-      hatchling: "해칭", baby: "베이비" })[String(v || "").toLowerCase().trim()] || (v || "");
+    return ({ adult: "Adult", "semi adult": "Sub-adult", juvernile: "Juvenile", juvenile: "Juvenile",
+      hatchling: "Hatchling", baby: "Baby" })[String(v || "").toLowerCase().trim()] || (v || "");
   }
   function gradeK(v) {
-    return ({ high: "하이퀄", normal: "노멀", below: "이하퀄" })[String(v || "").toLowerCase().trim()] || "";
+    return ({ high: "High", normal: "Normal", below: "Below" })[String(v || "").toLowerCase().trim()] || "";
   }
   function won(v) {
     var n = Number(v || 0);
-    if (!n) return "분양가 문의";
-    return String(n.toLocaleString("ko-KR")) + "원";
+    if (!n) return "Enquire";
+    return "₩" + String(n.toLocaleString("ko-KR"));
   }
   function digits(v) { return String(v || "").replace(/[^0-9]/g, ""); }
 
@@ -1379,10 +1385,10 @@ window.gdClientResponse = function (payload) {
 
   /* ---------- 머리말 ---------- */
   var nm = String(DATA.n || "").trim();
-  $("#pickName").textContent = nm || "고객";
-  if (nm) $("#pickLead").textContent = nm + "님, 담당자가 직접 고른 분양 가능 개체 " + GECKOS.length + "마리입니다. 마음에 드는 개체를 골라 주세요.";
-  countEl.textContent = GECKOS.length + "마리";
-  if (GECKOS.length === 1) $("#pickPickCap").textContent = "아래 개체를 확인하고, 마음에 드시면 그대로 진행해 주세요.";
+  $("#pickName").textContent = nm || "you";
+  if (nm) $("#pickLead").textContent = nm + " · " + GECKOS.length + " specimens chosen by the Seminarium.";
+  countEl.textContent = GECKOS.length + (GECKOS.length === 1 ? " specimen" : " specimens");
+  if (GECKOS.length === 1) $("#pickPickCap").textContent = "One specimen. Proceed when ready.";
   if (String(DATA.m || "").trim()) {
     memoBox.hidden = false;
     $("#pickMemoText").textContent = String(DATA.m).trim();
@@ -1408,18 +1414,18 @@ window.gdClientResponse = function (payload) {
       if (g.sex) tags.push('<span class="tag">' + esc(sexK(g.sex)) + "</span>");
       if (g.size) tags.push('<span class="tag">' + esc(sizeK(g.size)) + "</span>");
       var grade = gradeK(g.grade);
-      if (grade) tags.push('<span class="tag' + (grade === "하이퀄" ? " hi" : "") + '">' + esc(grade) + "</span>");
+      if (grade) tags.push('<span class="tag' + (grade === "High" ? " hi" : "") + '">' + esc(grade) + "</span>");
       if (g.tail) tags.push('<span class="tag tail">🩹 ' + esc(g.tail) + "</span>");
       var spec = [g.morph, g.color].filter(Boolean).join(" · ");
-      var lin = [g.sire ? "부 " + g.sire : "", g.dam ? "모 " + g.dam : ""].filter(Boolean).join(" × ");
+      var lin = [g.sire ? "Sire " + g.sire : "", g.dam ? "Dam " + g.dam : ""].filter(Boolean).join(" × ");
       return '<button class="gcard' + (ph ? " has-photo" : "") + '" type="button" data-gid="' + esc(id) + '" aria-pressed="' +
         (SELECTED[id] ? "true" : "false") + '">' +
-        (ph ? '<span class="ph"><img src="' + esc(ph) + '" alt="' + esc(id) + ' 개체 사진" loading="lazy" onerror="this.parentNode.parentNode.classList.remove(\'has-photo\');this.parentNode.remove()"></span>' : "") +
+        (ph ? '<span class="ph"><img src="' + esc(ph) + '" alt="' + esc(id) + ' specimen photo" loading="lazy" onerror="this.parentNode.parentNode.classList.remove(\'has-photo\');this.parentNode.remove()"></span>' : "") +
         '<span class="ck" aria-hidden="true">✓</span>' +
         '<span class="nm">' + esc(id) + "</span>" +
         (spec ? '<span class="morph">' + esc(spec) + "</span>" : "") +
         (tags.length ? '<span class="meta">' + tags.join("") + "</span>" : "") +
-        (lin ? '<span class="lin">혈통 · ' + esc(lin) + "</span>" : "") +
+        (lin ? '<span class="lin">Lineage · ' + esc(lin) + "</span>" : "") +
         '<span class="price' + (Number(g.value || 0) ? "" : " q") + '">' + esc(won(g.value)) + "</span>" +
         "</button>";
     }).join("");
@@ -1437,9 +1443,9 @@ window.gdClientResponse = function (payload) {
 
   /* ---------- 액션 ---------- */
   var NOTE_META = {
-    approve: { label: "궁금한 점이나 요청 사항 (선택)", ph: "예) 주말 오후에 방문하고 싶어요 / 사육 세팅도 같이 보고 싶어요" },
-    again: { label: "다시 추천받고 싶은 조건을 적어 주세요", ph: "예) 성체 수컷 / 50만 원 이하 / 달마시안 계열로 보고 싶어요" },
-    hold:  { label: "남기실 메모 (선택)", ph: "예) 다음 주에 다시 볼게요 · 궁금한 점은 여기에 함께 적어 주세요" }
+    approve: { label: "Note (Optional)", ph: "Weekend afternoon / vivarium setup" },
+    again: { label: "What should we look for?", ph: "Adult male / under ₩500k / Dalmatian" },
+    hold:  { label: "Note (Optional)", ph: "Next week / your question" }
   };
   function setAction(kind) {
     ACTION = kind;
@@ -1507,12 +1513,12 @@ window.gdClientResponse = function (payload) {
     if (!cashHint) return;
     var typed = cashTyped(), reg = registeredPhone();
     if (typed) {
-      cashHint.innerHTML = "입력하신 번호(<b>" + esc(prettyPhone(typed)) + "</b>)로 소득공제용 현금영수증을 신청합니다.";
+      cashHint.innerHTML = "Receipt issued to <b>" + esc(prettyPhone(typed)) + "</b>.";
     } else if (reg) {
-      cashHint.innerHTML = "미입력 시 등록하신 휴대폰번호(<b>" + esc(reg) + "</b>)로 소득공제용 현금영수증이 신청됩니다." +
-        '<span class="autotag">등록번호 자동적용</span>';
+      cashHint.innerHTML = "Left blank, the receipt goes to <b>" + esc(reg) + "</b>." +
+        '<span class="autotag">Auto</span>';
     } else {
-      cashHint.textContent = "미입력 시 등록하신 휴대폰번호로 소득공제용 현금영수증이 신청됩니다.";
+      cashHint.textContent = "Left blank, your phone number is used.";
     }
   }
 
@@ -1554,38 +1560,38 @@ window.gdClientResponse = function (payload) {
   }
   function summaryText() {
     var L = [];
-    L.push("[추천 응답] 결과: " + resultToken());
+    L.push("[Response] Result: " + resultToken());
     var sel = selectedList();
-    if (sel.length) L.push("개체: " + sel.map(describe).join(" / "));
+    if (sel.length) L.push("Specimens: " + sel.map(describe).join(" / "));
     if (ACTION === "approve") {
-      L.push("결제방식: " + payLabel());
-      if (PAY === "feedle" && FU) L.push("피들매물(기등록): " + FU);
+      L.push("Payment: " + payLabel());
+      if (PAY === "feedle" && FU) L.push("Feedle listing: " + FU);
       if (PAY === "transfer") {
-        L.push("현금영수증(소득공제): " + cashNumber() + (cashAuto() ? " (등록번호 자동적용)" : ""));
+        L.push("Cash receipt: " + cashNumber() + (cashAuto() ? " (auto)" : ""));
       }
     }
     var note = (noteEl.value || "").trim();
-    if (note) L.push((ACTION === "again" ? "희망사항" : "고객메모") + ": " + note.replace(/\s+/g, " "));
-    if (DATA.r) L.push("추천번호: " + DATA.r);
+    if (note) L.push((ACTION === "again" ? "Request" : "Note") + ": " + note.replace(/\s+/g, " "));
+    if (DATA.r) L.push("Ref: " + DATA.r);
     return L.join("\n");
   }
 
   /* ---------- 전송 ---------- */
   function validate() {
-    if (!ACTION) return "어떻게 할지 하나를 골라 주세요.";
+    if (!ACTION) return "Choose an option.";
     if (ACTION === "approve") {
-      if (!selectedList().length) return "진행할 개체를 위에서 먼저 선택해 주세요.";
-      if (!PAY) return "결제 방법(직접 방문 / 계좌이체 / 피들 결제)을 골라 주세요.";
-      if (PAY === "transfer" && cashTyped() && cashTyped().length < 8) return "현금영수증 발급 번호(휴대폰번호 또는 카드번호)를 확인해 주세요.";
+      if (!selectedList().length) return "Select a specimen first.";
+      if (!PAY) return "Choose a payment method.";
+      if (PAY === "transfer" && cashTyped() && cashTyped().length < 8) return "Check the cash receipt number.";
     }
-    if (!nameEl.value.trim()) return "성함을 입력해 주세요.";
-    if (digits(phoneEl.value).length < 9) return "연락 가능한 전화번호를 확인해 주세요.";
+    if (!nameEl.value.trim()) return "Enter your name.";
+    if (digits(phoneEl.value).length < 9) return "Enter a reachable number.";
     var em = emailEl.value.trim();
-    if (em && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) return "이메일 주소 형식을 확인해 주세요.";
-    if (ACTION === "approve" && PAY === "feedle" && !FU && !em) return "피들 결제 링크를 받으실 이메일을 적어 주세요.";
+    if (em && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) return "Check the email address.";
+    if (ACTION === "approve" && PAY === "feedle" && !FU && !em) return "Enter an email for the Feedle link.";
     var note = (noteEl.value || "").trim();
-    if (ACTION === "again" && note.length < 2) return "다시 추천받고 싶은 조건을 적어 주세요.";
-    if (!agreeEl.checked) return "개인정보 수집·이용에 동의해 주세요.";
+    if (ACTION === "again" && note.length < 2) return "Tell us what to look for.";
+    if (!agreeEl.checked) return "Consent is required.";
     return "";
   }
 
@@ -1599,7 +1605,7 @@ window.gdClientResponse = function (payload) {
     consentBox.classList.remove("is-invalid");
     submitting = true;
     submitBtn.disabled = true;
-    submitLabel.textContent = "보내는 중…";
+    submitLabel.textContent = "Sending…";
 
     var text = summaryText();
     var sel = selectedList();
@@ -1609,14 +1615,14 @@ window.gdClientResponse = function (payload) {
       finished = true;
       submitting = false;
       submitBtn.disabled = false;
-      submitLabel.textContent = "추천 응답 보내기";
+      submitLabel.textContent = "Send";
       showDone(text);
     }
     function fail(err) {
       submitting = false;
       submitBtn.disabled = false;
-      submitLabel.textContent = "추천 응답 보내기";
-      showErr("전송하지 못했습니다. 잠시 후 다시 시도해 주세요." + (err && err.message ? " (" + err.message + ")" : ""));
+      submitLabel.textContent = "Send";
+      showErr("Could not send. Try again." + (err && err.message ? " (" + err.message + ")" : ""));
     }
     var payload = {
       kind: "추천응답",
@@ -1648,26 +1654,26 @@ window.gdClientResponse = function (payload) {
     if (doneFu) doneFu.hidden = true;
     if (ACTION === "approve" && PAY === "feedle") {
       if (FU) {
-        t = "승인되었습니다 · 피들 결제";
-        d = "이미 피들에 매물이 등록되어 있어요. 아래 「🔗 피들 결제 페이지」로 바로 결제를 마무리해 주세요. 담당자 쪽에도 신청이 전달되었습니다.";
+        t = "Approved · Feedle";
+        d = "Finish at the Feedle checkout below. The Seminarium has been notified.";
         if (doneFu) { doneFu.href = FU; doneFu.hidden = false; }
       } else {
-        t = "승인되었습니다 · 피들 결제";
-        d = "확인 후 피들에 매물을 등록해 메일로 결제 링크를 보내드릴게요.";
+        t = "Approved · Feedle";
+        d = "We will list it on Feedle and email the link.";
       }
     } else if (ACTION === "approve" && PAY === "transfer") {
-      t = "승인되었습니다 · 계좌이체";
-      d = "담당자가 확인하는 대로 입금 계좌와 입금 방법을 안내드릴게요. 소득공제용 현금영수증은 " +
-        cashNumber() + " 번호로 " + (cashAuto() ? "신청됩니다(등록번호 자동적용)." : "신청됩니다.");
+      t = "Approved · Transfer";
+      d = "We will send the account details. Cash receipt to " +
+        cashNumber() + (cashAuto() ? " (auto)." : ".");
     } else if (ACTION === "approve") {
-      t = "승인되었습니다 · 직접 방문 결제";
-      d = "확인하는 대로 상담 전화를 드려 방문 날짜·시간을 잡아 드릴게요. 오시는 날 매장에서 보고 결제하시면 됩니다.";
+      t = "Approved · Visit";
+      d = "We will call to arrange a date and time. Pay at the Seminarium.";
     } else if (ACTION === "again") {
-      t = "다른 개체를 다시 골라 드릴게요";
-      d = "남겨 주신 조건으로 담당자가 다시 추천해 드립니다. 조금만 기다려 주세요.";
+      t = "We will choose again";
+      d = "We will recommend from your notes.";
     } else {
-      t = "보류로 접수되었습니다";
-      d = "지금은 결정하지 않고 그대로 두었습니다. 마음이 바뀌시면 언제든 연락 주세요.";
+      t = "Held";
+      d = "Nothing was decided. Contact us whenever you are ready.";
     }
     $("#pickDoneTitle").textContent = t;
     $("#pickDoneText").textContent = d;
@@ -1723,7 +1729,7 @@ window.gdClientResponse = function (payload) {
   if (FU) {
     if (fuLink) fuLink.href = FU;
     if (doneFu) doneFu.href = FU;
-    if (feedleSub) feedleSub.textContent = "이미 등록된 피들 매물로 바로 결제하실 수 있어요";
+    if (feedleSub) feedleSub.textContent = "Already listed on Feedle";
   }
   refreshCashHint();
 })();
@@ -1762,7 +1768,7 @@ window.gdClientResponse = function (payload) {
   if (!view) return;
   document.body.classList.add("pickup-mode");
   view.hidden = false;
-  document.title = "🏠 위탁 개체 방문 수령 예약 | PRIMALMORPH";
+  document.title = "Pickup booking | PRIMALMORPH";
   var hiddenParts = document.querySelectorAll(".hero, .form-section, .success-wrap");
   for (var hp = 0; hp < hiddenParts.length; hp++) hiddenParts[hp].setAttribute("aria-hidden", "true");
 
@@ -1819,8 +1825,8 @@ window.gdClientResponse = function (payload) {
 
   /* ---------- 머리말 · 계약 정보 ---------- */
   var nm = String(DATA.n || "").trim();
-  $("#pkName").textContent = nm || "고객";
-  if (nm) $("#pkLead").textContent = nm + "님, 위탁하실 개체를 방문 수령하실 날짜와 시간을 골라 주세요. 확인 후 담당자가 안내드립니다.";
+  $("#pkName").textContent = nm || "Pickup";
+  if (nm) $("#pkLead").textContent = nm + " · choose a date and time.";
   var code = String(DATA.g || "").trim();
   if (petEl) petEl.textContent = code || "-";
   if (noEl) noEl.textContent = String(DATA.c || "").trim() || "-";
@@ -1834,7 +1840,7 @@ window.gdClientResponse = function (payload) {
 
   /* ---------- 날짜·시간 ---------- */
   dateEl.min = isoOf(MIN);
-  var OPTS = ["<option value=\"\">시간 선택</option>"];
+  var OPTS = ["<option value=\"\">Time</option>"];
   for (var h = 10; h <= 21; h++) {
     for (var mi = 0; mi < 2; mi++) {
       var mm = mi * 30;
@@ -1860,13 +1866,13 @@ window.gdClientResponse = function (payload) {
       return;
     }
     var fee = DR > 0 ? n * DR : 0;
-    var html = "⚠️ 위탁 만료일(" + esc(DATA.ed) + ")보다 <b>" + n + "일</b> 뒤를 선택하셨어요. " +
-      "해당 일수(" + n + "일)만큼 계약이 자동 연장되며, 추가 위탁 비용이 청구됩니다.";
+    var html = "⚠️ <b>" + n + " days</b> past the boarding end (" + esc(DATA.ed) + "). " +
+      "The contract extends automatically and an extra fee applies.";
     if (fee > 0) {
-      html += '<span class="fee">예상 추가 비용 ' + nf(fee) + '원</span>' +
-        '<span class="sub">일할 위탁료 ' + nf(DR) + '원 × ' + n + '일 · 확정 금액은 담당자가 안내드립니다.</span>';
+      html += '<span class="fee">Estimated ₩' + nf(fee) + '</span>' +
+        '<span class="sub">₩' + nf(DR) + ' × ' + n + ' days · final amount confirmed by the crew.</span>';
     } else {
-      html += '<span class="sub">추가 비용은 일할 위탁료로 계산해 담당자가 안내드립니다.</span>';
+      html += '<span class="sub">The extra fee is prorated and confirmed by the crew.</span>';
     }
     warnEl.className = "pk-warn show";
     warnEl.innerHTML = html;
@@ -1894,11 +1900,11 @@ window.gdClientResponse = function (payload) {
     });
     if (addrWrap) addrWrap.hidden = MODE !== "delivery";
     if (dropGuide) dropGuide.hidden = MODE !== "delivery";
-    if (whenTitle) whenTitle.textContent = MODE === "delivery" ? "📅 전달 희망 일시" : "📅 방문 수령 일시";
+    if (whenTitle) whenTitle.textContent = MODE === "delivery" ? "📅 Delivery" : "📅 Date & time";
     if (whenCap) {
       whenCap.textContent = MODE === "delivery"
-        ? "전달받으실 날짜와 시간을 골라 주세요. 픽드롭서비스는 별도 비용이 발생하며, 선생님이 일정 조율차 전화 연락드립니다."
-        : "방문하실 날짜와 시간을 골라 주세요. 위탁 만료일 이후를 고르시면 자동 연장과 추가 비용을 바로 안내해 드려요.";
+        ? "Choose a delivery date and time. Pick-drop carries an extra fee; we will call to arrange."
+        : "Choose a date and time. Past the boarding end date, the contract extends automatically.";
     }
     clearMethodErr();
   }
@@ -1926,34 +1932,34 @@ window.gdClientResponse = function (payload) {
   function summaryText(extraDays) {
     var note = (noteEl.value || "").trim();
     var L = [];
-    L.push("[위탁 수령 예약] 계약번호: " + (String(DATA.c || "").trim() || "-"));
-    L.push("계약ID: " + String(DATA.cid || ""));
-    L.push("개체: " + (code || "-"));
-    L.push("수령방식: " + (MODE === "delivery" ? "픽드롭서비스(별도비용발생)" : "방문수령"));
+    L.push("[Pickup booking] Contract: " + (String(DATA.c || "").trim() || "-"));
+    L.push("Contract ID: " + String(DATA.cid || ""));
+    L.push("Specimen: " + (code || "-"));
+    L.push("Method: " + (MODE === "delivery" ? "Pick-drop (extra fee)" : "Visit"));
     if (MODE === "delivery") {
-      L.push("전달주소: " + (addrEl.value || "").trim().replace(/\s+/g, " "));
-      L.push("픽드롭: 신청 · 별도비용 발생 · 일정 조율 전화 안내");
+      L.push("Address: " + (addrEl.value || "").trim().replace(/\s+/g, " "));
+      L.push("Pick-drop: requested · extra fee · call to arrange");
     }
-    L.push("수령희망: " + dateEl.value + " " + timeEl.value);
+    L.push("Requested: " + dateEl.value + " " + timeEl.value);
     if (extraDays > 0) {
-      L.push("연장: +" + extraDays + "일 (예상 추가비용: " + (DR > 0 ? nf(extraDays * DR) + "원" : "일할 정산") + ")");
+      L.push("Extension: +" + extraDays + " days (est. " + (DR > 0 ? "₩" + nf(extraDays * DR) : "prorated") + ")");
     }
-    if (note) L.push("고객메모: " + note.replace(/\s+/g, " "));
+    if (note) L.push("Note: " + note.replace(/\s+/g, " "));
     return L.join("\n");
   }
 
   function validate() {
-    if (MODE === "delivery" && (addrEl.value || "").trim().length < 5) return "전달받으실 주소를 입력해 주세요.";
-    if (!dateEl.value) return "방문하실 날짜를 골라 주세요.";
-    if (!timeEl.value) return "방문하실 시간을 골라 주세요.";
+    if (MODE === "delivery" && (addrEl.value || "").trim().length < 5) return "Enter the delivery address.";
+    if (!dateEl.value) return "Choose a date.";
+    if (!timeEl.value) return "Choose a time.";
     var sel = parseISO(dateEl.value);
-    if (!sel) return "방문 날짜를 확인해 주세요.";
-    if (sel < MIN) return "오늘 이후 날짜로 골라 주세요.";
-    if (!nameEl.value.trim()) return "성함을 입력해 주세요.";
-    if (digits(phoneEl.value).length < 9) return "연락 가능한 전화번호를 확인해 주세요.";
+    if (!sel) return "Check the date.";
+    if (sel < MIN) return "Choose today or later.";
+    if (!nameEl.value.trim()) return "Enter your name.";
+    if (digits(phoneEl.value).length < 9) return "Enter a reachable number.";
     var em = emailEl.value.trim();
-    if (em && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) return "이메일 주소 형식을 확인해 주세요.";
-    if (!agreeEl.checked) return "개인정보 수집·이용에 동의해 주세요.";
+    if (em && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) return "Check the email address.";
+    if (!agreeEl.checked) return "Consent is required.";
     return "";
   }
 
@@ -1968,7 +1974,7 @@ window.gdClientResponse = function (payload) {
     consentBox.classList.remove("is-invalid");
     submitting = true;
     submitBtn.disabled = true;
-    submitLabel.textContent = "보내는 중…";
+    submitLabel.textContent = "Sending…";
 
     var extraDays = extraDaysFor(parseISO(dateEl.value));
     var text = summaryText(extraDays);
@@ -1978,14 +1984,14 @@ window.gdClientResponse = function (payload) {
       finished = true;
       submitting = false;
       submitBtn.disabled = false;
-      submitLabel.textContent = "수령 예약 보내기";
+      submitLabel.textContent = "Send booking";
       showDone(text, extraDays);
     }
     function fail(err) {
       submitting = false;
       submitBtn.disabled = false;
-      submitLabel.textContent = "수령 예약 보내기";
-      showErr("전송하지 못했습니다. 잠시 후 다시 시도해 주세요." + (err && err.message ? " (" + err.message + ")" : ""));
+      submitLabel.textContent = "Send booking";
+      showErr("Could not send. Try again." + (err && err.message ? " (" + err.message + ")" : ""));
     }
     window.gdClientResponse({
       kind: "수령예약",
@@ -2003,13 +2009,13 @@ window.gdClientResponse = function (payload) {
   function showDone(text, extraDays) {
     stack.hidden = true;
     doneCard.hidden = false;
-    var t = "수령 예약이 전달되었습니다";
-    var d = "남겨 주신 일정을 담당자가 확인하고 확정 안내를 드리겠습니다.";
+    var t = "Booking sent.";
+    var d = "We will confirm the time.";
     if (MODE === "delivery") {
-      d = "픽드롭서비스 신청으로 접수되었습니다. 별도 비용이 발생하며, 선생님이 일정 조율차 전화 연락드리겠습니다. 결제도 담당 선생님과 상담해 주세요.";
+      d = "Pick-drop requested. An extra fee applies; we will call to arrange.";
     }
     if (extraDays > 0) {
-      d = "위탁 만료일보다 " + extraDays + "일 뒤 일정이라 계약이 자동 연장됩니다. 추가 위탁 비용을 포함해 담당자가 확인 후 안내드릴게요.";
+      d = extraDays + " days past the boarding end — the contract extends automatically. We will confirm the extra fee.";
     }
     $("#pkDoneTitle").textContent = t;
     $("#pkDoneText").textContent = d;
@@ -2076,10 +2082,10 @@ window.gdClientResponse = function (payload) {
   var msg = document.getElementById("message");
   if (msg && !msg.value.trim()) {
     var lines = [];
-    lines.push("사육 수첩" + (signals ? " 기록에서 컨디션 신호가 보여" : " 기록을 보다가") + " 상담 신청합니다.");
-    if (code) lines.push("개체: " + [name, code].filter(Boolean).join(" / "));
-    if (weight) lines.push("최근 체중: " + weight);
-    if (signals) lines.push("확인된 신호: " + signals);
+    lines.push("Enquiry from the care log" + (signals ? " — condition signals noted." : "."));
+    if (code) lines.push("Specimen: " + [name, code].filter(Boolean).join(" / "));
+    if (weight) lines.push("Last weight: " + weight);
+    if (signals) lines.push("Signals: " + signals);
     msg.value = lines.join("\n");
     try { msg.dispatchEvent(new Event("input", { bubbles: true })); } catch (e) {}
   }

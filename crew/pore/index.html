@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ko" data-wide>
+<html lang="en" data-wide>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>크레스티드게코 성별스캐너 | 프라이멀모프 크루</title>
+<title>Sex Scanner | PRIMALMORPH Crew</title>
 <meta name="theme-color" content="#0A0C0A">
 <meta name="color-scheme" content="dark">
 <meta name="robots" content="noindex,nofollow">
@@ -11,12 +11,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="pore.css?v=20261207v">
 <link rel="stylesheet" href="/primalmorph/assets/seminarium.css">
+<link rel="stylesheet" href="pore.css?v=20261207v">
 </head>
 <body>
 <div id="app"></div>
-<script src="pore-core.js?v=20261207v"></script>
+<script src="pore-core.js?v=20261207w"></script>
 <script>
 /* 크레스티드게코 성별스캐너(천공확인) — 크루 포털용 페이지.
    크루 포털(/crew/)에서 로그인해 둔 토큰을 같은 출처의 localStorage에서 읽어
@@ -39,14 +39,14 @@
         return encodeURIComponent(k) + '=' + encodeURIComponent(v == null ? '' : v);
       }).join('&');
       var s = document.createElement('script');
-      var to = setTimeout(function () { cleanup(); reject(new Error('서버 응답이 없습니다.')); }, 20000);
+      var to = setTimeout(function () { cleanup(); reject(new Error('No server response.')); }, 20000);
       function cleanup() {
         clearTimeout(to);
         try { delete window[cb]; } catch (e) { window[cb] = undefined; }
         if (s.parentNode) s.parentNode.removeChild(s);
       }
       window[cb] = function (r) { cleanup(); resolve(r); };
-      s.onerror = function () { cleanup(); reject(new Error('서버에 연결하지 못했습니다.')); };
+      s.onerror = function () { cleanup(); reject(new Error('Could not reach the server.')); };
       s.src = API + '?callback=' + cb + '&' + q;
       document.body.appendChild(s);
     });
@@ -58,9 +58,9 @@
       body: JSON.stringify(body), redirect: 'follow'
     }).then(function (r) { return r.text(); }).then(function (txt) {
       try { return JSON.parse(txt); }
-      catch (e) { throw new Error('서버 응답을 읽을 수 없습니다. (' + txt.slice(0, 40) + ')'); }
+      catch (e) { throw new Error('Could not read the server response. (' + txt.slice(0, 40) + ')'); }
     }).catch(function (err) {
-      if (err && /서버 응답을 읽을 수 없습니다/.test(String(err.message))) throw err;
+      if (err && /Could not read the server response/.test(String(err.message))) throw err;
       return jsonp(body);
     });
   }
@@ -76,10 +76,10 @@
 
   function guard(r) {
     if (!r || r.ok !== true) {
-      var msg = (r && r.error) || '요청을 처리하지 못했습니다.';
+      var msg = (r && r.error) || 'Request failed.';
       if (/로그인/.test(msg)) {
         try { localStorage.removeItem(LS_TOKEN); } catch (e) {}
-        msg += ' 크루 포털에서 다시 로그인해 주세요.';
+        msg += ' Sign in from the crew portal again.';
       }
       throw new Error(msg);
     }
@@ -88,11 +88,11 @@
 
   PORE.mount({
     backHref: '../',
-    backLabel: '크루 포털',
+    backLabel: 'Crew',
     data: {
       list: function (q) {
         var tk = token();
-        if (!tk) return Promise.resolve({ ok: false, error: '크루 포털에서 로그인하면 개체를 불러올 수 있습니다.' });
+        if (!tk) return Promise.resolve({ ok: false, error: 'Sign in from the crew portal to load specimens.' });
         var base = { action: 'list', token: tk, source: 'all', limit: 200, q: q || '' };
         return call(base).then(guard).then(function (r) {
           var items = (r.items || []).map(slim);
@@ -104,7 +104,7 @@
       },
       apply: function (p) {
         var tk = token();
-        if (!tk) return Promise.resolve({ ok: false, error: '크루 포털에서 로그인해 주세요.' });
+        if (!tk) return Promise.resolve({ ok: false, error: 'Sign in from the crew portal.' });
         var memo = PORE.composeMemo(p.baseMemo || '', p.sex, p.count, p.memo, p.spur, p.bulge, p.weight, p.hatch);
         return call({
           action: 'update', token: tk, source: p.source, row: p.row,
@@ -115,7 +115,7 @@
         }).catch(function (e) { return { ok: false, error: e.message }; });
       }
     },
-    notice: token() ? '' : '크루 포털에서 로그인하면 개체를 찾아 성별을 반영할 수 있습니다.'
+    notice: token() ? '' : 'Sign in from the crew portal to find a specimen and save the sex.'
   });
 })();
 </script>

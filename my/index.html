@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>내 개체함 | PRIMALMORPH SEMINARIUM</title>
-<meta name="description" content="프라이멀모프 내 개체함 — 내 개체의 사육 기록·체중·탈피·메이팅·산란·해칭을 한곳에서. QR 라벨 출력과 크루 공유 설정까지.">
+<title>My Collection | PRIMALMORPH SEMINARIUM</title>
+<meta name="description" content="Care records, weight, shed, mating, clutch, and hatching. QR labels and crew sharing.">
 <meta name="theme-color" content="#0B0B0B">
 <meta name="robots" content="noindex,follow">
 <link rel="manifest" href="manifest.json">
@@ -12,24 +12,24 @@
 <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="내 개체함">
+<meta name="apple-mobile-web-app-title" content="My Collection">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/my.css?v=20261207b">
+<link rel="stylesheet" href="assets/my.css?v=20261207c">
 <link rel="stylesheet" href="/primalmorph/assets/seminarium.css">
 </head>
 <body id="top">
 
 <header class="my-head">
   <div class="wrap">
-    <a class="brand" href="../" aria-label="프라이멀모프 홈">
+    <a class="brand" href="../" aria-label="PRIMALMORPH home">
       <img class="gk" src="../assets/pm_white_t.png" alt="PRIMALMORPH">
       <span class="div" aria-hidden="true"></span>
       <span class="t">MY</span>
     </a>
     <div class="head-actions">
-      <a class="head-link" href="../g/">개체 QR</a>
+      <a class="head-link" href="../g/">Specimen QR</a>
       <div class="user-chip" id="userChip" hidden>
         <span class="av" id="userAv">·</span>
         <span class="nm" id="userName">—</span>
@@ -42,8 +42,8 @@
   <div class="wrap">
     <span class="ic">🔧</span>
     <div id="cfgBannerText">
-      <b>구글 로그인 연결 전입니다.</b> 화면 구조는 미리보기로 확인하실 수 있고, 로그인을 열려면
-      대표님이 Google Cloud Console에서 OAuth 클라이언트 ID를 만들어 <code>config.js</code>에 넣어 주시면 됩니다.
+      <b>Google sign-in is not connected.</b> The layout can be previewed. To enable sign-in,
+      add an OAuth client ID to <code>config.js</code>.
     </div>
   </div>
 </div>
@@ -54,29 +54,29 @@
     <div class="wrap">
       <div class="gate-hero">
         <span class="eyebrow">Vestige · My Collection</span>
-        <h1>내 개체함<em>.</em></h1>
-        <p>프라이멀모프에서 분양받은 개체도, 직접 키우는 개체도 한곳에서. 급여·체중·탈피는 물론 메이팅·산란·해칭까지 기록하고, 산란 예정창과 해칭 D-day를 자동으로 받아 보세요.</p>
+        <h1>My Collection<em>.</em></h1>
+        <p>Feeding, weight, shed, mating, clutch, hatch. Every specimen, one record — with laying windows and hatch D-day.</p>
       </div>
 
       <div class="gate-body">
-        <h2>구글로 시작하기</h2>
+        <h2>Continue with Google</h2>
         <ul class="steps">
-          <li><span class="n">1</span><span>한 번만 로그인하면 내 개체는 <b>내 구글 계정에만</b> 묶입니다.</span></li>
-          <li><span class="n">2</span><span>프라이멀모프 개체 코드를 넣으면 기본 정보가 자동으로 채워집니다.</span></li>
-          <li><span class="n">3</span><span>개인 개체는 <b>기본 비공개</b>. 크루 공유는 직접 켤 때만 열립니다.</span></li>
+          <li><span class="n">1</span><span>One sign-in. Records stay with <b>your Google account</b>.</span></li>
+          <li><span class="n">2</span><span>A Primalmorph code fills the record automatically.</span></li>
+          <li><span class="n">3</span><span>Private specimens stay <b>private</b>. Crew sharing is opt-in.</span></li>
         </ul>
         <div id="gbtn"></div>
         <p class="gate-note" id="gateNote">
-          로그인 정보는 Google이 발급한 <b>ID 토큰</b>으로 확인하며, 프라이멀모프 서버는 비밀번호를 받지 않습니다.
+          Sign-in uses a Google <b>ID token</b>. No password reaches the Seminarium.
         </p>
         <div class="btn-row" style="margin-top:14px">
-          <button type="button" class="btn btn--ghost" id="demoBtn">미리보기로 둘러보기</button>
-          <a class="btn btn--ghost" href="../g/register/">QR 없이 개체 등록</a>
+          <button type="button" class="btn btn--ghost" id="demoBtn">Preview</button>
+          <a class="btn btn--ghost" href="../g/register/">Register a specimen</a>
         </div>
       </div>
 
       <p class="gate-note" style="margin-top:16px">
-        프라이멀모프 세미나리움 ·
+        PRIMALMORPH SEMINARIUM ·
         <a href="tel:01081036240" style="font-weight:800;color:var(--gray-900);border-bottom:1px solid var(--line)">010-8103-6240</a>
       </p>
     </div>
@@ -87,23 +87,23 @@
     <div class="wrap">
       <div class="gate-hero">
         <span class="eyebrow">Membership · Approval</span>
-        <h1>이용 승인 대기 중<em>.</em></h1>
-        <p>내 개체함은 <b>크루 승인 후</b> 열립니다. 아래 정보를 확인하고 저장해 주세요. 매장·크루가 확인하면 바로 이용하실 수 있습니다.</p>
+        <h1>Awaiting approval<em>.</em></h1>
+        <p>Access opens after <b>crew approval</b>. Leave your details.</p>
       </div>
       <div class="gate-body">
-        <h2>승인 신청 정보</h2>
-        <div class="field"><label for="pendName">이름</label><input class="inp" id="pendName" maxlength="40" autocomplete="name"></div>
-        <div class="field"><label for="pendPhone">연락처 <span class="opt">선택</span></label><input class="inp" id="pendPhone" inputmode="tel" maxlength="30" placeholder="010-0000-0000" autocomplete="tel"></div>
-        <div class="field"><label for="pendMemo">메모 <span class="opt">선택</span></label><textarea class="inp" id="pendMemo" maxlength="300" placeholder="예: 백숙이 분양받았습니다 · 크루 확인용"></textarea></div>
-        <button type="button" class="btn btn--primary" id="pendSave" style="width:100%;margin-top:12px">신청 정보 저장</button>
+        <h2>Request</h2>
+        <div class="field"><label for="pendName">Name</label><input class="inp" id="pendName" maxlength="40" autocomplete="name"></div>
+        <div class="field"><label for="pendPhone">Phone <span class="opt">Optional</span></label><input class="inp" id="pendPhone" inputmode="tel" maxlength="30" placeholder="010-0000-0000" autocomplete="tel"></div>
+        <div class="field"><label for="pendMemo">Note <span class="opt">Optional</span></label><textarea class="inp" id="pendMemo" maxlength="300" placeholder="Baeksuk, purchased / crew reference"></textarea></div>
+        <button type="button" class="btn btn--primary" id="pendSave" style="width:100%;margin-top:12px">Save</button>
         <p class="msg" id="pendMsg"></p>
         <div class="btn-row" style="margin-top:6px">
-          <button type="button" class="btn" id="pendRefresh">승인 확인 (새로고침)</button>
-          <button type="button" class="btn btn--ghost" id="pendLogout">로그아웃</button>
+          <button type="button" class="btn" id="pendRefresh">Check approval</button>
+          <button type="button" class="btn btn--ghost" id="pendLogout">Sign out</button>
         </div>
         <p class="gate-note">
-          매장·크루 확인 후 승인되면 <b>승인 확인</b>만 누르면 바로 이용하실 수 있습니다.<br>
-          문의 <a href="tel:01081036240" style="font-weight:800;color:var(--gray-900);border-bottom:1px solid var(--line)">010-8103-6240</a>
+          Approved by the crew? Tap <b>Check approval</b>.<br>
+          Contact <a href="tel:01081036240" style="font-weight:800;color:var(--gray-900);border-bottom:1px solid var(--line)">010-8103-6240</a>
         </p>
       </div>
     </div>
@@ -114,17 +114,17 @@
     <div class="wrap">
       <div class="gate-hero">
         <span class="eyebrow">Membership · Restricted</span>
-        <h1>이용이 제한된 계정<em>.</em></h1>
-        <p>내 개체함 이용이 잠시 제한되어 있습니다. 매장·크루에 문의해 주시면 바로 확인해 드리겠습니다. 개체·사육 기록은 그대로 보관되어 있습니다.</p>
+        <h1>Access restricted<em>.</em></h1>
+        <p>Access is paused. Contact the crew. Your specimens and records are kept.</p>
       </div>
       <div class="gate-body">
-        <h2>문의</h2>
+        <h2>Contact</h2>
         <p class="tiny">PRIMALMORPH SEMINARIUM</p>
         <div class="btn-row" style="margin-top:12px">
-          <a class="btn btn--primary" href="tel:01081036240">010-8103-6240 전화</a>
-          <a class="btn btn--ghost" href="../consult/">상담 문의</a>
+          <a class="btn btn--primary" href="tel:01081036240">Call 010-8103-6240</a>
+          <a class="btn btn--ghost" href="../consult/">Consult</a>
         </div>
-        <button type="button" class="btn btn--ghost" id="blockedLogout" style="width:100%;margin-top:8px">로그아웃</button>
+        <button type="button" class="btn btn--ghost" id="blockedLogout" style="width:100%;margin-top:8px">Sign out</button>
       </div>
     </div>
   </section>
@@ -137,47 +137,47 @@
           <b id="whoName">—</b>
           <span id="whoMail">—</span>
         </div>
-        <button type="button" class="out" id="logoutBtn">로그아웃</button>
+        <button type="button" class="out" id="logoutBtn">Sign out</button>
       </div>
 
-      <nav class="tabs" id="tabs" aria-label="내 개체함 화면">
-        <button type="button" data-tab="geckos" class="on"><span class="dot"></span>내 개체</button>
-        <button type="button" data-tab="husbandry"><span class="dot"></span>허스번드리</button>
-        <button type="button" data-tab="labels"><span class="dot"></span>QR 라벨</button>
-        <button type="button" data-tab="settings"><span class="dot"></span>설정</button>
+      <nav class="tabs" id="tabs" aria-label="Collection views">
+        <button type="button" data-tab="geckos" class="on"><span class="dot"></span>Specimens</button>
+        <button type="button" data-tab="husbandry"><span class="dot"></span>Husbandry</button>
+        <button type="button" data-tab="labels"><span class="dot"></span>QR Label</button>
+        <button type="button" data-tab="settings"><span class="dot"></span>Settings</button>
       </nav>
 
       <!-- ---------- 내 개체 ---------- -->
       <div id="tab-geckos">
         <div class="stat-row" id="statRow"></div>
         <div class="btn-row">
-          <button type="button" class="btn btn--primary" id="addLinkBtn">＋ 프라이멀모프 개체 담기</button>
-          <button type="button" class="btn" id="addOwnBtn">＋ 새 개체 등록</button>
+          <button type="button" class="btn btn--primary" id="addLinkBtn">＋ Link Primalmorph specimen</button>
+          <button type="button" class="btn" id="addOwnBtn">＋ New specimen</button>
         </div>
         <div class="cards" id="geckoList"></div>
         <div class="empty" id="geckoEmpty" hidden>
-          <b>아직 담긴 개체가 없습니다.</b>
-          프라이멀모프에서 분양받은 개체는 <b>개체 코드</b>로 담고, 직접 키우는 개체는 새로 등록해 주세요.
+          <b>No specimens yet.</b>
+          Link a Primalmorph <b>specimen code</b> or register your own.
         </div>
       </div>
 
       <!-- ---------- 개체 상세 ---------- -->
       <div id="tab-gecko" hidden>
-        <button type="button" class="back" id="backBtn">← 내 개체</button>
+        <button type="button" class="back" id="backBtn">← Specimens</button>
         <div id="detail"></div>
         <div class="sec">
-          <div class="sec-h"><h2><span class="idx">LOG</span> 사육 기록</h2><span class="hint" id="recCount"></span></div>
+          <div class="sec-h"><h2><span class="idx">LOG</span> Care record</h2><span class="hint" id="recCount"></span></div>
           <div class="chips" id="recTypes"></div>
           <div id="recFields"></div>
           <div class="field">
-            <label for="recDate">기록 날짜</label>
+            <label for="recDate">Date</label>
             <input class="inp" type="date" id="recDate">
           </div>
-          <button type="button" class="btn btn--primary" id="recSave" style="width:100%;margin-top:12px">기록 저장</button>
+          <button type="button" class="btn btn--primary" id="recSave" style="width:100%;margin-top:12px">Save record</button>
           <p class="msg" id="recMsg"></p>
         </div>
         <div class="sec">
-          <div class="sec-h"><h2><span class="idx">TIMELINE</span> 타임라인</h2><span class="hint" id="tlHint"></span></div>
+          <div class="sec-h"><h2><span class="idx">TIMELINE</span> Timeline</h2><span class="hint" id="tlHint"></span></div>
           <div class="tl" id="timeline"></div>
         </div>
       </div>
@@ -185,64 +185,63 @@
       <!-- ---------- 허스번드리 ---------- -->
       <div id="tab-husbandry" hidden>
         <div class="sec" style="margin-top:0">
-          <div class="sec-h"><h2><span class="idx">BREEDING</span> 번식 캘린더</h2><span class="hint" id="hwHint"></span></div>
+          <div class="sec-h"><h2><span class="idx">BREEDING</span> Calendar</h2><span class="hint" id="hwHint"></span></div>
           <div id="husbandry"></div>
         </div>
         <p class="tiny" style="margin-top:10px">
-          메이팅 후 <b>21~45일</b>이 산란 예정창, 산란 후 <b>60일(55~75일)</b>이 해칭 예정입니다(25℃ 기준, 70일이 넘으면 확인 권장).
-          기록은 내 개체함에만 저장되며, 크루 공유를 켠 개체만 크루가 볼 수 있습니다.
+          Laying window <b>21–45 days</b> after mating; hatch <b>60 days</b> after laying (55–75 at 25℃). Records stay private unless crew sharing is on.
         </p>
       </div>
 
       <!-- ---------- QR 라벨 ---------- -->
       <div id="tab-labels" hidden>
         <div class="sec" style="margin-top:0">
-          <div class="sec-h"><h2><span class="idx">SIZE</span> 규격</h2><span class="hint">네모닉 감열 203dpi</span></div>
+          <div class="sec-h"><h2><span class="idx">SIZE</span> Size</h2><span class="hint">Nemonic 203dpi</span></div>
           <div class="lbl-sizes" id="lbSizes"></div>
           <div class="lbl-custom" id="lbCustom" hidden>
-            <label>가로 (mm)<input class="inp" id="lbW" type="number" min="20" max="210" step="1" value="60"></label>
-            <label>세로 (mm)<input class="inp" id="lbH" type="number" min="10" max="297" step="1" value="40"></label>
+            <label>W (mm)<input class="inp" id="lbW" type="number" min="20" max="210" step="1" value="60"></label>
+            <label>H (mm)<input class="inp" id="lbH" type="number" min="10" max="297" step="1" value="40"></label>
           </div>
         </div>
         <div class="sec">
-          <div class="sec-h"><h2><span class="idx">PICK</span> 개체</h2><span class="hint" id="lbCount"></span></div>
+          <div class="sec-h"><h2><span class="idx">PICK</span> Specimens</h2><span class="hint" id="lbCount"></span></div>
           <div id="lbList"></div>
         </div>
         <div class="sec">
-          <div class="sec-h"><h2><span class="idx">PREVIEW</span> 미리보기</h2></div>
+          <div class="sec-h"><h2><span class="idx">PREVIEW</span> Preview</h2></div>
           <div id="lbPreview"></div>
           <div class="lbl-acts">
-            <button class="btn btn--primary" id="lbPrint" type="button">🖨️ 인쇄</button>
-            <button class="btn btn--ghost" id="lbPng" type="button">PNG 저장</button>
+            <button class="btn btn--primary" id="lbPrint" type="button">🖨️ Print</button>
+            <button class="btn btn--ghost" id="lbPng" type="button">Save PNG</button>
           </div>
-          <p class="tiny" style="margin-top:10px">프라이멀모프 개체는 QR을 찍으면 개체 프로필이 열리고, 개인 개체는 내 개체함으로 연결됩니다(로그인한 본인만 열람).</p>
+          <p class="tiny" style="margin-top:10px">A Primalmorph QR opens the specimen profile. A private specimen opens your collection — only you can see it.</p>
         </div>
       </div>
 
       <!-- ---------- 설정 ---------- -->
       <div id="tab-settings" hidden>
         <div class="sec" style="margin-top:0">
-          <div class="sec-h"><h2><span class="idx">PROFILE</span> 내 정보</h2><span class="hint">크루 상담 시 연락처로 쓰입니다</span></div>
-          <div class="field"><label for="setName">이름</label><input class="inp" id="setName" maxlength="40" autocomplete="name"></div>
-          <div class="field"><label for="setPhone">연락처 <span class="opt">선택</span></label><input class="inp" id="setPhone" inputmode="tel" maxlength="30" placeholder="010-0000-0000" autocomplete="tel"></div>
-          <button type="button" class="btn btn--primary" id="setSave" style="width:100%;margin-top:12px">저장</button>
+          <div class="sec-h"><h2><span class="idx">PROFILE</span> Profile</h2><span class="hint">Used for crew contact</span></div>
+          <div class="field"><label for="setName">Name</label><input class="inp" id="setName" maxlength="40" autocomplete="name"></div>
+          <div class="field"><label for="setPhone">Phone <span class="opt">Optional</span></label><input class="inp" id="setPhone" inputmode="tel" maxlength="30" placeholder="010-0000-0000" autocomplete="tel"></div>
+          <button type="button" class="btn btn--primary" id="setSave" style="width:100%;margin-top:12px">Save</button>
           <p class="msg" id="setMsg"></p>
         </div>
         <div class="sec">
-          <div class="sec-h"><h2><span class="idx">PRIVACY</span> 내 정보는 이렇게 보관됩니다</h2></div>
+          <div class="sec-h"><h2><span class="idx">PRIVACY</span> How records are kept</h2></div>
           <ul class="tiny" style="display:grid;gap:7px">
-            <li>· 내 개체와 기록은 <b>내 구글 계정(sub)</b>에만 묶여 저장되고, 다른 손님에게는 보이지 않습니다.</li>
-            <li>· 직접 등록한 개체는 <b>기본 비공개</b>. 크루 공유를 켠 개체만 크루가 상담·호텔링 목적으로 봅니다.</li>
-            <li>· 프라이멀모프에서 분양받은 개체(개체 코드 연동)는 원래 프라이멀모프가 관리하는 개체라 <b>기본 공유</b>입니다. 원하시면 끌 수 있습니다.</li>
-            <li>· 로그아웃하면 이 기기에 저장된 로그인 토큰이 지워집니다.</li>
+            <li>· Records sit with <b>your Google account</b>. No other client sees them.</li>
+            <li>· Private specimens stay <b>private</b>. Crew sharing is opt-in, for consult and boarding.</li>
+            <li>· A linked Primalmorph specimen is <b>shared by default</b>. You can turn it off.</li>
+            <li>· Signing out clears the token on this device.</li>
           </ul>
         </div>
         <div class="sec">
-          <div class="sec-h"><h2><span class="idx">ACCOUNT</span> 계정</h2></div>
+          <div class="sec-h"><h2><span class="idx">ACCOUNT</span> Account</h2></div>
           <p class="tiny" id="setAccount">—</p>
           <div class="btn-row" style="margin-top:12px">
-            <button type="button" class="btn btn--ghost" id="logoutBtn2">로그아웃</button>
-            <a class="btn btn--ghost" href="../consult/">건강상담·호텔링</a>
+            <button type="button" class="btn btn--ghost" id="logoutBtn2">Sign out</button>
+            <a class="btn btn--ghost" href="../consult/">Health · boarding</a>
           </div>
         </div>
       </div>
@@ -256,7 +255,7 @@
       <img src="../assets/pm_white_t.png" alt="PRIMALMORPH" width="132">
     </div>
     <p><b>PRIMALMORPH SEMINARIUM</b> · <a href="tel:01081036240">010-8103-6240</a></p>
-    <p style="margin-top:6px">내 개체함 · 사육 기록은 손님 계정에 저장됩니다. <a href="../g/">개체 QR 열기</a> · <a href="../consult/">상담 문의</a></p>
+    <p style="margin-top:6px">Collection · records are stored with your account. <a href="../g/">Specimen QR</a> · <a href="../consult/">Consult</a></p>
   </div>
 </footer>
 
@@ -265,7 +264,7 @@
   <div class="sheet-in" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
     <div class="sheet-h">
       <h2 id="sheetTitle">—</h2>
-      <button type="button" class="x" id="sheetClose" aria-label="닫기">✕</button>
+      <button type="button" class="x" id="sheetClose" aria-label="Close">✕</button>
     </div>
     <div id="sheetBody"></div>
   </div>
@@ -277,7 +276,7 @@
 
 <script src="config.js?v=20261207b"></script>
 <script src="../crew/qr.js"></script>
-<script src="../g/label.js?v=20261207a"></script>
-<script src="dist/app.min.js?v=20261207c"></script>
+<script src="../g/label.js?v=20261207g"></script>
+<script src="dist/app.min.js?v=20261207d"></script>
 </body>
 </html>

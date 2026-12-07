@@ -12,13 +12,13 @@
   var G_URL = SITE + "/g/?id=";
 
   var PRESETS = [
-    { id: "n3",   name: "네모닉 3인치", w: 76,  h: 76,  style: "panel", note: "큰 통 · 기본" },
-    { id: "n1",   name: "네모닉 1인치", w: 76,  h: 25,  style: "wide",  note: "작은 통" },
-    { id: "n2",   name: "네모닉 2인치", w: 76,  h: 50,  style: "panel", note: "" },
-    { id: "n4",   name: "네모닉 4인치", w: 76,  h: 101, style: "panel", note: "" },
-    { id: "tag",  name: "네임택",       w: 50,  h: 12,  style: "tag",   note: "50×12" },
-    { id: "a4",   name: "A4 다단",      w: 210, h: 297, style: "a4",    note: "24칸" },
-    { id: "custom", name: "직접 입력",  w: 76,  h: 50,  style: "auto",  note: "mm" }
+    { id: "n3",   name: "Nemonic 3in", w: 76,  h: 76,  style: "panel", note: "Large · default" },
+    { id: "n1",   name: "Nemonic 1in", w: 76,  h: 25,  style: "wide",  note: "Small" },
+    { id: "n2",   name: "Nemonic 2in", w: 76,  h: 50,  style: "panel", note: "" },
+    { id: "n4",   name: "Nemonic 4in", w: 76,  h: 101, style: "panel", note: "" },
+    { id: "tag",  name: "Name tag",     w: 50,  h: 12,  style: "tag",   note: "50×12" },
+    { id: "a4",   name: "A4 sheet",     w: 210, h: 297, style: "a4",    note: "24 up" },
+    { id: "custom", name: "Custom",      w: 76,  h: 50,  style: "auto",  note: "mm" }
   ];
 
   var L = {
@@ -185,7 +185,7 @@
     s.push(qrPath(url, qx2, qy2, qs2));
 
     s.push('<text x="3.4" y="' + (H - 6).toFixed(2) + '" font-family="' + FD + '" font-weight="900" font-size="' + (isBig ? 3.2 : 2.8) + '" letter-spacing="0.3" fill="#000">PRIMALMORPH</text>');
-    s.push('<text x="3.4" y="' + (H - 2.8).toFixed(2) + '" font-family="' + FF + '" font-weight="700" font-size="' + (isBig ? 2.4 : 2.1) + '" fill="#000">IN 프라이멀모프 세미나리움</text>');
+    s.push('<text x="3.4" y="' + (H - 2.8).toFixed(2) + '" font-family="' + FF + '" font-weight="700" font-size="' + (isBig ? 2.4 : 2.1) + '" fill="#000">IN SEMINARIUM</text>');
 
     s.push("</svg>");
     return s.join("");
@@ -196,7 +196,7 @@
     $("lbSizes").innerHTML = PRESETS.map(function (p) {
       return '<button type="button" class="lbl-chip' + (L.preset === p.id ? " on" : "") + '" data-size="' + p.id + '">' +
         "<b>" + esc(p.name) + "</b>" +
-        "<span>" + (p.id === "custom" ? "가로×세로 mm" : p.w + " × " + p.h + " mm") + (p.note ? " · " + esc(p.note) : "") + "</span>" +
+        "<span>" + (p.id === "custom" ? "W × H mm" : p.w + " × " + p.h + " mm") + (p.note ? " · " + esc(p.note) : "") + "</span>" +
         "</button>";
     }).join("");
     $("lbCustom").hidden = L.preset !== "custom";
@@ -216,9 +216,9 @@
   function renderList() {
     var rows = filtered();
     var pickedCount = Object.keys(L.picked).length;
-    $("lbCount").textContent = pickedCount + "마리 선택";
+    $("lbCount").textContent = pickedCount + " selected";
     if (!rows.length) {
-      $("lbList").innerHTML = '<div class="empty"><b>조건에 맞는 개체가 없습니다</b>검색어나 필터를 바꿔 보세요.</div>';
+      $("lbList").innerHTML = '<div class="empty"><b>No specimens</b>Change the search or filter.</div>';
       return;
     }
     var shown = rows.slice(0, L.show);
@@ -229,10 +229,10 @@
         '<button class="lbl-ck" type="button" data-pick="' + esc(it.name) + '" aria-pressed="' + on + '">' + (on ? "✓" : "") + "</button>" +
         '<div class="lbl-tx"><b>' + esc(it.name || "-") + "</b>" +
         '<span>' + esc([it.morph, it.color, it.sex === "male" ? "♂" : it.sex === "female" ? "♀" : "", it.borned].filter(Boolean).join(" · ") || "—") + "</span></div>" +
-        '<label class="lbl-cp">매수 <input type="number" min="1" max="20" value="' + cp + '" data-copy="' + esc(it.name) + '"></label>' +
+        '<label class="lbl-cp">Copies <input type="number" min="1" max="20" value="' + cp + '" data-copy="' + esc(it.name) + '"></label>' +
         "</div>";
     }).join("") + (rows.length > L.show
-      ? '<button class="btn btn-ghost btn-sm" id="lbMore" type="button" style="margin-top:8px">더 보기 (' + (rows.length - L.show) + ')</button>'
+      ? '<button class="btn btn-ghost btn-sm" id="lbMore" type="button" style="margin-top:8px">More (' + (rows.length - L.show) + ')</button>'
       : "");
   }
 
@@ -240,7 +240,7 @@
     var picked = pickedList();
     var p = currentPreset();
     if (!picked.length) {
-      $("lbPreview").innerHTML = '<div class="empty"><b>미리보기</b>개체를 선택하면 라벨 모양이 여기에 나옵니다.</div>';
+      $("lbPreview").innerHTML = '<div class="empty"><b>Preview</b>Select a specimen to see the label.</div>';
       return;
     }
     /* 미리보기는 화면 폭에 맞춰 축소 */
@@ -250,7 +250,7 @@
     $("lbPreview").innerHTML = '<div class="lbl-prev-wrap" style="width:' + (p.w * scale) + 'px">' +
       labelSVG(first, p) + "</div>" +
       '<p class="lbl-prev-cap">' + esc(first.name) + " · " + p.w + "×" + p.h + "mm" +
-      (picked.length > 1 ? " · 총 " + totalSheets() + "장" : "") + "</p>";
+      (picked.length > 1 ? " · " + totalSheets() + " labels" : "") + "</p>";
     var svg = $("lbPreview").querySelector("svg");
     if (svg) { svg.style.width = (p.w * scale) + "px"; svg.style.height = (p.h * scale) + "px"; }
   }
@@ -264,8 +264,8 @@
   function refreshAll() { renderList(); renderPreview(); renderPickedCount(); }
   function renderPickedCount() {
     var n = Object.keys(L.picked).length;
-    $("lbPrint").textContent = "🖨️ 프린터 설정 열기" + (n ? " (" + totalSheets() + "장)" : "");
-    $("lbCount").textContent = n + "마리 선택";
+    $("lbPrint").textContent = "🖨️ Print" + (n ? " (" + totalSheets() + ")" : "");
+    $("lbCount").textContent = n + " selected";
   }
 
   /* ---------------- 인쇄 ---------------- */
@@ -304,9 +304,9 @@
   }
 
   function doPrint() {
-    if (!Object.keys(L.picked).length) { toast("라벨로 뽑을 개체를 먼저 선택해 주세요", "err"); return; }
+    if (!Object.keys(L.picked).length) { toast("Select a specimen first", "err"); return; }
     buildPrint();
-    toast("프린터 설정을 엽니다 · 규격 " + currentPreset().w + "×" + currentPreset().h + "mm", "ok");
+    toast("Opening print · " + currentPreset().w + "×" + currentPreset().h + "mm", "ok");
     setTimeout(function () { window.print(); }, 220);
   }
 
@@ -325,17 +325,17 @@
         ctx.drawImage(img, 0, 0, pxW, pxH);
         try { resolve(c.toDataURL("image/png")); } catch (e) { reject(e); }
       };
-      img.onerror = function () { reject(new Error("PNG 변환 실패")); };
+      img.onerror = function () { reject(new Error("PNG conversion failed")); };
       img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgMarkup);
     });
   }
 
   async function savePng() {
     var picked = pickedList();
-    if (!picked.length) { toast("개체를 먼저 선택해 주세요", "err"); return; }
+    if (!picked.length) { toast("Select a specimen first", "err"); return; }
     var p = currentPreset();
     var btn = $("lbPng");
-    btn.disabled = true; btn.textContent = "PNG 만드는 중…";
+    btn.disabled = true; btn.textContent = "Making PNG…";
     try {
       for (var i = 0; i < picked.length; i++) {
         var it = picked[i];
@@ -348,11 +348,11 @@
         a.remove();
         await new Promise(function (r) { setTimeout(r, 260); });
       }
-      toast(picked.length + "장 PNG 저장 완료", "ok");
+      toast(picked.length + " PNG saved", "ok");
     } catch (e) {
-      toast("PNG 저장 실패: " + e.message, "err");
+      toast("PNG failed: " + e.message, "err");
     } finally {
-      btn.disabled = false; btn.textContent = "PNG 저장";
+      btn.disabled = false; btn.textContent = "Save PNG";
     }
   }
 
@@ -375,7 +375,7 @@
       L.loaded = true;
       renderList(); renderPreview(); renderPickedCount();
     } catch (ex) {
-      $("lbList").innerHTML = '<div class="empty"><b>불러오지 못했습니다</b>' + esc(ex.message) + "</div>";
+      $("lbList").innerHTML = '<div class="empty"><b>Could not load</b>' + esc(ex.message) + "</div>";
     } finally {
       L.loading = false;
     }
@@ -437,7 +437,7 @@
   document.addEventListener("DOMContentLoaded", function () {
     bind("lbAll", function () { filtered().forEach(function (it) { L.picked[it.name] = true; }); refreshAll(); });
     bind("lbNone", function () { L.picked = {}; refreshAll(); });
-    bind("lbApply", function () { renderPreview(); toast("규격 " + L.cw + "×" + L.ch + "mm 적용", "ok"); });
+    bind("lbApply", function () { renderPreview(); toast("Size " + L.cw + "×" + L.ch + "mm", "ok"); });
     bind("lbPrint", doPrint);
     bind("lbPng", savePng);
 
@@ -470,7 +470,7 @@
           if (!hit && (nm === want || String(it.no) === gecko)) hit = it;
         });
         if (hit) openSheet(hit);
-        else toast("개체를 찾지 못했습니다: " + gecko, "err");
+        else toast("Specimen not found: " + gecko, "err");
       } catch (ex) { toast(ex.message, "err"); }
     })();
   }
@@ -496,7 +496,7 @@
       btn.className = "card-ck" + (L.picked[it.name] ? " on" : "");
       btn.setAttribute("data-list-pick", it.name);
       btn.textContent = L.picked[it.name] ? "✓" : "";
-      btn.setAttribute("aria-label", "라벨 선택: " + it.name);
+      btn.setAttribute("aria-label", "Select label: " + it.name);
       card.appendChild(btn);
     });
     renderListBar();
@@ -508,7 +508,7 @@
     var n = Object.keys(L.picked).length;
     bar.hidden = !n;
     var sp = bar.querySelector("span");
-    if (sp) sp.textContent = n + "마리 선택";
+    if (sp) sp.textContent = n + " selected";
   }
 
   document.addEventListener("click", function (e) {
@@ -540,13 +540,13 @@
   /* ---------------- 네모닉(MIP-001L) 직결 출력 ---------------- */
   function printNemonic() {
     if (!window.GDNEMONIC || !window.GDNEMONIC.available()) {
-      toast("네모닉 직결 출력은 크루 앱에서만 됩니다", "err");
+      toast("Direct Nemonic print is available in the crew app only", "err");
       return;
     }
     var picked = pickedList();
-    if (!picked.length) { toast("라벨로 뽑을 개체를 먼저 선택해 주세요", "err"); return; }
+    if (!picked.length) { toast("Select a specimen first", "err"); return; }
     var p = currentPreset();
-    if (p.style === "a4") { toast("네모닉은 A4 규격을 인쇄할 수 없습니다 · 3인치/1인치를 골라 주세요", "err"); return; }
+    if (p.style === "a4") { toast("Nemonic cannot print A4 · choose 3in or 1in", "err"); return; }
 
     var jobs = [];
     picked.forEach(function (it) {
@@ -557,16 +557,16 @@
     });
 
     var btn = $("lbNemonic");
-    if (btn) { btn.disabled = true; btn.textContent = "🖨️ 출력 준비…"; }
+    if (btn) { btn.disabled = true; btn.textContent = "🖨️ Preparing…"; }
     window.GDNEMONIC.printLabels(jobs, {
       quality: "MIDDLE",
       onProgress: function (done, total) {
-        if (btn) btn.textContent = done < total ? ("🖨️ 출력 중 " + (done + 1) + "/" + total) : "🖨️ 네모닉 바로 출력";
+        if (btn) btn.textContent = done < total ? ("🖨️ Printing " + (done + 1) + "/" + total) : "🖨️ Nemonic print";
       }
     }).then(function () {
-      if (btn) { btn.disabled = false; btn.textContent = "🖨️ 네모닉 바로 출력"; }
+      if (btn) { btn.disabled = false; btn.textContent = "🖨️ Nemonic print"; }
     }).catch(function (e) {
-      if (btn) { btn.disabled = false; btn.textContent = "🖨️ 네모닉 바로 출력"; }
+      if (btn) { btn.disabled = false; btn.textContent = "🖨️ Nemonic print"; }
       var m = String((e && e.message) || e);
       if (m !== "canceled") toast(m, "err");
     });
