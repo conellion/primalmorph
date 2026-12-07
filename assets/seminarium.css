@@ -510,3 +510,34 @@ body::before{
 .p-crew .brand .gk{height:28px;width:auto}
 .p-g .brand .gk{height:30px;width:auto}
 .p-consult .brand .gk{width:176px;height:auto}
+
+/* ---------- my collection · inner app screens ---------- */
+.p-my .gate-body,.p-my .gcard,.p-my .stat,.p-my .sec,.p-my .hw-card{
+  background:var(--glass);border:1px solid rgba(243,235,216,.15);box-shadow:var(--glass-shadow)
+}
+.p-my .gcard:active{background:rgba(224,138,60,.12)}
+.p-my .gcard h3,.p-my .sec-h h2,.p-my .gate-body h2{color:var(--ivory)}
+.p-my .gcard .meta,.p-my .gcard .foot .recent,.p-my .app-bar .who span{color:var(--ivory-3)}
+.p-my .gcard .meta b{color:var(--ivory)}
+.p-my .gcard .foot .go{color:var(--amber-2)}
+.p-my .gcard .ph{background:rgba(8,14,10,.5);border-color:var(--line);color:var(--ivory-4)}
+.p-my .app-bar .out{background:rgba(8,14,10,.5);color:var(--ivory-2);border-color:var(--line)}
+.p-my .tabs{background:linear-gradient(rgba(9,15,11,.94) 78%,rgba(9,15,11,0))}
+.p-my .tabs button{background:rgba(8,14,10,.55);border-color:var(--line);color:var(--ivory-2)}
+.p-my .tabs button.on{background:linear-gradient(158deg,#F0A559,#D67C2C);border-color:rgba(240,178,104,.7);color:#17100A}
+.p-my .tabs button.on .dot{background:#17100A}
+.p-my .tabs .dot{background:var(--ivory-4)}
+.p-my .badge{background:rgba(243,235,216,.10);border-color:var(--line);color:var(--ivory-2)}
+.p-my .badge--link{background:rgba(156,179,148,.18);border-color:rgba(156,179,148,.45);color:#C3DBB4}
+.p-my .badge--private{background:rgba(243,235,216,.08);border-color:var(--line);color:var(--ivory-3)}
+.p-my .badge--shared{background:rgba(224,138,60,.20);border-color:rgba(240,178,104,.45);color:var(--amber-2)}
+.p-my .sw{color:var(--ivory-3)}
+.p-my .sw .tr{background:rgba(243,235,216,.22)}
+.p-my .sw.on .tr{background:linear-gradient(158deg,#F0A559,#D67C2C)}
+.p-my .sw .tr::after{background:var(--ivory)}
+.p-my .sw.on{color:var(--amber-2)}
+.p-my .stat .k{color:var(--ivory-4)}
+.p-my .stat .v small{color:var(--ivory-3)}
+.p-my .eyebrow{color:var(--amber)}
+.p-my .sheet-in{background:linear-gradient(180deg,#101a13,#0a100c);border-color:var(--line)}
+.p-my .gate-hero{background:radial-gradient(420px 200px at 100% 0,rgba(224,138,60,.18),rgba(224,138,60,0) 62%),linear-gradient(158deg,rgba(29,43,33,.96),rgba(10,16,12,.96));border:1px solid rgba(243,235,216,.14)}
