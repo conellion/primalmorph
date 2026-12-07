@@ -1,0 +1,985 @@
+/* ===== MY portal block ===== */
+/* 고객용 내 개체 · 허스번드리 포털 (/my/) — Google 로그인(id_token) 기반
+   ------------------------------------------------------------------
+   - 정규화 시트 3탭: 고객개체함 / 고객등록개체 / 고객사육기록
+     (별도 스프레드시트에 자동 생성. 기존 /g/ 고객사육수첩·고객등록개체 탭은 건드리지 않는다)
+   - 모든 고객 API는 Google id_token을 서버에서 tokeninfo로 검증해 sub를 신뢰한다.
+   - 크루 조회 API는 linked_primalmorph_id가 있거나 share_with_crew=TRUE 인 개체·기록만 반환한다.
+   ------------------------------------------------------------------
+   배포: Code.gs와 같은 프로젝트의 별도 파일(My.gs)로 두고 새 버전 배포.
+   GOOGLE_CLIENT_ID 발급 후 아래 MY.CLIENT_ID 한 줄만 채우면 로그인이 열린다. */
+
+var MY = {
+  VERSION: '1.2.0',
+  CLIENT_ID: '',                 /* ← Google OAuth 웹 클라이언트 ID (https://conellion.github.io/primalmorph) */
+  PROP_SS: 'MY_SPREADSHEET_ID',
+  SHEET_OWNERS: '고객개체함',
+  SHEET_GECKOS: '고객등록개체',
+  SHEET_RECORDS: '고객사육기록',
+  TZ: 'Asia/Seoul',
+  MAX_GECKOS: 80,
+  MAX_RECORDS: 800,
+  TOKENINFO: 'https://oauth2.googleapis.com/tokeninfo?id_token=',
+  /* 멤버십 승인제 — 이 이메일들은 최초 로그인 시 자동 승인(관리자·테스트) */
+  ADMIN_EMAILS: ['conellion@gmail.com'],
+  OWNER_STATUSES: ['pending', 'approved', 'blocked'],
+  MSG_PENDING: '크루 승인 후 이용할 수 있습니다.',
+  MSG_BLOCKED: '이용이 제한된 계정입니다. 매장·크루에 문의해 주세요.'
+};
+
+var MY_HEAD_OWNERS = ['owner_sub', 'email', 'display_name', 'phone', 'created_at', 'updated_at',
+  'status', 'approved_at', 'approved_by', 'memo'];
+var MY_OWNER_SCHEMA_KEY = 'MY_OWNER_SCHEMA_V2';
+var MY_HEAD_GECKOS = ['gecko_id', 'owner_sub', 'linked_primalmorph_id', 'share_with_crew', 'name', 'morph', 'sex',
+  'weight_g', 'hatch_date', 'photo_url', 'notes', 'created_at', 'updated_at'];
+var MY_HEAD_RECORDS = ['record_id', 'owner_sub', 'gecko_id', 'record_type', 'record_date', 'payload_json', 'created_at'];
+var MY_TYPES = ['feeding', 'weight', 'shed', 'mating', 'laying', 'hatching', 'note'];
+
+/* ---------------- 시트 ---------------- */
+
+function mySpreadsheet_() {
+  var props = PropertiesService.getScriptProperties();
+  var id = props.getProperty(MY.PROP_SS);
+  if (id) {
+    try { return SpreadsheetApp.openById(id); } catch (err) { props.deleteProperty(MY.PROP_SS); }
+  }
+  var ss = SpreadsheetApp.create('프라이멀모프 내 개체함 (/my/)');
+  props.setProperty(MY.PROP_SS, ss.getId());
+  return SpreadsheetApp.openById(ss.getId());
+}
+
+function myTab_(name, head) {
+  var ss = mySpreadsheet_();
+  var sh = ss.getSheetByName(name);
+  if (!sh) {
+    sh = ss.insertSheet(name);
+    sh.getRange(1, 1, 1, head.length).setValues([head]);
+    sh.setFrozenRows(1);
+    sh.getRange(1, 1, 1, head.length).setFontWeight('bold').setBackground('#F5F5F2');
+    var def = ss.getSheetByName('Sheet1');
+    if (def && def.getLastRow() === 0 && ss.getSheets().length > 1) ss.deleteSheet(def);
+  } else if (sh.getLastRow() === 0) {
+    sh.getRange(1, 1, 1, head.length).setValues([head]);
+    sh.setFrozenRows(1);
+  }
+  return sh;
+}
+
+function myOwners_() {
+  var sh = myTab_(MY.SHEET_OWNERS, MY_HEAD_OWNERS);
+  var props = PropertiesService.getScriptProperties();
+  if (props.getProperty(MY_OWNER_SCHEMA_KEY) === '1') return sh;
+  myMigrateOwners_(sh);
+  props.setProperty(MY_OWNER_SCHEMA_KEY, '1');
+  return sh;
+}
+
+/* 기존 6열(승인제 이전) 시트를 10열로 확장한다.
+   - 머리글에 status · approved_at · approved_by · memo 를 덧붙인다
+   - 이미 있던 행은 승인제 이전 손님이므로 'approved' 로 승계한다(빈 status = 승인) */
+function myMigrateOwners_(sh) {
+  var n = MY_HEAD_OWNERS.length;
+  var head = sh.getRange(1, 1, 1, n).getValues()[0].map(function (v) { return String(v == null ? '' : v).trim(); });
+  var same = true;
+  for (var i = 0; i < n; i++) if (head[i] !== MY_HEAD_OWNERS[i]) { same = false; break; }
+  if (!same) sh.getRange(1, 1, 1, n).setValues([MY_HEAD_OWNERS]);
+  var last = sh.getLastRow();
+  if (last < 2) return;
+  var rows = sh.getRange(2, 1, last - 1, n).getValues();
+  var out = [];
+  var changed = false;
+  for (var r = 0; r < rows.length; r++) {
+    var v = myRowPad_(rows[r], n);
+    var raw = String(v[6] == null ? '' : v[6]).trim().toLowerCase();
+    if (!raw) { v[6] = 'approved'; raw = 'approved'; changed = true; }
+    if (raw === 'approved') {
+      if (!String(v[7] == null ? '' : v[7]).trim()) { v[7] = myIsoOut(v[5]) || myIsoOut(v[4]); changed = true; }
+      if (!String(v[8] == null ? '' : v[8]).trim()) { v[8] = '기존 계정 승계'; changed = true; }
+    }
+    out.push(v);
+  }
+  if (changed) sh.getRange(2, 1, rows.length, n).setValues(out);
+}
+function myGeckos_() { return myTab_(MY.SHEET_GECKOS, MY_HEAD_GECKOS); }
+function myRecords_() { return myTab_(MY.SHEET_RECORDS, MY_HEAD_RECORDS); }
+
+function myRows_(sh, head) {
+  var last = sh.getLastRow();
+  if (last < 2) return [];
+  return sh.getRange(2, 1, last - 1, head.length).getValues();
+}
+
+/* ---------------- 값 정규화 ---------------- */
+
+function myText(v, n) {
+  return String(v == null ? '' : v).replace(/[\r\n\t]+/g, ' ').trim().slice(0, n || 200);
+}
+
+function myMulti(v, n) {
+  return String(v == null ? '' : v).replace(/\r\n/g, '\n').trim().slice(0, n || 500);
+}
+
+function myIsoNow() { return new Date().toISOString(); }
+
+function myIsoOut(v) {
+  if (v instanceof Date) return v.toISOString();
+  return String(v == null ? '' : v).trim();
+}
+
+function myDateOut(v) {
+  if (v instanceof Date) return Utilities.formatDate(v, MY.TZ, 'yyyy-MM-dd');
+  var s = String(v == null ? '' : v).trim();
+  var m = s.match(/^(\d{4})[.\-/](\d{1,2})[.\-/](\d{1,2})/);
+  if (m) return m[1] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[3]).slice(-2);
+  return s;
+}
+
+function myToday() { return Utilities.formatDate(new Date(), MY.TZ, 'yyyy-MM-dd'); }
+
+function myBool(v) {
+  return v === true || String(v).toUpperCase() === 'TRUE' || String(v) === '1';
+}
+
+function myUuid(prefix) {
+  return String(prefix || '') + Utilities.getUuid();
+}
+
+function myNumber_(v, min, max) {
+  var n = Number(String(v == null ? '' : v).replace(/[^0-9.\-]/g, ''));
+  if (!isFinite(n) || n <= 0) return '';
+  if (n < (min || 0.1) || n > (max || 3000)) return '';
+  return Math.round(n * 10) / 10;
+}
+
+/* ---------------- Google 로그인 검증 ---------------- */
+
+function myVerifyIdToken_(idToken) {
+  var t = String(idToken || '').trim();
+  if (!t) throw new Error('로그인이 필요합니다. 구글로 로그인해 주세요.');
+  if (!MY.CLIENT_ID) {
+    throw new Error('구글 로그인 설정(CLIENT_ID)이 아직 완료되지 않았습니다. 대표님께 문의해 주세요.');
+  }
+  if (t.length > 4096) throw new Error('로그인 정보가 올바르지 않습니다.');
+
+  var cache = CacheService.getScriptCache();
+  var key = 'my_tok_' + Utilities.base64EncodeWebSafe(
+    Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, t)).slice(0, 40);
+  var hit = cache.get(key);
+  if (hit) return JSON.parse(hit);
+
+  var res = UrlFetchApp.fetch(MY.TOKENINFO + encodeURIComponent(t), { muteHttpExceptions: true });
+  var code = res.getResponseCode();
+  if (code !== 200) throw new Error('로그인 정보가 유효하지 않습니다. 다시 로그인해 주세요.');
+
+  var p;
+  try { p = JSON.parse(res.getContentText()); } catch (e) {
+    throw new Error('로그인 정보를 확인하지 못했습니다. 다시 시도해 주세요.');
+  }
+  if (String(p.aud || '') !== String(MY.CLIENT_ID)) {
+    throw new Error('이 사이트에 발급된 로그인이 아닙니다.');
+  }
+  if (!(p.iss === 'accounts.google.com' || p.iss === 'https://accounts.google.com')) {
+    throw new Error('로그인 발급처를 확인할 수 없습니다.');
+  }
+  if (String(p.email_verified) !== 'true') {
+    throw new Error('이메일 인증이 끝난 구글 계정으로 로그인해 주세요.');
+  }
+  var exp = Number(p.exp || 0) * 1000;
+  if (exp && exp < Date.now()) throw new Error('로그인이 만료되었습니다. 다시 로그인해 주세요.');
+  if (!p.sub) throw new Error('로그인 계정을 확인하지 못했습니다.');
+
+  var ident = {
+    sub: String(p.sub), email: String(p.email || ''), name: String(p.name || ''),
+    picture: String(p.picture || ''), exp: exp
+  };
+  var ttl = Math.max(60, Math.min(300, Math.round(((exp || Date.now() + 3600000) - Date.now()) / 1000) - 60));
+  try { cache.put(key, JSON.stringify(ident), ttl); } catch (e) {}
+  return ident;
+}
+
+/* ---------------- 고객개체함(보호자) ---------------- */
+
+function myFindOwner_(sub) {
+  var rows = myRows_(myOwners_(), MY_HEAD_OWNERS);
+  for (var i = 0; i < rows.length; i++) {
+    if (String(rows[i][0] || '') === String(sub)) return { row: i + 2, v: rows[i] };
+  }
+  return null;
+}
+
+function myRowPad_(v, n) {
+  var out = [];
+  for (var i = 0; i < n; i++) out.push(i < v.length && v[i] !== undefined && v[i] !== null ? v[i] : '');
+  return out;
+}
+
+function myWriteRow_(sh, rowIndex, values) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try { sh.getRange(rowIndex, 1, 1, values.length).setValues([values]); }
+  finally { lock.releaseLock(); }
+}
+
+/* pending | approved | blocked — 빈값은 승인제 이전 계정으로 보고 approved */
+function myStatus_(v) {
+  var s = String(v == null ? '' : v).trim().toLowerCase();
+  if (s === 'pending' || s === 'approved' || s === 'blocked') return s;
+  return 'approved';
+}
+
+function myIsAdminEmail_(email) {
+  var e = String(email == null ? '' : email).trim().toLowerCase();
+  for (var i = 0; i < MY.ADMIN_EMAILS.length; i++) {
+    if (String(MY.ADMIN_EMAILS[i]).trim().toLowerCase() === e) return true;
+  }
+  return false;
+}
+
+/* 크루 화면에 내보낼 수 있는 안전 ID (owner_sub 자체는 절대 내보내지 않는다) */
+function myPid_(sub) {
+  var raw = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, 'primalmorph-owner:' + String(sub || ''));
+  var hex = typeof raw === 'string' ? raw : raw.map(function (b) {
+    var n = Number(b) < 0 ? Number(b) + 256 : Number(b);
+    return ('0' + n.toString(16)).slice(-2);
+  }).join('');
+  hex = String(hex).replace(/[^0-9a-f]/gi, '').toUpperCase();
+  return 'O' + hex.slice(0, 12);
+}
+
+function myOwnerObj_(v) {
+  var a = myRowPad_(v, MY_HEAD_OWNERS.length);
+  return {
+    pid: myPid_(a[0]),
+    display_name: myText(a[2], 40),
+    email: myText(a[1], 120),
+    phone: myText(a[3], 30),
+    memo: myMulti(a[9], 300),
+    status: myStatus_(a[6]),
+    approved_at: myIsoOut(a[7]),
+    approved_by: myText(a[8], 40),
+    created_at: myIsoOut(a[4]),
+    updated_at: myIsoOut(a[5])
+  };
+}
+
+function myUpsertOwner_(ident, patch) {
+  var sh = myOwners_();
+  var n = MY_HEAD_OWNERS.length;
+  var hit = myFindOwner_(ident.sub);
+  var now = myIsoNow();
+  var p = patch || {};
+  var email = myText(ident.email, 120);
+  var nameIn = p.display_name === undefined ? '' : myText(p.display_name, 40);
+
+  if (hit) {
+    var v = myRowPad_(hit.v, n);
+    if (email) v[1] = email;
+    if (nameIn) v[2] = nameIn;
+    else if (!String(v[2] == null ? '' : v[2]).trim()) v[2] = myText(ident.name, 40) || String(v[1] || '').split('@')[0];
+    if (p.phone !== undefined) v[3] = myText(p.phone, 30);
+    if (p.memo !== undefined) v[9] = myMulti(p.memo, 300);
+    if (!String(v[6] == null ? '' : v[6]).trim()) v[6] = 'approved';       /* 승인제 이전 행 승계 */
+    if (myStatus_(v[6]) === 'approved' && !String(v[7] == null ? '' : v[7]).trim()) v[7] = myIsoOut(v[5]) || now;
+    v[5] = now;
+    myWriteRow_(sh, hit.row, v);
+    return myOwnerObj_(v);
+  }
+
+  var admin = myIsAdminEmail_(email);
+  var disp = nameIn || myText(ident.name, 40) || String(email).split('@')[0] || '손님';
+  var row = [ident.sub, email, disp, p.phone === undefined ? '' : myText(p.phone, 30), now, now,
+    admin ? 'approved' : 'pending',
+    admin ? now : '',
+    admin ? '자동 승인(관리자)' : '',
+    p.memo === undefined ? '' : myMulti(p.memo, 300)];
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try { sh.appendRow(myRowPad_(row, n)); }
+  finally { lock.releaseLock(); }
+  logLine(myText(row[2], 30), '고객(/my/)', admin ? '관리자 자동 승인' : '회원 가입(승인 대기)',
+    MY.SHEET_OWNERS, myText(row[1], 80), 'status', '', row[6], admin ? '관리자 이메일 자동 승인' : '크루 승인 필요');
+  return myOwnerObj_(row);
+}
+
+/* 승인 상태 조회 (없으면 새로 만든다, 있으면 쓰기 없이 읽기만) */
+function myOwnerState_(ident) {
+  var hit = myFindOwner_(ident.sub);
+  if (!hit) return myUpsertOwner_(ident, {});
+  return myOwnerObj_(hit.v);
+}
+
+function myGateError_(status) {
+  var err = new Error(status === 'blocked' ? MY.MSG_BLOCKED : MY.MSG_PENDING);
+  err.code = status === 'blocked' ? 'owner_blocked' : 'approval_pending';
+  return err;
+}
+
+/* 개체·기록 API 공통 게이트: 승인된 손님만 통과 */
+function myRequireApproved_(ident) {
+  var owner = myOwnerState_(ident);
+  if (owner.status !== 'approved') throw myGateError_(owner.status);
+  return owner;
+}
+
+/* ---------------- 고객등록개체(개체) ---------------- */
+
+function myGeckoOut_(v) {
+  return {
+    gecko_id: myText(v[0], 40),
+    linked_primalmorph_id: myText(v[2], 40),
+    linked: !!myText(v[2], 40),
+    share_with_crew: myBool(v[3]),
+    name: myText(v[4], 40),
+    morph: myText(v[5], 80),
+    sex: myText(v[6], 10),
+    weight_g: v[7] === '' || v[7] === null ? '' : String(v[7]),
+    hatch_date: myDateOut(v[8]),
+    photo_url: myText(v[9], 300),
+    notes: myMulti(v[10], 500),
+    created_at: myIsoOut(v[11]),
+    updated_at: myIsoOut(v[12])
+  };
+}
+
+function myReadGeckos_(sub) {
+  var rows = myRows_(myGeckos_(), MY_HEAD_GECKOS);
+  var out = [];
+  for (var i = 0; i < rows.length; i++) {
+    if (String(rows[i][1] || '') !== String(sub)) continue;
+    var g = myGeckoOut_(rows[i]);
+    g._row = i + 2;
+    out.push(g);
+  }
+  return out;
+}
+
+function myFindGecko_(sub, geckoId) {
+  var list = myReadGeckos_(sub);
+  for (var i = 0; i < list.length; i++) if (list[i].gecko_id === String(geckoId || '')) return list[i];
+  return null;
+}
+
+function myGeckoList_(fromRows) {
+  return fromRows.map(function (v, i) {
+    var g = myGeckoOut_(v);
+    g.owner_sub = String(v[1] || '');
+    g._row = i + 2;
+    return g;
+  });
+}
+
+function myResolveGeckodonia_(code) {
+  var id = String(code || '').replace(/ +/g, '');
+  if (!id) throw new Error('프라이멀모프 개체 코드를 입력해 주세요.');
+  var rows = readRows('own').concat(readRows('hatch'));
+  var t = null;
+  for (var i = 0; i < rows.length && !t; i++) {
+    var nm = String(rows[i].name || '').replace(/ +/g, '').toUpperCase();
+    if (nm && nm === id.toUpperCase()) t = rows[i];
+    else if (String(rows[i].no || '') === id) t = rows[i];
+  }
+  if (!t) throw new Error('프라이멀모프 개체를 찾을 수 없습니다: ' + id);
+  return t;
+}
+
+/* ---------------- 고객사육기록 ---------------- */
+
+function myRecordOut_(v) {
+  var payload = {};
+  try { payload = JSON.parse(String(v[5] || '{}')); } catch (e) { payload = {}; }
+  return {
+    record_id: myText(v[0], 40),
+    gecko_id: myText(v[2], 40),
+    type: myText(v[3], 20),
+    date: myDateOut(v[4]),
+    payload: payload,
+    created_at: myIsoOut(v[6])
+  };
+}
+
+function myReadRecords_(sub, geckoId) {
+  var rows = myRows_(myRecords_(), MY_HEAD_RECORDS);
+  var out = [];
+  for (var i = 0; i < rows.length; i++) {
+    if (String(rows[i][1] || '') !== String(sub)) continue;
+    if (geckoId && String(rows[i][2] || '') !== String(geckoId)) continue;
+    out.push(myRecordOut_(rows[i]));
+  }
+  out.sort(function (a, b) {
+    if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+    return a.created_at < b.created_at ? 1 : (a.created_at > b.created_at ? -1 : 0);
+  });
+  return out;
+}
+
+function myCleanPayload_(type, raw) {
+  var p = raw && typeof raw === 'object' ? raw : {};
+  var out = {};
+  if (type === 'feeding') {
+    out.food = myText(p.food, 40);
+    out.amount = myText(p.amount, 40);
+    out.reaction = myText(p.reaction, 30);
+    if (!out.food && !out.amount && !out.reaction) throw new Error('급여 내용을 입력해 주세요.');
+  } else if (type === 'weight') {
+    var w = myNumber_(p.weight_g, 0.1, 3000);
+    if (w === '') throw new Error('체중을 g 숫자로 입력해 주세요.');
+    out.weight_g = w;
+  } else if (type === 'shed') {
+    out.state = myText(p.state, 20);
+    out.body = myText(p.body, 30);
+    if (!out.state && !out.body) throw new Error('탈피 상태를 골라 주세요.');
+  } else if (type === 'mating') {
+    out.partner = myText(p.partner, 60);
+    out.method = myText(p.method, 30);
+    if (!out.partner) throw new Error('메이팅 상대 개체를 적어 주세요.');
+  } else if (type === 'laying') {
+    out.eggs = String(Math.max(0, Math.min(6, Number(String(p.eggs || '0').replace(/[^0-9]/g, '')) || 0))) || '2';
+    out.clutch_no = myText(p.clutch_no, 20);
+    out.egg_status = myText(p.egg_status, 20);
+    out.incubator = myText(p.incubator, 30);
+  } else if (type === 'hatching') {
+    out.hatched = String(Math.max(0, Math.min(6, Number(String(p.hatched || '0').replace(/[^0-9]/g, '')) || 0))) || '1';
+    out.clutch_no = myText(p.clutch_no, 20);
+    out.morph = myText(p.morph, 80);
+  } else if (type === 'note') {
+    out.text = myMulti(p.text, 500);
+    if (!out.text) throw new Error('메모 내용을 입력해 주세요.');
+  } else {
+    throw new Error('기록 종류를 확인해 주세요.');
+  }
+  return out;
+}
+
+/* ---------------- 공개 API ---------------- */
+
+function myApiMe_(req) {
+  var ident = myVerifyIdToken_(req.id_token);
+  var patch = {};
+  if (req.display_name !== undefined) patch.display_name = req.display_name;
+  if (req.phone !== undefined) patch.phone = req.phone;
+  if (req.memo !== undefined) patch.memo = req.memo;
+  var owner = myUpsertOwner_(ident, patch);
+  var out = {
+    ok: true, version: MY.VERSION, owner: owner, status: owner.status,
+    gate: owner.status === 'approved' ? '' : owner.status,
+    can_edit_profile: owner.status !== 'blocked',
+    geckos: [], records: [], counts: { geckos: 0, records: 0 }
+  };
+  if (owner.status !== 'approved') return out;      /* 승인 전에는 개체·기록을 내려주지 않는다 */
+  var geckos = myReadGeckos_(ident.sub).map(function (g) { delete g._row; return g; });
+  var records = myReadRecords_(ident.sub);
+  out.geckos = geckos;
+  out.records = records.slice(0, MY.MAX_RECORDS);
+  out.counts = { geckos: geckos.length, records: records.length };
+  return out;
+}
+
+function myApiUpdateOwner_(req) {
+  var ident = myVerifyIdToken_(req.id_token);
+  if (req.display_name === undefined && req.phone === undefined && req.memo === undefined) {
+    throw new Error('바꿀 내용이 없습니다.');
+  }
+  var owner = myOwnerState_(ident);
+  if (owner.status === 'blocked') throw myGateError_('blocked');
+  /* 승인 대기 중에도 승인 신청 정보(이름·연락처·메모)는 고칠 수 있다 */
+  if (req.display_name !== undefined && !myText(req.display_name, 40)) {
+    throw new Error('이름을 입력해 주세요.');
+  }
+  owner = myUpsertOwner_(ident, { display_name: req.display_name, phone: req.phone, memo: req.memo });
+  return { ok: true, owner: owner, status: owner.status };
+}
+
+function myApiSaveGecko_(req) {
+  var ident = myVerifyIdToken_(req.id_token);
+  myRequireApproved_(ident);
+  var mine = myReadGeckos_(ident.sub);
+  if (mine.length >= MY.MAX_GECKOS) throw new Error('개체는 ' + MY.MAX_GECKOS + '마리까지 담을 수 있습니다.');
+
+  var name = myText(req.name, 40);
+  if (!name) throw new Error('개체 이름을 입력해 주세요.');
+  var hatch = myDateOut(req.hatch_date);
+  if (hatch && !/^\d{4}-\d{2}-\d{2}$/.test(hatch)) hatch = '';
+  var photo = '';
+  if (req.photoData) {
+    try { photo = uploadCustomPhoto_(req.photoData, name); } catch (e) { photo = ''; }
+  }
+  var now = myIsoNow();
+  var gid = myUuid('MG');
+  var share = req.share_with_crew === true || String(req.share_with_crew).toUpperCase() === 'TRUE';
+  var row = [gid, ident.sub, '', share ? 'TRUE' : 'FALSE', name,
+    myText(req.morph, 80), myText(req.sex, 10), myNumber_(req.weight_g, 0.1, 3000) || '',
+    hatch, photo, myMulti(req.notes, 500), now, now];
+
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    myGeckos_().appendRow(row);
+  } finally {
+    lock.releaseLock();
+  }
+  logLine(myText((myFindOwner_(ident.sub) || { v: [] }).v[2], 30) || '고객', '고객(/my/)',
+    '내 개체 등록', MY.SHEET_GECKOS, name + ' (' + gid + ')', '행추가', '',
+    [row[5], row[8]].filter(Boolean).join(' / '), '개인 개체(비공개 기본)');
+  return { ok: true, gecko: myGeckoOut_(row) };
+}
+
+function myApiLinkGecko_(req) {
+  var ident = myVerifyIdToken_(req.id_token);
+  myRequireApproved_(ident);
+  var mine = myReadGeckos_(ident.sub);
+  if (mine.length >= MY.MAX_GECKOS) throw new Error('개체는 ' + MY.MAX_GECKOS + '마리까지 담을 수 있습니다.');
+
+  var t = myResolveGeckodonia_(req.code);
+  var code = String(t.name || '').trim();
+  for (var i = 0; i < mine.length; i++) {
+    if (mine[i].linked_primalmorph_id && mine[i].linked_primalmorph_id.toUpperCase() === code.toUpperCase()) {
+      throw new Error('이미 내 개체함에 담긴 개체입니다: ' + code);
+    }
+  }
+  var now = myIsoNow();
+  var gid = myUuid('MG');
+  var photo = '';
+  try { photo = publicPhoto_(code) || ''; } catch (e) { photo = ''; }
+  var row = [gid, ident.sub, code, 'TRUE', code, myText(t.morph, 80), myText(t.sex, 10),
+    '', myDateOut(t.borned), photo,
+    [t.sire ? '부 ' + t.sire : '', t.dam ? '모 ' + t.dam : ''].filter(Boolean).join(' · '), now, now];
+
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    myGeckos_().appendRow(row);
+  } finally {
+    lock.releaseLock();
+  }
+  logLine(myText((myFindOwner_(ident.sub) || { v: [] }).v[2], 30) || '고객', '고객(/my/)',
+    '프라이멀모프 개체 연동', MY.SHEET_GECKOS, code + ' (' + gid + ')', '행추가', '', '연동', '');
+  return { ok: true, gecko: myGeckoOut_(row), parents: { sire: t.sire || '', dam: t.dam || '' } };
+}
+
+function myApiUpdateGecko_(req) {
+  var ident = myVerifyIdToken_(req.id_token);
+  myRequireApproved_(ident);
+  var g = myFindGecko_(ident.sub, req.gecko_id);
+  if (!g) throw new Error('내 개체함에서 개체를 찾을 수 없습니다.');
+
+  var now = myIsoNow();
+  var name = req.name === undefined ? g.name : myText(req.name, 40);
+  if (!name) throw new Error('개체 이름을 입력해 주세요.');
+  var share = req.share_with_crew === undefined ? g.share_with_crew
+    : (req.share_with_crew === true || String(req.share_with_crew).toUpperCase() === 'TRUE');
+  var hatch = req.hatch_date === undefined ? g.hatch_date : myDateOut(req.hatch_date);
+  if (hatch && !/^\d{4}-\d{2}-\d{2}$/.test(hatch)) hatch = '';
+  var photo = g.photo_url;
+  if (req.photoData) {
+    try { photo = uploadCustomPhoto_(req.photoData, name) || photo; } catch (e) {}
+  }
+  var row = [g.gecko_id, ident.sub, g.linked_primalmorph_id, share ? 'TRUE' : 'FALSE', name,
+    req.morph === undefined ? g.morph : myText(req.morph, 80),
+    req.sex === undefined ? g.sex : myText(req.sex, 10),
+    req.weight_g === undefined ? g.weight_g : (myNumber_(req.weight_g, 0.1, 3000) || ''),
+    hatch, photo,
+    req.notes === undefined ? g.notes : myMulti(req.notes, 500),
+    g.created_at || now, now];
+
+  var sh = myGeckos_();
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    sh.getRange(g._row, 1, 1, MY_HEAD_GECKOS.length).setValues([row]);
+  } finally {
+    lock.releaseLock();
+  }
+  if (req.share_with_crew !== undefined && share !== g.share_with_crew) {
+    logLine(myText((myFindOwner_(ident.sub) || { v: [] }).v[2], 30) || '고객', '고객(/my/)',
+      '크루 공유 변경', MY.SHEET_GECKOS, name, 'share_with_crew', g.share_with_crew ? 'TRUE' : 'FALSE',
+      share ? 'TRUE' : 'FALSE', '');
+  }
+  return { ok: true, gecko: myGeckoOut_(row) };
+}
+
+function myApiSaveRecord_(req) {
+  var ident = myVerifyIdToken_(req.id_token);
+  myRequireApproved_(ident);
+  var type = String(req.type || '').toLowerCase();
+  if (MY_TYPES.indexOf(type) < 0) throw new Error('기록 종류를 확인해 주세요.');
+  var g = myFindGecko_(ident.sub, req.gecko_id);
+  if (!g) throw new Error('내 개체함에서 개체를 찾을 수 없습니다.');
+
+  var date = myDateOut(req.date);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) date = myToday();
+  var payload = myCleanPayload_(type, req.payload);
+
+  var rows = myReadRecords_(ident.sub, g.gecko_id);
+  if (rows.length >= MY.MAX_RECORDS) throw new Error('기록이 너무 많습니다. 대표님께 문의해 주세요.');
+
+  var now = myIsoNow();
+  var rid = myUuid('MR');
+  var row = [rid, ident.sub, g.gecko_id, type, date, JSON.stringify(payload), now];
+
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    myRecords_().appendRow(row);
+    /* 체중 기록은 개체의 현재 체중도 갱신 */
+    if (type === 'weight' && payload.weight_g) {
+      try { myGeckos_().getRange(g._row, 8).setValue(payload.weight_g); } catch (e) {}
+    }
+  } finally {
+    lock.releaseLock();
+  }
+  return { ok: true, record: myRecordOut_(row) };
+}
+
+function myApiRecords_(req) {
+  var ident = myVerifyIdToken_(req.id_token);
+  myRequireApproved_(ident);
+  if (req.gecko_id) {
+    var g = myFindGecko_(ident.sub, req.gecko_id);
+    if (!g) throw new Error('내 개체함에서 개체를 찾을 수 없습니다.');
+  }
+  var items = myReadRecords_(ident.sub, req.gecko_id);
+  return { ok: true, items: items.slice(0, MY.MAX_RECORDS), count: items.length };
+}
+
+/* ---------------- 크루 조회 (직원 토큰) ---------------- */
+
+function myCrewVisible_(g) {
+  return !!g.linked_primalmorph_id || g.share_with_crew === true;
+}
+
+function myApiCrewGeckos_(req) {
+  var user = requireUser(req.token);
+  var q = String(req.q || '').trim().toLowerCase();
+  var geckos = myGeckoList_(myRows_(myGeckos_(), MY_HEAD_GECKOS));
+  var owners = {};
+  var ownerStatus = {};
+  myRows_(myOwners_(), MY_HEAD_OWNERS).forEach(function (v) {
+    var a = myRowPad_(v, MY_HEAD_OWNERS.length);
+    var sub = String(a[0] || '');
+    owners[sub] = { name: myText(a[2], 40), phone: myText(a[3], 30) };
+    ownerStatus[sub] = myStatus_(a[6]);
+  });
+  var items = [];
+  for (var i = 0; i < geckos.length; i++) {
+    var g = geckos[i];
+    if (!myCrewVisible_(g)) continue;          /* 비공개 개인 개체는 크루에게 절대 노출하지 않는다 */
+    if (ownerStatus[g.owner_sub] && ownerStatus[g.owner_sub] !== 'approved') continue;   /* 승인 전·차단 손님 개체도 노출하지 않는다 */
+    var owner = owners[g.owner_sub] || { name: '', phone: '' };
+    var hay = [g.name, g.morph, g.sex, g.linked_primalmorph_id, owner.name, g.notes].join(' ').toLowerCase();
+    if (q && hay.indexOf(q) < 0) continue;
+    var out = {
+      gecko_id: g.gecko_id, linked_primalmorph_id: g.linked_primalmorph_id, linked: g.linked,
+      share_with_crew: g.share_with_crew, name: g.name, morph: g.morph, sex: g.sex,
+      weight_g: g.weight_g, hatch_date: g.hatch_date, photo_url: g.photo_url, notes: g.notes,
+      created_at: g.created_at, updated_at: g.updated_at, owner: owner
+    };
+    if (req.with_records !== false) {
+      out.records = myReadRecords_(g.owner_sub, g.gecko_id).slice(0, 60);
+    }
+    items.push(out);
+  }
+  items.sort(function (a, b) { return a.linked === b.linked ? 0 : (a.linked ? -1 : 1); });
+  return {
+    ok: true, user: user.name, total: items.length,
+    rule: 'linked_primalmorph_id 있음 또는 share_with_crew=TRUE 인 개체만',
+    items: items.slice(0, Math.min(Number(req.limit || 200) || 200, 500))
+  };
+}
+
+function myApiAdminStatus_(req) {
+  var user = requireUser(req.token);
+  if (!isAdmin(user.role)) throw new Error('대표만 볼 수 있습니다.');
+  var ss = mySpreadsheet_();
+  var byStatus = { pending: 0, approved: 0, blocked: 0 };
+  myRows_(myOwners_(), MY_HEAD_OWNERS).forEach(function (v) {
+    var st = myStatus_(myRowPad_(v, MY_HEAD_OWNERS.length)[6]);
+    byStatus[st] = (byStatus[st] || 0) + 1;
+  });
+  return {
+    ok: true, version: MY.VERSION,
+    clientConfigured: !!MY.CLIENT_ID,
+    spreadsheet: { id: ss.getId(), name: ss.getName(), url: ss.getUrl() },
+    counts: {
+      owners: Math.max(myOwners_().getLastRow() - 1, 0),
+      ownersByStatus: byStatus,
+      geckos: Math.max(myGeckos_().getLastRow() - 1, 0),
+      records: Math.max(myRecords_().getLastRow() - 1, 0)
+    }
+  };
+}
+
+/* ---------------- 크루: 회원 승인 관리 ---------------- */
+
+function myApiCrewOwners_(req) {
+  var user = requireUser(req.token);
+  var n = MY_HEAD_OWNERS.length;
+  var rows = myRows_(myOwners_(), MY_HEAD_OWNERS);
+  var geckoCount = {};
+  myRows_(myGeckos_(), MY_HEAD_GECKOS).forEach(function (g) {
+    var s = String(g[1] || '');
+    geckoCount[s] = (geckoCount[s] || 0) + 1;
+  });
+  var items = [];
+  for (var i = 0; i < rows.length; i++) {
+    var a = myRowPad_(rows[i], n);
+    var o = myOwnerObj_(a);
+    if (!o.email && !o.display_name) continue;
+    o.geckos = geckoCount[String(a[0] || '')] || 0;
+    items.push(o);
+  }
+  var rank = { pending: 0, approved: 1, blocked: 2 };
+  items.sort(function (a, b) {
+    if (rank[a.status] !== rank[b.status]) return rank[a.status] - rank[b.status];
+    return String(b.created_at).localeCompare(String(a.created_at));
+  });
+  var pending = 0;
+  for (var j = 0; j < items.length; j++) if (items[j].status === 'pending') pending++;
+  return { ok: true, user: user.name, total: items.length, pending: pending, items: items };
+}
+
+function myApiCrewSetOwnerStatus_(req) {
+  var user = requireUser(req.token);
+  var status = String(req.status || '').trim().toLowerCase();
+  if (MY.OWNER_STATUSES.indexOf(status) < 0) {
+    throw new Error('상태는 approved · pending · blocked 중 하나로 보내 주세요.');
+  }
+  var pid = String(req.pid || '').trim().toUpperCase();
+  var email = String(req.email || '').trim().toLowerCase();
+  if (!pid && !email) throw new Error('어느 손님인지(pid 또는 email) 지정해 주세요.');
+
+  var sh = myOwners_();
+  var n = MY_HEAD_OWNERS.length;
+  var rows = myRows_(sh, MY_HEAD_OWNERS);
+  var rowIndex = 0, values = null;
+  for (var i = 0; i < rows.length; i++) {
+    var a = myRowPad_(rows[i], n);
+    var hitPid = pid && myPid_(a[0]) === pid;
+    var hitMail = email && String(a[1] || '').trim().toLowerCase() === email;
+    if (hitPid || hitMail) { rowIndex = i + 2; values = a; break; }
+  }
+  if (!rowIndex) throw new Error('해당 손님을 찾을 수 없습니다. 새로고침 후 다시 시도해 주세요.');
+
+  var before = myStatus_(values[6]);
+  var now = myIsoNow();
+  values[6] = status;
+  values[7] = status === 'approved' ? now : '';        /* approved_at: 마지막 승인 시각 */
+  values[8] = user.name;                              /* approved_by: 마지막으로 상태를 바꾼 크루 */
+  if (status === 'approved' && !values[7]) values[7] = now;
+  myWriteRow_(sh, rowIndex, values);
+
+  logLine(user.name, user.role, '회원 승인', MY.SHEET_OWNERS,
+    (myText(values[2], 40) || '손님') + ' / ' + myText(values[1], 80),
+    'status', before, status, '크루 승인 관리');
+  return { ok: true, before: before, status: status, item: myOwnerObj_(values) };
+}
+
+/* ---------------- 크루: 손님용 앱 설치 메일 ---------------- */
+/* 손님에게 「내 개체함」 안드로이드 앱(.apk) 설치 안내 메일을 보낸다.
+   - 크루 인증 토큰(token) 필요
+   - 긴 URL 은 본문에 노출하지 않고 버튼(href)으로만 넣는다 (프라이멀모프 BX)
+   - 발송 이력은 수정로그에 「앱 안내 메일 / email」로 남는다 */
+
+var MY_APP = {
+  PAGE: 'https://conellion.github.io/primalmorph/my/download/',
+  APK: 'https://conellion.github.io/primalmorph/my/download/primalmorph-my.apk',
+  WEB: 'https://conellion.github.io/primalmorph/my/',
+  PHONE: '010-8103-6240',
+  TEL: '01081036240',
+  CO: '프라이멀모프 · 펫코도니아 파충류센터',
+  FROM: 'conellion@gmail.com'
+};
+
+function myEsc_(v) {
+  return String(v == null ? '' : v)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+/* 메일 버튼 (테이블 기반 · 인라인 스타일) */
+function myMailBtn_(href, title, sub, primary) {
+  var bg = primary ? '#77F052' : '#FFFFFF';
+  var subColor = primary ? '#2B4A1E' : '#6B6B6B';
+  return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 9px;">' +
+    '<tr><td align="center" bgcolor="' + bg + '" style="background:' + bg + ';border:1px solid #0B0B0B;border-radius:10px;">' +
+    '<a href="' + myEsc_(href) + '" target="_blank" rel="noopener" style="display:block;padding:15px 18px;font-family:\'Noto Sans KR\',\'Apple SD Gothic Neo\',\'Malgun Gothic\',\'맑은 고딕\',\'Helvetica Neue\',Arial,sans-serif;color:#0B0B0B;text-decoration:none;">' +
+    '<span style="display:block;font-size:15px;line-height:20px;font-weight:900;letter-spacing:-0.01em;">' + title + '</span>' +
+    '<span style="display:block;font-size:11px;line-height:16px;font-weight:500;color:' + subColor + ';margin-top:2px;letter-spacing:0;">' + sub + '</span>' +
+    '</a></td></tr></table>';
+}
+
+function myApkMail_(name) {
+  var nm = myText(name, 40);
+  var greet = nm ? myEsc_(nm) : '고객';
+  var subject = '[프라이멀모프] ' + (nm ? nm + '님, ' : '') + '내 개체함 앱 설치 안내';
+  var F = "font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic','맑은 고딕','Helvetica Neue',Arial,sans-serif;";
+  var D = "font-family:'Archivo','Helvetica Neue',Arial,'Noto Sans KR',sans-serif;";
+
+  var html = [
+    '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">',
+    '<meta name="viewport" content="width=device-width,initial-scale=1">',
+    '<meta name="color-scheme" content="light only"><title>' + myEsc_(subject) + '</title></head>',
+    '<body style="margin:0;padding:0;background:#F5F5F2;-webkit-text-size-adjust:100%;">',
+    '<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#F5F5F2;font-size:1px;line-height:1px;">',
+    greet + '님, 내 개체함 앱 설치 안내입니다.',
+    '</div>',
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F5F5F2;">',
+    '<tr><td align="center" style="padding:28px 12px 36px;">',
+    '<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:#FFFFFF;border:1px solid #E2E2DF;border-radius:10px;overflow:hidden;' + F + 'color:#111111;">',
+
+    /* 상단 블랙 배너 */
+    '<tr><td bgcolor="#0B0B0B" style="background:#0B0B0B;padding:20px 26px 24px;">',
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>',
+    '<td style="' + D + 'font-size:17px;line-height:17px;font-weight:900;letter-spacing:0.06em;color:#FFFFFF;white-space:nowrap;">GECKO<span style="color:#77F052;">DONIA</span></td>',
+    '<td align="right" valign="top" style="white-space:nowrap;">',
+    '<div style="' + D + 'font-size:11px;line-height:1;font-weight:900;letter-spacing:0.14em;color:#FFFFFF;">PETKODONIA</div>',
+    '<div style="font-size:8px;line-height:1.5;font-weight:500;letter-spacing:0.06em;color:#9A9A9A;margin-top:3px;">IN 펫코도니아 파충류센터</div>',
+    '</td></tr></table>',
+    '<div style="height:22px;line-height:22px;font-size:0;">&nbsp;</div>',
+    '<div style="' + D + 'font-size:10px;line-height:1;font-weight:700;letter-spacing:0.26em;color:#77F052;text-transform:uppercase;">',
+    '<span style="color:#77F052;font-size:9px;letter-spacing:0;">&#9679;</span>&nbsp; MY COLLECTION · 앱 설치</div>',
+    '<div style="font-size:22px;line-height:1.35;font-weight:900;letter-spacing:-0.03em;color:#FFFFFF;margin-top:11px;">내 개체함 앱 안내</div>',
+    '<div style="font-size:12.5px;line-height:1.8;font-weight:300;color:rgba(255,255,255,0.74);margin-top:8px;">휴대폰에서 내 개체의 기록을 바로 남길 수 있도록 앱을 준비했습니다.</div>',
+    '</td></tr>',
+
+    /* 본문 */
+    '<tr><td style="padding:26px 26px 6px;">',
+    '<p style="margin:0 0 16px;font-size:14.5px;line-height:1.8;color:#111111;word-break:keep-all;"><b style="font-weight:800;">' + greet + '님</b>, 안녕하세요.<br><span style="color:#6B6B6B;">' + MY_APP.CO + '</span>입니다.</p>',
+    '<p style="margin:0 0 4px;font-size:14px;line-height:1.8;font-weight:300;color:#222222;word-break:keep-all;">급여·체중·탈피·산란 기록과 개체 프로필을 휴대폰에서 바로 확인하고 남기실 수 있습니다. 아래 버튼에서 설치하시면 됩니다.</p>',
+    '<div style="margin:22px 0 10px;' + D + 'font-size:10px;font-weight:700;letter-spacing:0.18em;color:#6B6B6B;text-transform:uppercase;">Install<span style="color:#9A9A9A;"> · 설치</span></div>',
+    myMailBtn_(MY_APP.APK, '📱 Android 앱 다운로드', 'primalmorph-my.apk · 약 100KB', true),
+    myMailBtn_(MY_APP.WEB, '🌐 웹 / 아이폰 바로가기', '설치 없이 브라우저에서 바로 열기', false),
+    '<div style="text-align:center;font-size:11.5px;line-height:1.7;color:#6B6B6B;margin:2px 0 22px;word-break:keep-all;">아이폰은 앱 설치 없이 웹으로 열고, <b style="color:#0B0B0B;">사파리 공유 → 홈 화면에 추가</b>를 누르면 앱처럼 쓸 수 있습니다.</div>',
+
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F5F5F2;border-left:3px solid #77F052;margin:0 0 12px;"><tr><td style="padding:12px 14px;">',
+    '<div style="font-size:11px;font-weight:800;letter-spacing:0.04em;color:#0B0B0B;">설치할 때 한 번만</div>',
+    '<div style="font-size:12.5px;line-height:1.75;color:#222222;margin-top:4px;word-break:keep-all;">안드로이드는 <b>출처를 알 수 없는 앱 허용</b>, Play 프로텍트가 막으면 <b>무시하고 설치</b>를 눌러 주세요. 프라이멀모프가 직접 만든 앱이라 스토어 검증만 아직 없는 상태입니다.</div>',
+    '</td></tr></table>',
+
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F5F5F2;border-left:3px solid #E2E2DF;margin:0 0 8px;"><tr><td style="padding:12px 14px;">',
+    '<div style="font-size:11px;font-weight:800;letter-spacing:0.04em;color:#0B0B0B;">승인 안내</div>',
+    '<div style="font-size:12.5px;line-height:1.75;color:#222222;margin-top:4px;word-break:keep-all;">처음 로그인하신 손님은 <b>크루 승인 후</b>에 내 개체함이 열립니다. 승인 전에도 앱은 미리 설치해 두셔도 됩니다.</div>',
+    '</td></tr></table>',
+
+    '<p style="margin:14px 0 0;font-size:13px;line-height:1.8;color:#222222;word-break:keep-all;">설치가 안 되거나 로그인이 막히면 이 메일에 회신해 주세요. 담당 크루가 바로 확인해 드립니다.</p>',
+    '</td></tr>',
+
+    /* 푸터 */
+    '<tr><td style="padding:18px 26px 24px;"><div style="border-top:1px solid #E2E2DF;padding-top:14px;">',
+    '<div style="font-size:12px;font-weight:800;letter-spacing:-0.01em;color:#0B0B0B;">' + MY_APP.CO + '</div>',
+    '<div style="font-size:12px;line-height:1.8;color:#6B6B6B;margin-top:3px;"><a href="tel:' + MY_APP.TEL + '" style="color:#0B0B0B;text-decoration:none;font-weight:700;">' + MY_APP.PHONE + '</a><span style="color:#9A9A9A;"> · </span>전화 상담</div>',
+    '<div style="font-size:11.5px;line-height:1.7;color:#9A9A9A;margin-top:8px;">본 메일은 손님용 앱 설치 안내를 위해 발송되었습니다.</div>',
+    '<div style="' + D + 'font-size:9px;font-weight:700;letter-spacing:0.22em;color:#9A9A9A;text-transform:uppercase;margin-top:10px;">PRIMALMORPH · CREATE NEW PET</div>',
+    '</div></td></tr>',
+
+    '</table></td></tr></table></body></html>'
+  ].join('');
+
+  var LF = String.fromCharCode(10);
+  var text = [
+    greet + '님, 안녕하세요. ' + MY_APP.CO + '입니다.',
+    '',
+    '급여·체중·탈피·산란 기록과 개체 프로필을 휴대폰에서 바로 확인하고 남기실 수 있도록 「내 개체함」 앱을 준비했습니다.',
+    '',
+    '[안드로이드]',
+    '  앱 설치 파일(.apk) 내려받기: ' + MY_APP.APK,
+    '  설치할 때 출처를 알 수 없는 앱 허용, Play 프로텍트가 막으면 무시하고 설치를 눌러 주세요.',
+    '',
+    '[아이폰 · PC]',
+    '  바로 열기: ' + MY_APP.WEB,
+    '  사파리에서 열고 공유 → 홈 화면에 추가를 누르면 앱처럼 쓸 수 있습니다.',
+    '',
+    '설치 안내 페이지: ' + MY_APP.PAGE,
+    '',
+    '처음 로그인하신 손님은 크루 승인 후에 내 개체함이 열립니다. 승인 전에도 앱은 미리 설치해 두셔도 됩니다.',
+    '',
+    '설치가 안 되거나 로그인이 막히면 이 메일에 회신해 주세요. 담당 크루가 바로 확인해 드립니다.',
+    '',
+    MY_APP.CO + ' · ' + MY_APP.PHONE
+  ].join(LF);
+
+  return { subject: subject, html: html, text: text };
+}
+
+function myApiCrewSendApkMail_(req) {
+  var user = requireUser(req.token);
+  var email = String(req.email == null ? '' : req.email).trim().toLowerCase();
+  if (!email || email.length > 120 || /\s/.test(email) ||
+    !/^[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$/.test(email) || email.indexOf('..') >= 0) {
+    throw new Error('받는 분 이메일 주소를 확인해 주세요.');
+  }
+  var name = myText(req.name, 40);
+  if (!name) {
+    /* 손님 목록에 같은 이메일이 있으면 이름을 채워 준다 */
+    var owners = myRows_(myOwners_(), MY_HEAD_OWNERS);
+    for (var i = 0; i < owners.length; i++) {
+      var a = myRowPad_(owners[i], MY_HEAD_OWNERS.length);
+      if (String(a[1] || '').trim().toLowerCase() === email) { name = myText(a[2], 40); break; }
+    }
+  }
+
+  /* 45초 안의 같은 주소 재발송은 조용히 건너뛴다 (버튼 연타·중복 클릭 방지) */
+  var cache = CacheService.getScriptCache();
+  var ckey = 'apk_mail_' + Utilities.base64EncodeWebSafe(
+    Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, email)).slice(0, 24);
+  if (cache.get(ckey)) {
+    return {
+      ok: true, sent: false, duplicate: true, email: email, name: name,
+      message: '방금 같은 주소로 보냈습니다. 잠시 뒤에 다시 시도해 주세요.'
+    };
+  }
+
+  var mail = myApkMail_(name);
+  MailApp.sendEmail({
+    to: email,
+    name: MY_APP.CO,
+    replyTo: MY_APP.FROM,
+    subject: mail.subject,
+    body: mail.text,
+    htmlBody: mail.html
+  });
+  cache.put(ckey, '1', 45);
+
+  logLine(user.name, user.role, '앱 안내 메일', MY.SHEET_OWNERS, email, '메일발송', '', name || '-',
+    '손님용 앱 설치 안내 (Android .apk / 웹)');
+
+  return {
+    ok: true, sent: true, email: email, name: name, subject: mail.subject,
+    from: MY_APP.FROM, remaining: (typeof MailApp.getRemainingDailyQuota === 'function' ? MailApp.getRemainingDailyQuota() : null)
+  };
+}
+
+/* ---------------- 라우터 연결 ---------------- */
+
+var __myBaseHandle = handle;
+handle = function (req) {
+  var a = String((req && req.action) || '').toLowerCase();
+  try {
+    if (a === 'my_ping') {
+      return { ok: true, my: true, version: MY.VERSION, clientConfigured: !!MY.CLIENT_ID, serverTime: nowText() };
+    }
+    if (a === 'my_me') return myApiMe_(req);
+    if (a === 'my_update_owner') return myApiUpdateOwner_(req);
+    if (a === 'my_save_gecko') return myApiSaveGecko_(req);
+    if (a === 'my_link_gecko') return myApiLinkGecko_(req);
+    if (a === 'my_update_gecko') return myApiUpdateGecko_(req);
+    if (a === 'my_save_record') return myApiSaveRecord_(req);
+    if (a === 'my_records') return myApiRecords_(req);
+    if (a === 'my_crew_geckos') return myApiCrewGeckos_(req);
+    if (a === 'my_crew_owners') return myApiCrewOwners_(req);
+    if (a === 'my_crew_set_owner_status') return myApiCrewSetOwnerStatus_(req);
+    if (a === 'my_crew_send_apk_mail') return myApiCrewSendApkMail_(req);
+    if (a === 'my_admin_status') return myApiAdminStatus_(req);
+  } catch (err) {
+    var out = { ok: false, error: String((err && err.message) || err), my: true };
+    if (err && err.code) out.code = String(err.code);
+    return out;
+  }
+  return __myBaseHandle(req);
+};
+
+/* 시트 3탭을 미리 만들어 두기 (선택, 에디터에서 1회 실행) */
+function setupMySheets() {
+  var ss = mySpreadsheet_();
+  myOwners_(); myGeckos_(); myRecords_();
+  return ss.getUrl();
+}
