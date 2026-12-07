@@ -548,3 +548,6 @@ body::before{
   border:1px solid rgba(240,178,104,.55);background:rgba(224,138,60,.18);color:var(--amber-2);
   font:inherit;font-weight:700;cursor:pointer;
 }
+.p-g .photo-drop{background:rgba(6,11,8,.45);border:1.5px dashed rgba(243,235,216,.25);border-radius:10px}
+.p-g .photo-drop .tx{color:var(--ivory-3)}
+.p-g .photo-drop .tx b{color:var(--ivory)}
