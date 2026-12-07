@@ -268,7 +268,7 @@
   <div id="notfound" class="g-state" hidden>
     <div class="ic">🔍</div>
     <h1>개체를 찾을 수 없습니다</h1>
-    <p id="nfText">QR 코드에 담긴 개체 코드를 확인해 주세요. 라벨이 오래되었다면 센터로 문의해 주시면 최신 코드를 안내드립니다.</p>
+    <p id="nfText">QR 코드에 담긴 개체 코드를 확인해 주세요. 라벨이 오래되었다면 프라이멀모프로 문의해 주시면 최신 코드를 안내드립니다.</p>
     <div class="acts">
       <a class="g-btn g-btn--primary" style="width:auto;padding:12px 18px" href="../consult/">상담 문의하기</a>
       <a class="g-btn g-btn--ghost" style="width:auto;padding:12px 18px" href="register/">내 개체 등록</a>
@@ -472,7 +472,7 @@
       </a>
 
       <p class="g-note" style="margin-top:26px">
-        PRIMALMORPH SEMINARIUM · 6F · 10:00 – 21:00 · <a href="tel:01081036240" style="font-weight:700;border-bottom:1px solid var(--line)">010-8103-6240</a>
+        PRIMALMORPH SEMINARIUM · <a href="tel:01081036240" style="font-weight:700;border-bottom:1px solid var(--line)">010-8103-6240</a>
       </p>
     </div>
   </div>
@@ -575,13 +575,13 @@
   if (!CODE && !CID) {
     $('loading').hidden = true;
     $('notfound').hidden = false;
-    $('nfText').textContent = 'QR 주소에 개체 코드가 없습니다. 라벨의 QR을 다시 찍거나 센터로 문의해 주세요.';
+    $('nfText').textContent = 'QR 주소에 개체 코드가 없습니다. 라벨의 QR을 다시 찍거나 프라이멀모프로 문의해 주세요.';
     return;
   }
   if (!API) {
     $('loading').hidden = true;
     $('notfound').hidden = false;
-    $('nfText').textContent = '서버 주소가 설정되지 않았습니다. 센터로 문의해 주세요.';
+    $('nfText').textContent = '서버 주소가 설정되지 않았습니다. 프라이멀모프로 문의해 주세요.';
     return;
   }
 
@@ -642,7 +642,7 @@
     }
     return '<div class="g-photo"><div class="g-photo-none">' +
       '<span class="ic">🦎</span><b>사진 준비 중</b>' +
-      '<span>개체 실물 사진은 센터에서 직접 확인하시거나<br>상담으로 요청해 주세요.</span>' +
+      '<span>개체 실물 사진은 직접 확인하시거나<br>상담으로 요청해 주세요.</span>' +
       '</div></div>';
   }
 
@@ -767,7 +767,7 @@
     var sire = p.sire || '', dam = p.dam || '';
     $('gLine').innerHTML = (sire || dam)
       ? '<b>PAPA</b> ' + (sire ? esc(sire) : '미기재') + '<span class="x">×</span><b>MAMA</b> ' + (dam ? esc(dam) : '미기재')
-      : '<span style="color:var(--gray-600)">부모 정보는 선택 입력입니다. 나중에 센터 상담에서 혈통을 정리할 수 있어요.</span>';
+      : '<span style="color:var(--gray-600)">부모 정보는 선택 입력입니다. 나중에 상담에서 혈통을 정리할 수 있어요.</span>';
     $('gOriginWrap').innerHTML = '<span class="g-origin">📍 MY COLLECTION</span>';
 
     $('gPhotoWrap').innerHTML = photoBlock({ photo: p.photo, code: p.name });

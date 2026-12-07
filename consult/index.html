@@ -883,11 +883,11 @@
 
           <div class="pick-card">
             <h2>📦 수령 방식</h2>
-            <p class="cap">센터로 직접 오셔서 받으시거나, 픽드롭서비스로 집에서 받으실 수 있어요.</p>
+            <p class="cap">직접 오셔서 받으시거나, 픽드롭서비스로 집에서 받으실 수 있어요.</p>
             <div class="acts" id="pkMethods" role="group" aria-label="수령 방식 선택">
               <button class="actbtn" type="button" data-pk-method="visit" aria-pressed="true">
                 <span class="em" aria-hidden="true">🏪</span>
-                <span class="tx">센터 직접 방문 수령<span class="sub">위탁 기간 내 매일 10:00~21:00 · 프라이멀모프에서 직접 수령</span></span>
+                <span class="tx">방문 수령<span class="sub">위탁 기간 내 매일 10:00~21:00 · 프라이멀모프에서 직접 수령</span></span>
               </button>
               <button class="actbtn" type="button" data-pk-method="delivery" aria-pressed="false">
                 <span class="em" aria-hidden="true">🚗</span>
@@ -1238,7 +1238,7 @@
 /* ==========================================================
    프라이멀모프 실시간 응답 전송 (Apps Script /exec)
    - 추천 응답(?pick=) · 수령 예약(?pickup=) 제출을 구글 폼 대신
-     웹앱으로 바로 보내 시트 저장 + 센터장 알림 메일을 즉시 발생시킨다.
+     웹앱으로 바로 보내 시트 저장 + 대표 알림 메일을 즉시 발생시킨다.
    - JSONP(읽기 가능) → 실패 시 no-cors POST(전송만) 로 폴백.
    ========================================================== */
 window.gdClientResponse = function (payload) {
