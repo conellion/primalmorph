@@ -202,7 +202,7 @@ body::before{
 .card:hover::after{opacity:1}
 .card .n{font-family:var(--font-display);font-size:10.5px;letter-spacing:.28em;color:var(--amber);text-transform:uppercase}
 .card h3{margin:2px 0 0;font-family:var(--font-display);font-size:clamp(22px,2.8vw,28px);font-weight:500;color:var(--ivory)}
-.card .d{font-size:12px;line-height:1.6;color:var(--ivory-3);letter-spacing:.02em}
+.card .d{font-size:12px;line-height:1.6;color:rgba(243,235,216,.68);letter-spacing:.02em}
 .card .go{margin-top:16px;display:flex;justify-content:space-between;align-items:center;font-family:var(--font-display);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ivory-3)}
 .card .ar{color:var(--amber);transition:transform .2s ease}
 .card:hover .ar{transform:translateX(5px)}
@@ -236,8 +236,8 @@ body::before{
 .p-consult .choice{background:var(--glass-strong);border:1px solid rgba(243,235,216,.16)}
 .p-consult .choice--type.is-active{background:linear-gradient(158deg,#E79A4E,#CF7A2A);border-color:rgba(240,178,104,.8)}
 .p-consult .choice--type.is-active h2{color:#17100A}
-.p-consult .choice--type.is-active .choice-kicker,
-.p-consult .choice--type.is-active .choice-meta{color:rgba(23,16,10,.72)}
+.p-consult .choice--type.is-active .choice-kicker{color:rgba(23,16,10,.88)}
+.p-consult .choice--type.is-active .choice-meta{color:rgba(23,16,10,.80)}
 .p-consult .choice--type.is-active .choice-meta{border-top-color:rgba(23,16,10,.22)}
 .p-consult .choice--type.is-active .choice-meta .arrow{color:#17100A}
 .p-consult .hero h1,.p-consult .pick-hero h1,.p-consult .choice h2,.p-consult .hero .slogan,
