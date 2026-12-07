@@ -606,12 +606,6 @@
             <p class="field-error" id="err-email" role="alert">Check the email address.</p>
           </div>
 
-          <!-- 5. 현재 사육 중인 개체 / short text(optional) / entry.617f3208 -->
-          <div class="field">
-            <label class="field-label" for="pets">Collection <span class="opt">Optional</span></label>
-            <input type="text" id="pets" name="entry.617f3208" placeholder="Crested gecko / Super Dalmatian / 4" maxlength="120">
-          </div>
-
           <!-- 6. 개체 추천을 위한 조건(선택) — 폼 필드로 직접 전송하지 않고 '상담 및 문의 내용'에 합쳐 전송 -->
           <div class="field" id="prefField">
             <div class="pref-panel">
@@ -2110,8 +2104,6 @@ window.gdClientResponse = function (payload) {
   }
   check("svc1");                 /* 분양상담 */
 
-  var pets = document.getElementById("pets");
-  if (pets && (code || name)) pets.value = [code, name].filter(Boolean).join(" / ").slice(0, 120);
 
   var msg = document.getElementById("message");
   if (msg && !msg.value.trim()) {
