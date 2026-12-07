@@ -6,7 +6,7 @@
   "start_url": "/primalmorph/my/",
   "scope": "/primalmorph/my/",
   "display": "standalone",
-  "theme_color": "#15221A",
+  "theme_color": "#0A100C",
   "background_color": "#F4EDDF",
   "icons": [
     {

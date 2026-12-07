@@ -5,8 +5,8 @@
   "lang": "ko",
   "start_url": "/primalmorph/crew/",
   "display": "standalone",
-  "theme_color": "#15221A",
-  "background_color": "#15221A",
+  "theme_color": "#0A100C",
+  "background_color": "#0A100C",
   "icons": [
     {
       "src": "../assets/crew-icon-192.png",
