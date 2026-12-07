@@ -536,3 +536,15 @@ body::before{
 .p-my .eyebrow{color:var(--amber)}
 .p-my .sheet-in{background:linear-gradient(180deg,#101a13,#0a100c);border-color:var(--line)}
 .p-my .gate-hero{background:radial-gradient(420px 200px at 100% 0,rgba(224,138,60,.18),rgba(224,138,60,0) 62%),linear-gradient(158deg,rgba(29,43,33,.96),rgba(10,16,12,.96));border:1px solid rgba(243,235,216,.14)}
+
+/* native file inputs on the dark skin */
+.p-g input[type="file"],.p-crew input[type="file"],.p-my input[type="file"],.p-consult input[type="file"]{
+  background:rgba(6,11,8,.45);color:var(--ivory-2);border:1px dashed rgba(243,235,216,.25);
+  border-radius:10px;padding:14px 16px;font-size:12.5px;width:100%;
+}
+.p-g input[type="file"]::file-selector-button,.p-crew input[type="file"]::file-selector-button,
+.p-my input[type="file"]::file-selector-button,.p-consult input[type="file"]::file-selector-button{
+  -webkit-appearance:none;appearance:none;margin-right:12px;padding:8px 14px;border-radius:999px;
+  border:1px solid rgba(240,178,104,.55);background:rgba(224,138,60,.18);color:var(--amber-2);
+  font:inherit;font-weight:700;cursor:pointer;
+}
