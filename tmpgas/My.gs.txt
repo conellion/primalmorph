@@ -55,7 +55,7 @@ function myTab_(name, head) {
     sh = ss.insertSheet(name);
     sh.getRange(1, 1, 1, head.length).setValues([head]);
     sh.setFrozenRows(1);
-    sh.getRange(1, 1, 1, head.length).setFontWeight('bold').setBackground('#F5F5F2');
+    sh.getRange(1, 1, 1, head.length).setFontWeight('bold').setBackground('#F4EDDF');
     var def = ss.getSheetByName('Sheet1');
     if (def && def.getLastRow() === 0 && ss.getSheets().length > 1) ss.deleteSheet(def);
   } else if (sh.getLastRow() === 0) {
@@ -785,7 +785,7 @@ var MY_APP = {
   WEB: 'https://conellion.github.io/primalmorph/my/',
   PHONE: '010-8103-6240',
   TEL: '01081036240',
-  CO: '프라이멀모프 · 펫코도니아 파충류센터',
+  CO: '프라이멀모프 · 프라이멀모프 세미나리움',
   FROM: 'conellion@gmail.com'
 };
 
@@ -797,11 +797,11 @@ function myEsc_(v) {
 
 /* 메일 버튼 (테이블 기반 · 인라인 스타일) */
 function myMailBtn_(href, title, sub, primary) {
-  var bg = primary ? '#77F052' : '#FFFFFF';
+  var bg = primary ? '#B8501C' : '#FFFFFF';
   var subColor = primary ? '#2B4A1E' : '#6B6B6B';
   return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 9px;">' +
-    '<tr><td align="center" bgcolor="' + bg + '" style="background:' + bg + ';border:1px solid #0B0B0B;border-radius:10px;">' +
-    '<a href="' + myEsc_(href) + '" target="_blank" rel="noopener" style="display:block;padding:15px 18px;font-family:\'Noto Sans KR\',\'Apple SD Gothic Neo\',\'Malgun Gothic\',\'맑은 고딕\',\'Helvetica Neue\',Arial,sans-serif;color:#0B0B0B;text-decoration:none;">' +
+    '<tr><td align="center" bgcolor="' + bg + '" style="background:' + bg + ';border:1px solid #14110D;border-radius:10px;">' +
+    '<a href="' + myEsc_(href) + '" target="_blank" rel="noopener" style="display:block;padding:15px 18px;font-family:\'Noto Sans KR\',\'Apple SD Gothic Neo\',\'Malgun Gothic\',\'맑은 고딕\',\'Helvetica Neue\',Arial,sans-serif;color:#14110D;text-decoration:none;">' +
     '<span style="display:block;font-size:15px;line-height:20px;font-weight:900;letter-spacing:-0.01em;">' + title + '</span>' +
     '<span style="display:block;font-size:11px;line-height:16px;font-weight:500;color:' + subColor + ';margin-top:2px;letter-spacing:0;">' + sub + '</span>' +
     '</a></td></tr></table>';
@@ -818,25 +818,25 @@ function myApkMail_(name) {
     '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">',
     '<meta name="viewport" content="width=device-width,initial-scale=1">',
     '<meta name="color-scheme" content="light only"><title>' + myEsc_(subject) + '</title></head>',
-    '<body style="margin:0;padding:0;background:#F5F5F2;-webkit-text-size-adjust:100%;">',
-    '<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#F5F5F2;font-size:1px;line-height:1px;">',
+    '<body style="margin:0;padding:0;background:#F4EDDF;-webkit-text-size-adjust:100%;">',
+    '<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#F4EDDF;font-size:1px;line-height:1px;">',
     greet + '님, 내 개체함 앱 설치 안내입니다.',
     '</div>',
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F5F5F2;">',
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F4EDDF;">',
     '<tr><td align="center" style="padding:28px 12px 36px;">',
     '<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:#FFFFFF;border:1px solid #E2E2DF;border-radius:10px;overflow:hidden;' + F + 'color:#111111;">',
 
     /* 상단 블랙 배너 */
-    '<tr><td bgcolor="#0B0B0B" style="background:#0B0B0B;padding:20px 26px 24px;">',
+    '<tr><td bgcolor="#14110D" style="background:#14110D;padding:20px 26px 24px;">',
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>',
-    '<td style="' + D + 'font-size:17px;line-height:17px;font-weight:900;letter-spacing:0.06em;color:#FFFFFF;white-space:nowrap;">GECKO<span style="color:#77F052;">DONIA</span></td>',
+    '<td style="' + D + 'font-size:17px;line-height:17px;font-weight:900;letter-spacing:0.06em;color:#FFFFFF;white-space:nowrap;">PRIMAL<span style="color:#B8501C;">MORPH</span></td>',
     '<td align="right" valign="top" style="white-space:nowrap;">',
-    '<div style="' + D + 'font-size:11px;line-height:1;font-weight:900;letter-spacing:0.14em;color:#FFFFFF;">PETKODONIA</div>',
-    '<div style="font-size:8px;line-height:1.5;font-weight:500;letter-spacing:0.06em;color:#9A9A9A;margin-top:3px;">IN 펫코도니아 파충류센터</div>',
+    '<div style="' + D + 'font-size:11px;line-height:1;font-weight:900;letter-spacing:0.14em;color:#FFFFFF;">SEMINARIUM</div>',
+    '<div style="font-size:8px;line-height:1.5;font-weight:500;letter-spacing:0.06em;color:#9A9A9A;margin-top:3px;">IN 프라이멀모프 세미나리움</div>',
     '</td></tr></table>',
     '<div style="height:22px;line-height:22px;font-size:0;">&nbsp;</div>',
-    '<div style="' + D + 'font-size:10px;line-height:1;font-weight:700;letter-spacing:0.26em;color:#77F052;text-transform:uppercase;">',
-    '<span style="color:#77F052;font-size:9px;letter-spacing:0;">&#9679;</span>&nbsp; MY COLLECTION · 앱 설치</div>',
+    '<div style="' + D + 'font-size:10px;line-height:1;font-weight:700;letter-spacing:0.26em;color:#B8501C;text-transform:uppercase;">',
+    '<span style="color:#B8501C;font-size:9px;letter-spacing:0;">&#9679;</span>&nbsp; MY COLLECTION · 앱 설치</div>',
     '<div style="font-size:22px;line-height:1.35;font-weight:900;letter-spacing:-0.03em;color:#FFFFFF;margin-top:11px;">내 개체함 앱 안내</div>',
     '<div style="font-size:12.5px;line-height:1.8;font-weight:300;color:rgba(255,255,255,0.74);margin-top:8px;">휴대폰에서 내 개체의 기록을 바로 남길 수 있도록 앱을 준비했습니다.</div>',
     '</td></tr>',
@@ -848,15 +848,15 @@ function myApkMail_(name) {
     '<div style="margin:22px 0 10px;' + D + 'font-size:10px;font-weight:700;letter-spacing:0.18em;color:#6B6B6B;text-transform:uppercase;">Install<span style="color:#9A9A9A;"> · 설치</span></div>',
     myMailBtn_(MY_APP.APK, '📱 Android 앱 다운로드', 'primalmorph-my.apk · 약 100KB', true),
     myMailBtn_(MY_APP.WEB, '🌐 웹 / 아이폰 바로가기', '설치 없이 브라우저에서 바로 열기', false),
-    '<div style="text-align:center;font-size:11.5px;line-height:1.7;color:#6B6B6B;margin:2px 0 22px;word-break:keep-all;">아이폰은 앱 설치 없이 웹으로 열고, <b style="color:#0B0B0B;">사파리 공유 → 홈 화면에 추가</b>를 누르면 앱처럼 쓸 수 있습니다.</div>',
+    '<div style="text-align:center;font-size:11.5px;line-height:1.7;color:#6B6B6B;margin:2px 0 22px;word-break:keep-all;">아이폰은 앱 설치 없이 웹으로 열고, <b style="color:#14110D;">사파리 공유 → 홈 화면에 추가</b>를 누르면 앱처럼 쓸 수 있습니다.</div>',
 
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F5F5F2;border-left:3px solid #77F052;margin:0 0 12px;"><tr><td style="padding:12px 14px;">',
-    '<div style="font-size:11px;font-weight:800;letter-spacing:0.04em;color:#0B0B0B;">설치할 때 한 번만</div>',
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F4EDDF;border-left:3px solid #B8501C;margin:0 0 12px;"><tr><td style="padding:12px 14px;">',
+    '<div style="font-size:11px;font-weight:800;letter-spacing:0.04em;color:#14110D;">설치할 때 한 번만</div>',
     '<div style="font-size:12.5px;line-height:1.75;color:#222222;margin-top:4px;word-break:keep-all;">안드로이드는 <b>출처를 알 수 없는 앱 허용</b>, Play 프로텍트가 막으면 <b>무시하고 설치</b>를 눌러 주세요. 프라이멀모프가 직접 만든 앱이라 스토어 검증만 아직 없는 상태입니다.</div>',
     '</td></tr></table>',
 
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F5F5F2;border-left:3px solid #E2E2DF;margin:0 0 8px;"><tr><td style="padding:12px 14px;">',
-    '<div style="font-size:11px;font-weight:800;letter-spacing:0.04em;color:#0B0B0B;">승인 안내</div>',
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F4EDDF;border-left:3px solid #E2E2DF;margin:0 0 8px;"><tr><td style="padding:12px 14px;">',
+    '<div style="font-size:11px;font-weight:800;letter-spacing:0.04em;color:#14110D;">승인 안내</div>',
     '<div style="font-size:12.5px;line-height:1.75;color:#222222;margin-top:4px;word-break:keep-all;">처음 로그인하신 손님은 <b>크루 승인 후</b>에 내 개체함이 열립니다. 승인 전에도 앱은 미리 설치해 두셔도 됩니다.</div>',
     '</td></tr></table>',
 
@@ -865,10 +865,10 @@ function myApkMail_(name) {
 
     /* 푸터 */
     '<tr><td style="padding:18px 26px 24px;"><div style="border-top:1px solid #E2E2DF;padding-top:14px;">',
-    '<div style="font-size:12px;font-weight:800;letter-spacing:-0.01em;color:#0B0B0B;">' + MY_APP.CO + '</div>',
-    '<div style="font-size:12px;line-height:1.8;color:#6B6B6B;margin-top:3px;"><a href="tel:' + MY_APP.TEL + '" style="color:#0B0B0B;text-decoration:none;font-weight:700;">' + MY_APP.PHONE + '</a><span style="color:#9A9A9A;"> · </span>전화 상담</div>',
+    '<div style="font-size:12px;font-weight:800;letter-spacing:-0.01em;color:#14110D;">' + MY_APP.CO + '</div>',
+    '<div style="font-size:12px;line-height:1.8;color:#6B6B6B;margin-top:3px;"><a href="tel:' + MY_APP.TEL + '" style="color:#14110D;text-decoration:none;font-weight:700;">' + MY_APP.PHONE + '</a><span style="color:#9A9A9A;"> · </span>전화 상담</div>',
     '<div style="font-size:11.5px;line-height:1.7;color:#9A9A9A;margin-top:8px;">본 메일은 손님용 앱 설치 안내를 위해 발송되었습니다.</div>',
-    '<div style="' + D + 'font-size:9px;font-weight:700;letter-spacing:0.22em;color:#9A9A9A;text-transform:uppercase;margin-top:10px;">PRIMALMORPH · CREATE NEW PET</div>',
+    '<div style="' + D + 'font-size:9px;font-weight:700;letter-spacing:0.22em;color:#9A9A9A;text-transform:uppercase;margin-top:10px;">PRIMALMORPH · SEMINARIUM</div>',
     '</div></td></tr>',
 
     '</table></td></tr></table></body></html>'
