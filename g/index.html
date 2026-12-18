@@ -594,7 +594,7 @@
   var SPOTS = null, SPOT_BY_CODE = {};
   function loadSpotProfiles() {
     if (SPOTS) return Promise.resolve(SPOTS);
-    return fetch('../assets/spot_profiles.json?v=20261218').then(function (r) { return r.ok ? r.json() : null; })
+    return fetch('../assets/spot_profiles.json?v=20261218b').then(function (r) { return r.ok ? r.json() : null; })
       .then(function (j) {
         SPOTS = (j && j.profiles) || {};
         SPOT_BY_CODE = {};
@@ -616,15 +616,17 @@
     var p = spotProfileFor(code);
     if (!p) { sec.hidden = true; box.innerHTML = ''; return; }
     var adult = p.size_class === 'adult';
-    var fade3 = (p.oil_fade_3plus || 0) + (p.red_3plus || 0);
-    var fade5 = (p.oil_fade_5plus || 0) + (p.red_5plus || 0);
-    var fade35 = Math.max(0, fade3 - fade5);
-    var ink35 = Math.max(0, (p.deep_ink_3plus || 0) - (p.deep_ink_5plus || 0));
+    var ink3 = p.deep_ink_3plus || 0, ink5 = p.deep_ink_5plus || 0;
+    var chili3 = (p.chili_3plus != null ? p.chili_3plus : (p.red_3plus || 0));
+    var chili5 = (p.chili_5plus != null ? p.chili_5plus : (p.red_5plus || 0));
+    var oil3 = p.oil_fade_3plus || 0, oil5 = p.oil_fade_5plus || 0;
+    var oil35 = Math.max(0, oil3 - oil5), chili35 = Math.max(0, chili3 - chili5);
+    var ink35 = Math.max(0, ink3 - ink5);
     var sizeEn = { adult:'Adult', subadult:'Sub-adult', juvenile:'Juvenile', hatchling:'Hatchling' }[p.size_class] || p.size_class || '';
     if (hint) hint.innerHTML = esc(p.analyzed_at || '') + (sizeEn ? ' · <span>' + esc(sizeEn) + '</span>' : '');
     function cell(k, v) { return '<div class="st"><div class="k">' + k + '</div><div class="v">' + v + '</div></div>'; }
-    function sub(a, b) { return '<div class="s"><b>Ink</b> ' + a + ' / <b>Oil·fade</b> ' + b + '</div>'; }
-    var foot1 = 'Estimated from a photo without a scale, converted using the average SVL for its size class. Deep ink = dark and even inside / oil·fade = grey, olive, brown or softly spread, or red spots.';
+    function sub(a, c, b) { return '<div class="s"><b>Deep ink</b> ' + a + ' / <b>Chili</b> ' + c + ' / <b>Oil·fade</b> ' + b + '</div>'; }
+    var foot1 = 'Estimated from a photo without a scale, converted using the average SVL for its size class. Three spot classes: deep ink (black) = dark and even inside / chili (red·red-brown ink) = counted separately with high weight / oil·fade = grey, olive or softly spread (no score weight).';
     var foot2 = 'Photo right after hatching — reference only; spot identification is limited.';
     box.innerHTML =
       '<div class="g-spot-top' + (adult ? ' adult' : '') + '">' +
@@ -634,15 +636,17 @@
         '<div class="sp"><div class="k">Body coverage</div><div class="v">' + p.coverage_pct + '<small>%</small></div></div>' +
       '</div>' +
       '<div class="g-spot-grid">' +
-        cell('Total spots', '<b>' + p.total + '</b>개') +
-        cell('3~5mm', '<b>' + p.mm3to5 + '</b>개' + sub(ink35, fade35)) +
-        cell('5mm+', '<b>' + p.mm5plus + '</b>개' + sub(p.deep_ink_5plus, fade5)) +
-        cell('3mm+ total', '<b>' + p.mm3plus + '</b>개' + sub(p.deep_ink_3plus, fade3)) +
+        cell('Total spots', '<b>' + p.total + '</b>') +
+        cell('3~5mm', '<b>' + p.mm3to5 + '</b>' + sub(ink35, chili35, oil35)) +
+        cell('5mm+', '<b>' + p.mm5plus + '</b>' + sub(ink5, chili5, oil5)) +
+        cell('3mm+ total', '<b>' + p.mm3plus + '</b>' + sub(ink3, chili3, oil3)) +
+        cell('Deep ink 3mm+', '<b>' + ink3 + '</b><div class="s">5mm+ ' + ink5 + '</div>') +
+        cell('Chili spots 3mm+', '<b>' + chili3 + '</b><div class="s">5mm+ ' + chili5 + ' · total ' + (p.chili_total != null ? p.chili_total : chili3) + '</div>') +
       '</div>' +
       (p.balance_short || p.paleline_label ? '<p class="g-spot-meta">' +
-        (p.balance_short ? '<b>Distribution</b> <span data-pm-lang="ko">' + esc(p.balance_short) + '</span>' : '') +
-        (p.paleline_label ? (p.balance_short ? '　' : '') + '<b>Paleline</b> <span data-pm-lang="ko">' + esc(p.paleline_label) + '</span>' : '') + '</p>' : '') +
-      '<div class="g-breeder-note"><span class="bn-h">BREEDER\'S NOTE</span><span data-pm-lang="ko">' + esc(p.expert_comment) + '</span></div>' +
+        (p.balance_short ? '<b>Distribution</b> ' + esc(p.balance_short) : '') +
+        (p.paleline_label ? (p.balance_short ? '　' : '') + '<b>Paleline</b> ' + esc(p.paleline_label) : '') + '</p>' : '') +
+      '<div class="g-breeder-note"><span class="bn-h">BREEDER\\'S NOTE</span>' + esc(p.expert_comment) + '</div>' +
       '<p class="g-spot-foot">※ <span>' + foot1 + '</span>' + (p.reliable === false ? '<span> ' + foot2 + '</span>' : '') + '</p>';
     sec.hidden = false;
   }
