@@ -551,3 +551,20 @@ body::before{
 .p-g .photo-drop{background:rgba(6,11,8,.45);border:1.5px dashed rgba(243,235,216,.25);border-radius:10px}
 .p-g .photo-drop .tx{color:var(--ivory-3)}
 .p-g .photo-drop .tx b{color:var(--ivory)}
+
+/* --- specimen profile: spot analysis & breeder note --- */
+.p-g .g-spot-top .sp{background:rgba(8,14,10,.5);border-color:var(--line)}
+.p-g .g-spot-top .sp .k,.p-g .g-spot-top .sp .v small{color:var(--ivory-3)}
+.p-g .g-spot-top .sp .v{color:var(--ivory)}
+.p-g .g-spot-top .sp.cur .v{color:var(--amber)}
+.p-g .g-spot-top .sp.pot .v{color:var(--sage)}
+.p-g .g-spot-grid .st{background:rgba(8,14,10,.5);border-color:var(--line)}
+.p-g .g-spot-grid .st .k,.p-g .g-spot-grid .st .s{color:var(--ivory-3)}
+.p-g .g-spot-grid .st .v{color:var(--ivory-2)}
+.p-g .g-spot-grid .st .v b{color:var(--ivory)}
+.p-g .g-spot-grid .st .s b{color:var(--ivory-2)}
+.p-g .g-spot-meta{color:var(--ivory-3)}
+.p-g .g-spot-meta b{color:var(--ivory-2)}
+.p-g .g-breeder-note{background:rgba(8,14,10,.45);border-color:rgba(243,235,216,.2);color:var(--ivory-2)}
+.p-g .g-breeder-note .bn-h{color:var(--amber)}
+.p-g .g-spot-foot{color:var(--ivory-3)}
