@@ -388,6 +388,7 @@
 <link rel="stylesheet" href="../assets/seminarium.css?v=14">
 </head>
 <body class="p-crew">
+<script src="../assets/i18n.js?v=1"></script>
 
 <!-- ============ 로그인 ============ -->
 <div class="login" id="loginView">
@@ -477,7 +478,7 @@
         </div>
         <div class="seg seg--src" id="srcSeg">
           <button class="chip on" data-src="all">All</button>
-          <button class="chip" data-src="own">Collection</button>
+          <button class="chip" data-src="own" data-pm-key="src-collection">Collection</button>
           <button class="chip" data-src="hatch">2027 hatch</button>
         </div>
         <div class="seg" id="statusSeg"></div>
@@ -556,7 +557,7 @@
 
       <div class="note-box">The lead moves form enquiries here. Crew: leave call and visit notes directly.</div>
 
-      <div class="sec-t"><h3>Open</h3><span class="ln"></span></div>
+      <div class="sec-t"><h3 data-pm-key="crew-open">Open</h3><span class="ln"></span></div>
       <div class="log" id="crmList"></div>
 
       <div class="panel" style="margin-top:16px">
@@ -573,7 +574,7 @@
             <div class="fld"><label for="kPhone">Phone</label><input class="inp" id="kPhone" inputmode="tel" placeholder="010-0000-0000"></div>
             <div class="fld"><label for="kSubject">Specimen</label><input class="inp" id="kSubject" list="dlNames" placeholder="DAL23-0010"></div>
             <div class="fld"><label for="kState">State</label>
-              <select class="inp" id="kState"><option value="진행">Open</option><option value="대기">Waiting</option><option value="완료">Done</option></select>
+              <select class="inp" id="kState"><option value="진행" data-pm-key="crew-open">Open</option><option value="대기">Waiting</option><option value="완료">Done</option></select>
             </div>
           </div>
           <div class="fld"><label for="kNote">Note</label><textarea class="inp" id="kNote" rows="3" maxlength="400" placeholder="Boarding consult, feeding well" required></textarea></div>

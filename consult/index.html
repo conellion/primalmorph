@@ -520,6 +520,7 @@
 <link rel="stylesheet" href="../assets/seminarium.css?v=14">
 </head>
 <body class="p-consult" id="top">
+<script src="../assets/i18n.js?v=1"></script>
 
 <header class="site-head">
   <div class="wrap head-inner">
@@ -630,7 +631,7 @@
                   <span class="chip"><input type="checkbox" id="pref-morph1" data-pref="모프" data-value="슈퍼달마시안·달마시안"><label for="pref-morph1">Super Dalmatian</label></span>
                   <span class="chip"><input type="checkbox" id="pref-morph2" data-pref="모프" data-value="아잔틱·릴리화이트"><label for="pref-morph2">Axanthic · Lilly White</label></span>
                   <span class="chip"><input type="checkbox" id="pref-morph3" data-pref="모프" data-value="트라이·기타"><label for="pref-morph3">Tricolor · Other</label></span>
-                  <span class="chip"><input type="checkbox" id="pref-morph4" data-pref="모프" data-value="담당자 추천"><label for="pref-morph4">Open</label></span>
+                  <span class="chip"><input type="checkbox" id="pref-morph4" data-pref="모프" data-value="담당자 추천"><label for="pref-morph4" data-pm-key="pref-open">Open</label></span>
                 </div>
               </div>
 
@@ -740,7 +741,7 @@
           <div class="pick-card">
             <h2>Choose</h2>
             <p class="cap" id="pickActCap">Select one.</p>
-            <div class="acts" id="pickActs" role="group" aria-label="Response">
+            <div class="acts" id="pickActs" role="group" aria-label="Response" data-pm-key="resp-group">
               <button class="actbtn approve" type="button" data-act="approve" aria-pressed="false">
                 <span class="em" aria-hidden="true">✅</span>
                 <span class="tx">Take this specimen<span class="sub">Choose a payment method</span></span>
