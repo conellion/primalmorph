@@ -252,6 +252,35 @@
         </div>
       </section>
 
+      <!-- 03 · Available -->
+      <section class="pl-sec" aria-labelledby="pl-available">
+        <div class="pl-sec-head">
+          <h2 id="pl-available"><span class="n">03</span> Specimens · Available</h2>
+          <span class="sub">Adoption link</span>
+        </div>
+        <div class="pl-grid">
+
+          <article class="pl-card">
+            <div>
+              <p class="tag">Specimen <b>· Available</b></p>
+              <h3>Available specimens</h3>
+              <p class="desc">Only the specimens currently marked Available. Photo, morph, spot analysis and lineage, then a 1:1 consultation.</p>
+            </div>
+            <div class="pl-meta">
+              <span class="k">WEB</span><span>Available</span><span>Mobile · PC</span>
+            </div>
+            <a class="pl-btn" href="../available/">
+              <span>Open available specimens</span><span class="ar" aria-hidden="true">→</span>
+            </a>
+            <div class="pl-url">
+              <code title="https://conellion.github.io/primalmorph/available/">conellion.github.io/primalmorph/available/</code>
+              <button class="pl-copy" type="button" data-copy="https://conellion.github.io/primalmorph/available/">Copy</button>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
       <div class="pl-foot">
         <span>The seminarium · consult, archive, store</span>
         <a href="https://conellion.github.io/primalmorph/">conellion.github.io/primalmorph →</a>
@@ -349,6 +378,27 @@
       done(legacyCopy(text));
     }
   });
+})();
+</script>
+<script>
+(function () {
+  /* page-local KO strings for the Available card (shared i18n.js dictionary stays untouched) */
+  try {
+    var I = window.PM_I18N, D = I && I.dict && I.dict.ko;
+    if (D) {
+      var add = {
+        "Specimens · Available": "개체 분양",
+        "Adoption link": "분양 링크",
+        "· Available": "· 분양가능",
+        "Available specimens": "분양가능 개체",
+        "Only the specimens currently marked Available. Photo, morph, spot analysis and lineage, then a 1:1 consultation.": "지금 분양가능으로 표시된 개체만 모았습니다. 실물 사진·모프·스팟 분석·부모 혈통을 확인하고 1:1 분양 상담으로 이어가세요.",
+        "Mobile · PC": "모바일 · PC",
+        "Open available specimens": "분양가능 개체 보기"
+      };
+      for (var k in add) if (Object.prototype.hasOwnProperty.call(add, k)) D[k] = add[k];
+      if (I.refresh) I.refresh();
+    }
+  } catch (e) {}
 })();
 </script>
 </body>
