@@ -30,6 +30,7 @@
    "analyzed_at": "2026-12-18",
    "reliable": true,
    "size_class": "adult",
+   "potential_score": null,
    "aliases": [
     "PM-AP",
     "AP"
@@ -97,6 +98,7 @@
    "analyzed_at": "2026-12-18",
    "reliable": true,
    "size_class": "adult",
+   "potential_score": null,
    "aliases": [
     "PM-BECK",
     "Beck",
@@ -165,6 +167,7 @@
    "analyzed_at": "2026-12-18",
    "reliable": true,
    "size_class": "adult",
+   "potential_score": null,
    "aliases": [
     "PM-DOT",
     "도트",
@@ -199,6 +202,7 @@
    "analyzed_at": "2026-12-18",
    "reliable": true,
    "size_class": "adult",
+   "potential_score": null,
    "aliases": [
     "PM-FLORIS",
     "Floris",
@@ -233,6 +237,7 @@
    "analyzed_at": "2026-12-18",
    "reliable": true,
    "size_class": "adult",
+   "potential_score": null,
    "aliases": [
     "PM-HONGSAM",
     "홍삼이"
@@ -266,6 +271,7 @@
    "analyzed_at": "2026-12-18",
    "reliable": true,
    "size_class": "adult",
+   "potential_score": null,
    "aliases": [
     "PM-JANGHWA",
     "장화"
@@ -299,6 +305,7 @@
    "analyzed_at": "2026-12-18",
    "reliable": true,
    "size_class": "adult",
+   "potential_score": null,
    "aliases": [
     "PM-MILK",
     "밀크"
@@ -332,6 +339,7 @@
    "analyzed_at": "2026-12-18",
    "reliable": true,
    "size_class": "adult",
+   "potential_score": null,
    "aliases": [
     "PM-MK",
     "MK"
@@ -365,6 +373,7 @@
    "analyzed_at": "2026-12-18",
    "reliable": true,
    "size_class": "adult",
+   "potential_score": null,
    "aliases": [
     "PM-NARI",
     "나리"
@@ -398,6 +407,7 @@
    "analyzed_at": "2026-12-18",
    "reliable": true,
    "size_class": "adult",
+   "potential_score": null,
    "aliases": [
     "PM-NAZARIEL",
     "나자리엘",
@@ -500,6 +510,7 @@
    "analyzed_at": "2026-12-18",
    "reliable": true,
    "size_class": "adult",
+   "potential_score": null,
    "aliases": [
     "PM-Q",
     "Q",
@@ -534,6 +545,7 @@
    "analyzed_at": "2026-12-18",
    "reliable": false,
    "size_class": "adult",
+   "potential_score": null,
    "aliases": [
     "바보"
    ],
