@@ -258,7 +258,7 @@
 <link rel="stylesheet" href="../assets/seminarium.css?v=15">
 </head>
 <body class="p-g" id="top">
-<script src="../assets/i18n.js?v=3"></script>
+<script src="../assets/i18n.js?v=4"></script>
 
 <header class="site-head">
   <div class="wrap head-inner">
@@ -594,7 +594,7 @@
   var SPOTS = null, SPOT_BY_CODE = {};
   function loadSpotProfiles() {
     if (SPOTS) return Promise.resolve(SPOTS);
-    return fetch('../assets/spot_profiles.json?v=20261218b').then(function (r) { return r.ok ? r.json() : null; })
+    return fetch('../assets/spot_profiles.json?v=20261220a').then(function (r) { return r.ok ? r.json() : null; })
       .then(function (j) {
         SPOTS = (j && j.profiles) || {};
         SPOT_BY_CODE = {};
@@ -610,6 +610,7 @@
     if (!code) return null;
     return SPOT_BY_CODE[String(code).toUpperCase()] || null;
   }
+  function f1(v) { return (v == null || v === '' || isNaN(v)) ? '—' : Number(v).toFixed(1); }
   function renderSpotSection(code) {
     var sec = $('gSpotSec'), box = $('gSpot'), hint = $('gSpotHint');
     if (!sec || !box) return;
@@ -626,13 +627,13 @@
     if (hint) hint.innerHTML = esc(p.analyzed_at || '') + (sizeEn ? ' · <span>' + esc(sizeEn) + '</span>' : '');
     function cell(k, v) { return '<div class="st"><div class="k">' + k + '</div><div class="v">' + v + '</div></div>'; }
     function sub(a, c, b) { return '<div class="s"><b>Deep ink</b> ' + a + ' / <b>Chili</b> ' + c + ' / <b>Oil·fade</b> ' + b + '</div>'; }
-    var foot1 = 'Estimated from a photo without a scale, converted using the average SVL for its size class. Three spot classes: deep ink (black) = dark and even inside / chili (red·red-brown ink) = counted separately with high weight / oil·fade = grey, olive or softly spread (no score weight).';
+    var foot1 = 'Estimated from a photo without a scale, converted using the average SVL for its size class. Scores are out of 20 (1 decimal). Valid-color retention = (deep ink + chili) / (deep ink + chili + oil·fade). Three spot classes: deep ink (black) = dark and even inside / chili (red·red-brown ink) = counted separately with high weight / oil·fade = grey, olive or softly spread (no score weight).';
     var foot2 = 'Photo right after hatching — reference only; spot identification is limited.';
     box.innerHTML =
       '<div class="g-spot-top' + (adult ? ' adult' : '') + '">' +
-        '<div class="sp cur"><div class="k">Current</div><div class="v">' + p.current_score + '<small>pt</small></div></div>' +
-        (adult ? '' : '<div class="sp pot"><div class="k">Potential</div><div class="v">' + p.potential_score + '<small>pt</small></div></div>') +
-        '<div class="sp"><div class="k">Ink retention</div><div class="v">' + p.ink_retention_pct + '<small>%</small></div></div>' +
+        '<div class="sp cur"><div class="k">Current</div><div class="v">' + f1(p.current_score) + '<small> / 20</small></div></div>' +
+        (adult ? '' : '<div class="sp pot"><div class="k">Potential</div><div class="v">' + f1(p.potential_score) + '<small> / 20</small></div></div>') +
+        '<div class="sp"><div class="k">Valid-color retention</div><div class="v">' + p.ink_retention_pct + '<small>%</small></div></div>' +
         '<div class="sp"><div class="k">Body coverage</div><div class="v">' + p.coverage_pct + '<small>%</small></div></div>' +
       '</div>' +
       '<div class="g-spot-grid">' +
@@ -646,7 +647,7 @@
       (p.balance_short || p.paleline_label ? '<p class="g-spot-meta">' +
         (p.balance_short ? '<b>Distribution</b> ' + esc(p.balance_short) : '') +
         (p.paleline_label ? (p.balance_short ? '　' : '') + '<b>Paleline</b> ' + esc(p.paleline_label) : '') + '</p>' : '') +
-      '<div class="g-breeder-note"><span class="bn-h">BREEDER\\'S NOTE</span>' + esc(p.expert_comment) + '</div>' +
+      '<div class="g-breeder-note"><span class="bn-h">BREEDER\'S NOTE</span>' + esc(p.expert_comment) + '</div>' +
       '<p class="g-spot-foot">※ <span>' + foot1 + '</span>' + (p.reliable === false ? '<span> ' + foot2 + '</span>' : '') + '</p>';
     sec.hidden = false;
   }
