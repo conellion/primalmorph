@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Available specimens | PRIMALMORPH SEMINARIUM</title>
-<meta name="description" content="Specimens currently available at Primalmorph Seminarium. Photo, morph, sex, hatch date, price, spot analysis and lineage — then a 1:1 consultation.">
+<meta name="description" content="Specimens currently available at Primalmorph Seminarium. Browse photo thumbnails with name, morph, sex, 20-point spot score and price — tap for the full profile and lineage.">
 <meta name="theme-color" content="#0A100C">
-<meta property="og:title" content="Available specimens · PRIMAL MORPH">
-<meta property="og:description" content="Available specimens only — photo, morph, spot analysis, lineage, 1:1 consultation.">
+<meta property="og:title" content="Available · PRIMAL MORPH">
+<meta property="og:description" content="Available specimens only — photo thumbnails, spot score /20, price, tap for profile and lineage.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://conellion.github.io/primalmorph/assets/og-image.jpg">
 <link rel="canonical" href="https://conellion.github.io/primalmorph/available/">
@@ -28,7 +28,7 @@
   .av-wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 22px}
 
   /* ---------- hero ---------- */
-  .av-hero{position:relative;padding:clamp(30px,5vw,56px) 0 clamp(24px,4vw,38px);border-bottom:1px solid var(--line-soft);overflow:hidden}
+  .av-hero{position:relative;padding:clamp(28px,4.6vw,52px) 0 clamp(22px,3.6vw,36px);border-bottom:1px solid var(--line-soft);overflow:hidden}
   .av-hero::before{content:"";position:absolute;inset:0;pointer-events:none;
     background:radial-gradient(62% 100% at 82% 0%,rgba(226,168,75,.14),transparent 62%),
       radial-gradient(40% 80% at 10% 100%,rgba(156,179,148,.08),transparent 70%)}
@@ -38,8 +38,7 @@
   .av-hero h1{margin:12px 0 0;font-family:var(--font-display);font-weight:400;font-size:clamp(36px,6.8vw,60px);line-height:1.02;letter-spacing:.01em;color:var(--ivory)}
   .av-hero h1 em{font-style:italic;color:var(--amber-gold)}
   .av-lead{margin-top:14px;max-width:640px;font-size:13.5px;font-weight:300;line-height:1.9;color:var(--ivory-2);word-break:keep-all}
-  .av-lead b{font-weight:600;color:var(--ivory)}
-  .av-hero-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:20px}
+  .av-hero-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px}
   .av-count{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid rgba(226,168,75,.4);background:rgba(226,168,75,.10);font-size:12px;font-weight:500;color:var(--ivory-2)}
   .av-count b{font-family:var(--font-display);font-size:15px;font-weight:600;color:var(--amber-gold-2)}
   .av-count .dot{width:6px;height:6px;border-radius:50%;background:var(--amber-gold);animation:avpulse 1.8s ease-in-out infinite}
@@ -87,97 +86,93 @@
     .av-segs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
     .av-seg{padding:8px 4px;text-align:center}
     .av-sel-wrap label{min-width:38px}
+    .av-wrap{padding:0 14px}
   }
 
   /* ---------- list ---------- */
-  .av-list{padding:22px 0 62px}
-  .av-sum{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:16px}
+  .av-list{padding:20px 0 62px}
+  .av-sum{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:14px}
   .av-sum p{font-size:12px;font-weight:400;letter-spacing:.03em;color:var(--ivory-3)}
   .av-sum p b{font-family:var(--font-display);font-size:15px;font-weight:600;color:var(--ivory)}
   .av-reset{font-family:inherit;font-size:11.5px;font-weight:500;color:var(--amber-gold);border-bottom:1px solid rgba(226,168,75,.45);padding:1px 0;background:none;cursor:pointer}
   .av-reset:hover{border-color:var(--amber-gold)}
 
-  .av-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;align-items:start}
-  @media (max-width:640px){.av-grid{grid-template-columns:minmax(0,1fr);gap:16px}}
+  /* ---------- thumbnail listing grid ---------- */
+  .av-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;align-items:stretch}
+  @media (max-width:700px){
+    .av-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  }
   .av-card{position:relative;display:flex;flex-direction:column;min-width:0;border-radius:4px;overflow:hidden;
     background:var(--glass-strong);border:1px solid rgba(243,235,216,.19);box-shadow:var(--glass-shadow);
     -webkit-backdrop-filter:blur(14px) saturate(125%);backdrop-filter:blur(14px) saturate(125%);
     transition:border-color .2s ease,transform .2s ease}
-  .av-card::before{content:"";position:absolute;top:0;left:16px;right:16px;height:1px;z-index:3;pointer-events:none;
+  .av-card::before{content:"";position:absolute;top:0;left:14px;right:14px;height:1px;z-index:3;pointer-events:none;
     background:linear-gradient(90deg,rgba(224,138,60,0),rgba(240,178,104,.7),rgba(224,138,60,0))}
-  .av-card:hover{border-color:rgba(226,168,75,.48);transform:translateY(-2px)}
+  .av-card:hover{border-color:rgba(226,168,75,.55);transform:translateY(-2px)}
+  .av-card:focus-within{outline:2px solid var(--amber-gold);outline-offset:2px}
 
-  .av-media{position:relative;aspect-ratio:4/3;background:rgba(6,11,8,.55);overflow:hidden;border-bottom:1px solid rgba(243,235,216,.14)}
-  .av-media img.av-photo{width:100%;height:100%;object-fit:cover;display:block}
-  .av-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:18px;
+  .av-thumb{position:relative;display:block;aspect-ratio:1/1;background:rgba(6,11,8,.55);overflow:hidden;border-bottom:1px solid rgba(243,235,216,.14)}
+  .av-thumb img.av-photo{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
+  .av-card:hover .av-thumb img.av-photo{transform:scale(1.035)}
+  .av-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:10px;
     background:
       radial-gradient(90% 90% at 80% 0%,rgba(226,168,75,.14),transparent 60%),
-      repeating-linear-gradient(135deg,rgba(243,235,216,.035) 0 12px,rgba(243,235,216,0) 12px 24px)}
-  .av-ph img{width:74px;height:auto;opacity:.32;filter:sepia(1) saturate(.6) brightness(1.25)}
-  .av-ph .k{font-family:var(--font-display);font-size:9.5px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--ivory-4)}
-  .av-ph .t{font-family:var(--font-display);font-size:14px;font-weight:500;letter-spacing:.02em;color:var(--ivory-2)}
-  .av-badge{position:absolute;top:11px;left:11px;z-index:2;display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;
-    background:linear-gradient(158deg,#F0A559,#D67C2C);color:#17100A;font-family:var(--font-display);font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+      repeating-linear-gradient(135deg,rgba(243,235,216,.035) 0 10px,rgba(243,235,216,0) 10px 20px)}
+  .av-ph img{width:46px;height:auto;opacity:.34;filter:sepia(1) saturate(.6) brightness(1.25)}
+  .av-ph .k{font-family:var(--font-display);font-size:8px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--ivory-4)}
+  .av-ph .t{font-family:var(--font-display);font-size:12.5px;font-weight:500;letter-spacing:.02em;color:var(--ivory-2)}
+  .av-badge{position:absolute;top:9px;left:9px;z-index:2;display:inline-flex;align-items:center;gap:5px;padding:3.5px 9px;border-radius:999px;
+    background:linear-gradient(158deg,#F0A559,#D67C2C);color:#17100A;font-family:var(--font-display);font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
     box-shadow:0 8px 20px -10px rgba(0,0,0,.9)}
-  .av-score-chip{position:absolute;top:11px;right:11px;z-index:2;padding:5px 10px;border-radius:999px;border:1px solid rgba(226,168,75,.5);
-    background:rgba(6,11,8,.82);color:var(--amber-gold-2);font-family:var(--font-display);font-size:12px;font-weight:600;letter-spacing:.02em;
+  .av-score-chip{position:absolute;right:9px;bottom:9px;z-index:2;padding:3.5px 8px;border-radius:999px;border:1px solid rgba(226,168,75,.55);
+    background:rgba(6,11,8,.86);color:var(--amber-gold-2);font-family:var(--font-display);font-size:11px;font-weight:600;letter-spacing:.02em;white-space:nowrap;
     -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-  .av-score-chip span{font-family:var(--font-sans);font-size:9.5px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ivory-3);margin-right:5px}
+  .av-score-chip span{font-family:var(--font-sans);font-size:8.5px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ivory-3);margin-right:4px}
 
-  .av-body{display:flex;flex-direction:column;gap:9px;padding:16px 16px 16px;min-width:0;flex:1}
-  .av-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-  .av-name{margin:0;font-family:var(--font-display);font-size:22px;font-weight:500;letter-spacing:.01em;line-height:1.15;color:var(--ivory);word-break:break-word;min-width:0}
-  .av-price{flex:none;font-family:var(--font-display);font-size:19px;font-weight:600;letter-spacing:.01em;color:var(--amber-gold-2);white-space:nowrap;text-align:right;line-height:1.2}
-  .av-price.tbd{font-family:var(--font-sans);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ivory-3);
-    padding:4px 9px;border:1px dashed rgba(243,235,216,.32);border-radius:999px;margin-top:1px}
-  .av-morph{margin:0;font-size:12.5px;font-weight:500;color:var(--ivory-2);letter-spacing:.01em;word-break:break-word}
+  .av-info{display:flex;flex-direction:column;gap:5px;padding:11px 11px 11px;min-width:0;flex:1}
+  .av-name{margin:0;font-family:var(--font-display);font-size:19px;font-weight:500;letter-spacing:.01em;line-height:1.15;color:var(--ivory);word-break:break-word}
+  .av-name a{color:inherit}
+  .av-name a::after{content:"";position:absolute;inset:0;z-index:1}
+  .av-morph{margin:0;font-size:11.5px;font-weight:500;color:var(--ivory-2);letter-spacing:.01em;line-height:1.35;
+    display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
   .av-morph span{font-weight:300;color:var(--ivory-3)}
-  .av-morph i{display:block;font-style:normal;font-size:11px;font-weight:300;color:var(--ivory-3);margin-top:2px}
-
-  .av-meta{display:flex;flex-wrap:wrap;gap:5px;list-style:none;margin:0;padding:0}
-  .av-meta li{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;color:var(--ivory-2);letter-spacing:.02em;
-    padding:4px 9px;border:1px solid rgba(243,235,216,.16);border-radius:999px;background:rgba(243,235,216,.05);white-space:nowrap}
-  .av-meta li.sex-m{color:#A9C7E8;border-color:rgba(143,168,192,.35);background:rgba(143,168,192,.1)}
-  .av-meta li.sex-f{color:#E9B7C9;border-color:rgba(214,140,166,.35);background:rgba(214,140,166,.1)}
-  .av-meta li.sex-u{color:var(--ivory-3)}
-
-  .av-lineage{margin:0;padding:9px 11px;border:1px solid rgba(243,235,216,.14);border-radius:4px;background:rgba(8,14,10,.42);
-    font-size:12px;line-height:1.55;color:var(--ivory-2);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 6px;word-break:break-word}
-  .av-lineage b{font-family:var(--font-display);font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ivory-4)}
+  .av-meta{margin:0;font-size:10.5px;font-weight:400;color:var(--ivory-3);line-height:1.45;letter-spacing:.02em;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .av-meta .sep{font-style:normal;color:var(--ivory-4);padding:0 3px}
+  .av-meta .m{color:#A9C7E8}.av-meta .f{color:#E9B7C9}.av-meta .u{color:var(--ivory-3)}
+  .av-lineage{margin:0;font-size:10.5px;font-weight:300;color:var(--ivory-3);line-height:1.4;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .av-lineage b{font-family:var(--font-display);font-size:8.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ivory-4)}
   .av-lineage .x{color:var(--amber-gold);font-weight:600;padding:0 2px}
-  .av-lineage .pinfo{display:block;width:100%;font-size:10.5px;font-weight:300;color:var(--ivory-3);margin-top:1px}
-  .av-lineage.none{color:var(--ivory-3);font-weight:300}
 
-  /* spot analysis summary */
-  .av-spot{border:1px solid rgba(226,168,75,.32);border-radius:4px;padding:11px 12px 10px;background:rgba(8,14,10,.46);display:flex;flex-direction:column;gap:8px}
-  .av-spot-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-  .av-spot-k{font-family:var(--font-display);font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--amber-gold)}
-  .av-spot-date{font-size:10px;font-weight:400;color:var(--ivory-4);white-space:nowrap}
-  .av-scores{display:flex;flex-wrap:wrap;gap:6px}
-  .av-score{flex:1 1 110px;min-width:0;border:1px solid rgba(243,235,216,.16);border-radius:4px;background:rgba(243,235,216,.04);padding:7px 10px;display:flex;align-items:baseline;gap:5px}
-  .av-score span{font-size:10px;font-weight:500;letter-spacing:.04em;color:var(--ivory-3);white-space:nowrap}
-  .av-score b{font-family:var(--font-display);font-size:24px;font-weight:600;letter-spacing:.01em;color:var(--amber-gold-2);line-height:1}
-  .av-score i{font-style:normal;font-size:10px;font-weight:500;color:var(--ivory-4)}
-  .av-score.pot{background:rgba(156,179,148,.08);border-color:rgba(156,179,148,.3)}
-  .av-score.pot b{color:var(--sage)}
-  .av-spot-stats{display:flex;flex-wrap:wrap;gap:4px 6px}
-  .av-spot-stats span{font-size:11px;font-weight:400;color:var(--ivory-2);background:rgba(243,235,216,.05);border:1px solid rgba(243,235,216,.12);border-radius:3px;padding:3px 7px;white-space:nowrap}
-  .av-spot-stats b{font-weight:600;color:var(--ivory)}
-  .av-note{margin:0;font-size:11.5px;line-height:1.7;color:var(--ivory-3);word-break:keep-all;
-    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-  .av-spot-more{font-size:11px;font-weight:500;color:var(--amber-gold);align-self:flex-start;border-bottom:1px solid rgba(226,168,75,.4);padding-bottom:1px}
-  .av-spot-more:hover{color:var(--amber-gold-2);border-color:var(--amber-gold-2)}
+  /* optional spot analysis summary (only when a profile exists) */
+  .av-spot{border-top:1px dashed rgba(243,235,216,.16);margin-top:1px;padding-top:6px;display:flex;flex-direction:column;gap:3px;min-width:0}
+  .av-spotline{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 9px;font-size:10px;font-weight:500;color:var(--ivory-3);line-height:1.3}
+  .av-spotline .sc{white-space:nowrap}
+  .av-spotline .sc span{font-size:9px;color:var(--ivory-3);letter-spacing:.04em;margin-right:2px}
+  .av-spotline .sc b{font-family:var(--font-display);font-size:15px;font-weight:600;letter-spacing:.01em;color:var(--amber-gold-2)}
+  .av-spotline .sc i{font-style:normal;font-size:9px;color:var(--ivory-4);margin-left:3px}
+  .av-spotline .sc.pot b{color:var(--sage)}
+  .av-stats{margin:0;font-size:9.5px;font-weight:400;color:var(--ivory-3);line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .av-stats b{color:var(--ivory);font-weight:500}
+  .av-note{margin:0;font-size:10px;line-height:1.55;color:var(--ivory-3);word-break:keep-all;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
-  .av-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:4px}
-  .av-btn{flex:1 1 120px;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:42px;padding:10px 12px;border-radius:6px;
-    font-family:var(--font-display);font-size:13px;font-weight:600;letter-spacing:.06em;line-height:1.2;text-align:center;border:1px solid rgba(240,178,104,.7);
-    transition:background .16s ease,box-shadow .16s ease,transform .12s ease}
-  .av-btn:active{transform:translateY(1px)}
-  .av-btn--primary{background:linear-gradient(158deg,#F0A559,#D67C2C);color:#17100A}
-  .av-btn--primary:hover{background:linear-gradient(158deg,#F6B77A,#E08A3C);box-shadow:0 12px 26px -18px rgba(224,138,60,.9)}
-  .av-btn--ghost{background:rgba(243,235,216,.04);border-color:rgba(243,235,216,.28);color:var(--ivory)}
-  .av-btn--ghost:hover{background:rgba(243,235,216,.1)}
-  .av-btn--feedle{flex-basis:100%;min-height:38px;font-size:12px;background:transparent;border-color:rgba(226,168,75,.5);color:var(--amber-gold-2)}
+  .av-foot{margin-top:auto;padding-top:8px;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+  .av-price{font-family:var(--font-display);font-size:16px;font-weight:600;letter-spacing:.01em;color:var(--amber-gold-2);white-space:nowrap;line-height:1.2}
+  .av-price.tbd{font-family:var(--font-sans);font-size:9.5px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:var(--ivory-3);
+    padding:3px 7px;border:1px dashed rgba(243,235,216,.32);border-radius:999px;white-space:nowrap}
+  .av-consult{position:relative;z-index:2;flex:none;display:inline-flex;align-items:center;justify-content:center;gap:4px;
+    font-family:var(--font-display);font-size:11px;font-weight:600;letter-spacing:.06em;padding:6px 9px;border-radius:6px;
+    background:linear-gradient(158deg,#F0A559,#D67C2C);color:#17100A;border:1px solid rgba(240,178,104,.7);white-space:nowrap}
+  .av-consult:hover{background:linear-gradient(158deg,#F6B77A,#E08A3C)}
+  .av-consult:active{transform:translateY(1px)}
+  @media (max-width:700px){
+    .av-info{padding:9px 9px 10px;gap:4px}
+    .av-name{font-size:17px}
+    .av-price{font-size:14.5px}
+    .av-consult{font-size:10px;padding:5px 7px}
+  }
 
   /* ---------- empty / error / loading ---------- */
   .av-state{position:relative;overflow:hidden;border:1px solid rgba(243,235,216,.18);border-radius:4px;background:var(--glass-strong);
@@ -191,11 +186,20 @@
   .av-state h2{margin:0 auto;max-width:680px;font-family:var(--font-display);font-weight:400;font-size:clamp(24px,4.4vw,36px);line-height:1.22;letter-spacing:.01em;color:var(--ivory);word-break:keep-all}
   .av-state p{margin:14px auto 0;max-width:470px;font-size:13px;font-weight:300;line-height:1.85;color:var(--ivory-2);word-break:keep-all}
   .av-state .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:24px}
-  .av-state .acts .av-btn{flex:0 1 auto;padding:13px 22px;min-height:46px;font-size:14px}
-  .av-skel{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
-  .av-skel div{height:370px;border-radius:4px;border:1px solid rgba(243,235,216,.1);background:linear-gradient(90deg,rgba(243,235,216,.05) 25%,rgba(243,235,216,.11) 37%,rgba(243,235,216,.05) 63%);background-size:400% 100%;animation:avsh 1.3s ease infinite}
+  .av-btn{flex:0 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:13px 22px;min-height:46px;border-radius:6px;
+    font-family:var(--font-display);font-size:14px;font-weight:600;letter-spacing:.06em;line-height:1.2;text-align:center;border:1px solid rgba(240,178,104,.7);
+    transition:background .16s ease,box-shadow .16s ease,transform .12s ease}
+  .av-btn--primary{background:linear-gradient(158deg,#F0A559,#D67C2C);color:#17100A}
+  .av-btn--primary:hover{background:linear-gradient(158deg,#F6B77A,#E08A3C);box-shadow:0 12px 26px -18px rgba(224,138,60,.9)}
+  .av-btn--ghost{background:rgba(243,235,216,.04);border-color:rgba(243,235,216,.28);color:var(--ivory)}
+  .av-btn--ghost:hover{background:rgba(243,235,216,.1)}
+  .av-skel{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+  .av-skel div{aspect-ratio:3/4;border-radius:4px;border:1px solid rgba(243,235,216,.1);background:linear-gradient(90deg,rgba(243,235,216,.05) 25%,rgba(243,235,216,.11) 37%,rgba(243,235,216,.05) 63%);background-size:400% 100%;animation:avsh 1.3s ease infinite}
   @keyframes avsh{0%{background-position:100% 0}100%{background-position:0 0}}
   .av-skel[hidden]{display:none}
+  @media (max-width:700px){
+    .av-skel{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  }
 
   .av-more-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-top:28px;padding:22px 24px;border-radius:4px;
     border:1px solid rgba(226,168,75,.35);background:linear-gradient(158deg,rgba(31,45,35,.86),rgba(13,20,15,.8))}
@@ -235,7 +239,7 @@
     <div class="av-wrap">
       <p class="av-eyebrow">The seminarium · Available</p>
       <h1>Available <em>specimens.</em></h1>
-      <p class="av-lead">Every specimen on this page is currently available. Photo, morph, sex, hatch date, price, spot analysis and lineage — then a 1:1 consultation.</p>
+      <p class="av-lead">Every specimen on this page is currently available. Browse the photo thumbnails — name, morph, sex, 20-point spot score and price — then tap a card for the full profile and lineage.</p>
       <div class="av-hero-row">
         <span class="av-count"><span class="dot" aria-hidden="true"></span><span id="avCountTxt">Loading…</span></span>
         <a class="av-hero-cta" href="../consult/">1:1 Consultation →</a>
@@ -268,7 +272,7 @@
 
   <section class="av-list">
     <div class="av-wrap">
-      <div id="avLoading" class="av-skel" aria-hidden="true"><div></div><div></div><div></div></div>
+      <div id="avLoading" class="av-skel" aria-hidden="true"><div></div><div></div><div></div><div></div></div>
 
       <div id="avError" class="av-state" hidden>
         <p class="av-eyebrow">Error</p>
@@ -343,10 +347,10 @@
      ============================================================ */
   var PAGE_KO = {
     "Available specimens | PRIMALMORPH SEMINARIUM": "분양가능 개체 | PRIMALMORPH 세미나리움",
-    "Available specimens · PRIMAL MORPH": "분양가능 개체 · PRIMAL MORPH",
+    "Available · PRIMAL MORPH": "분양가능 · PRIMAL MORPH",
     "The seminarium · Available": "세미나리움 · 분양가능",
     "specimens.": "개체.",
-    "Every specimen on this page is currently available. Photo, morph, sex, hatch date, price, spot analysis and lineage — then a 1:1 consultation.": "이 페이지의 모든 개체는 지금 분양가능한 개체입니다. 실물 사진·모프·성별·해칭일·분양가·스팟 정밀 분석·부모 혈통을 확인한 뒤 1:1 맞춤 분양 상담으로 이어가세요.",
+    "Every specimen on this page is currently available. Browse the photo thumbnails — name, morph, sex, 20-point spot score and price — then tap a card for the full profile and lineage.": "이 페이지의 모든 개체는 지금 분양가능한 개체입니다. 사진 썸네일로 개체명·모프·성별·20점 만점 스팟 평점·분양가를 한눈에 보고, 카드를 탭하면 상세·혈통으로 바로 이동합니다.",
     "1:1 Consultation →": "1:1 맞춤 분양 상담 →",
     "Search name, code, or morph": "개체명 · 개체코드 · 모프 검색",
     "All morphs": "전체 모프",
@@ -359,12 +363,10 @@
     "Reset filters": "필터 초기화",
     "Shown": "표시",
     "Price on enquiry": "상담 문의",
-    "Lineage not recorded · ask the Seminarium": "부모 혈통 정보 없음 · 상담 시 안내",
     "Deep ink": "딥잉크",
     "Chili": "칠리",
     "Oil": "오일",
-    "Full spot analysis & breeder note →": "스팟 분석·브리더 노트 전체 보기 →",
-    "View details / lineage": "상세·혈통 보기",
+    "Enquire": "분양 상담",
     "Enquire about this specimen": "분양 상담하기",
     "Photo on request": "사진은 상담 시 제공",
     "Updated": "업데이트",
@@ -375,7 +377,8 @@
     "Specimen archive": "개체 아카이브",
     "Available specimens": "분양가능 개체",
     "Feedle": "피들",
-    "Open on Feedle ↗": "피들에서 보기 ↗"
+    "Open on Feedle ↗": "피들에서 보기 ↗",
+    "Spot ·": "스팟 ·"
   };
   try {
     if (window.PM_I18N && window.PM_I18N.dict && window.PM_I18N.dict.ko) {
@@ -525,7 +528,7 @@
     return '../g/?id=' + encodeURIComponent(it.code || '');
   }
 
-  /* ---------------- 카드 ---------------- */
+  /* ---------------- 카드 (썸네일 중심 리스팅) ---------------- */
   function scoreChip(it) {
     var p = it._spot;
     if (!p) return '';
@@ -537,17 +540,17 @@
     var placeholder = '<div class="av-ph"><img src="../assets/emblem-original.webp" alt="" aria-hidden="true">' +
       '<span class="k">PRIMAL MORPH</span><span class="t">Photo pending</span></div>';
     if (it.photo) {
-      return '<div class="av-media">' +
+      return '<div class="av-thumb">' +
         '<img class="av-photo" src="' + esc(it.photo) + '" alt="' + esc(it.code) + ' specimen photo" loading="lazy" decoding="async" ' +
         'onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\';">' +
         '<div class="av-ph" style="display:none"><img src="../assets/emblem-original.webp" alt="" aria-hidden="true">' +
         '<span class="k">PRIMAL MORPH</span><span class="t">Photo pending</span></div>' +
         '<span class="av-badge">Available</span>' + scoreChip(it) + '</div>';
     }
-    return '<div class="av-media">' + placeholder + '<span class="av-badge">Available</span>' + scoreChip(it) + '</div>';
+    return '<div class="av-thumb">' + placeholder + '<span class="av-badge">Available</span>' + scoreChip(it) + '</div>';
   }
 
-  function spotHtml(it) {
+  function spotBlock(it) {
     var p = it._spot;
     if (!p) return '';
     var adult = isAdultProfile(p, it);
@@ -556,72 +559,49 @@
     var ink3 = p.deep_ink_3plus || 0;
     var chili3 = (p.chili_3plus != null ? p.chili_3plus : (p.red_3plus || 0));
     var oil3 = p.oil_fade_3plus || 0;
-    var scores = '<div class="av-scores">' +
-      '<div class="av-score"><span>Current</span><b>' + esc(cur == null ? '—' : cur) + '</b><i>/ 20</i></div>' +
-      (pot != null ? '<div class="av-score pot"><span>Potential</span><b>' + esc(pot) + '</b><i>/ 20</i></div>' : '') +
-      '</div>';
-    var stats = '<div class="av-spot-stats">' +
-      '<span>3mm↑ <b>' + esc(p.mm3plus != null ? p.mm3plus : '—') + '</b></span>' +
-      '<span>5mm↑ <b>' + esc(p.mm5plus != null ? p.mm5plus : '—') + '</b></span>' +
-      '<span>Deep ink <b>' + esc(ink3) + '</b></span>' +
-      '<span>Chili <b>' + esc(chili3) + '</b></span>' +
-      '<span>Oil <b>' + esc(oil3) + '</b></span>' +
-      '</div>';
+    var line = '<p class="av-spotline">' +
+      '<span class="sc"><span>Current</span><b>' + esc(cur == null ? '—' : cur) + '</b><i>/ 20</i></span>' +
+      (pot != null ? '<span class="sc pot"><span>Potential</span><b>' + esc(pot) + '</b><i>/ 20</i></span>' : '') +
+      '</p>';
+    var stats = '<p class="av-stats">3mm↑ <b>' + esc(p.mm3plus != null ? p.mm3plus : '—') + '</b> · 5mm↑ <b>' + esc(p.mm5plus != null ? p.mm5plus : '—') + '</b>' +
+      ' · <span>Deep ink</span> <b>' + esc(ink3) + '</b> · <span>Chili</span> <b>' + esc(chili3) + '</b> · <span>Oil</span> <b>' + esc(oil3) + '</b></p>';
     var note = p.expert_comment ? '<p class="av-note">' + esc(p.expert_comment) + '</p>' : '';
-    return '<div class="av-spot" role="group" aria-label="Spot analysis &amp; breeder note">' +
-      '<div class="av-spot-top"><span class="av-spot-k">Spot analysis &amp; breeder note</span><span class="av-spot-date">' + esc(p.analyzed_at || '') + '</span></div>' +
-      scores + stats + note +
-      '<a class="av-spot-more" href="' + detailHref(it) + '#gSpotSec">Full spot analysis &amp; breeder note →</a>' +
-      '</div>';
+    return '<div class="av-spot" role="group" aria-label="Spot analysis &amp; breeder note">' + line + stats + note + '</div>';
   }
 
-  function lineageHtml(it) {
+  function metaLine(it) {
+    var bits = [];
+    var sk = sexKey(it.sex);
+    bits.push('<span class="' + (sk === 'male' ? 'm' : sk === 'female' ? 'f' : 'u') + '">' + esc(sexMark(it.sex)) + '</span>');
+    if (it.size && sizeEn(it.size)) bits.push('<span>' + esc(sizeEn(it.size)) + '</span>');
+    if (it.borned) bits.push('<span>Hatched ' + esc(fmtDate(it.borned)) + '</span>');
+    if (it.weight) bits.push('<span><span>Weight</span> ' + esc(it.weight) + 'g</span>');
+    if (it.number) bits.push('<span>No. ' + esc(it.number) + '</span>');
+    return '<p class="av-meta">' + bits.join('<i class="sep" aria-hidden="true">·</i>') + '</p>';
+  }
+  function lineageLine(it) {
     var sire = it.sire || '', dam = it.dam || '';
-    if (!sire && !dam) return '<p class="av-lineage none">Lineage not recorded · ask the Seminarium</p>';
-    var ps = (it.parents && it.parents.sire) || null;
-    var pd = (it.parents && it.parents.dam) || null;
-    function pinfo(x) {
-      if (!x) return '';
-      var bits = [];
-      if (x.morph) bits.push(x.morph);
-      if (x.color) bits.push(x.color);
-      if (x.sex) bits.push(sexMark(x.sex));
-      return bits.length ? '<span class="pinfo">' + esc(bits.join(' · ')) + '</span>' : '';
-    }
-    return '<p class="av-lineage"><b>PAPA</b> ' + (sire ? esc(sire) : '—') + pinfo(ps) +
-      '<span class="x">×</span><b>MAMA</b> ' + (dam ? esc(dam) : '—') + pinfo(pd) + '</p>';
+    if (!sire && !dam) return '';
+    return '<p class="av-lineage"><b>PAPA</b> ' + (sire ? esc(sire) : '—') + '<span class="x">×</span><b>MAMA</b> ' + (dam ? esc(dam) : '—') + '</p>';
   }
 
   function cardHtml(it) {
     var price = Number(it.price) > 0
-      ? '<div class="av-price">' + esc(won(it.price)) + '</div>'
-      : '<div class="av-price tbd">Price on enquiry</div>';
-    var meta = [];
-    var sk = sexKey(it.sex);
-    meta.push('<li class="' + (sk === 'male' ? 'sex-m' : sk === 'female' ? 'sex-f' : 'sex-u') + '">' + esc(sexMark(it.sex)) + '</li>');
-    if (it.size && sizeEn(it.size)) meta.push('<li>' + esc(sizeEn(it.size)) + '</li>');
-    if (it.borned) meta.push('<li>Hatched ' + esc(fmtDate(it.borned)) + '</li>');
-    if (it.weight) meta.push('<li><span>Weight</span> ' + esc(it.weight) + 'g</li>');
-    if (it.number) meta.push('<li>No. ' + esc(it.number) + '</li>');
-
-    var morph = esc(it.morph || '—');
-    if (it.color) morph += ' <span>· ' + esc(it.color) + '</span>';
-    if (it.spots) morph += '<i>' + esc(it.spots) + '</i>';
-
+      ? '<span class="av-price">' + esc(won(it.price)) + '</span>'
+      : '<span class="av-price tbd">Price on enquiry</span>';
+    var morph = '<p class="av-morph">' + esc(it.morph || '—') + (it.color ? ' <span>· ' + esc(it.color) + '</span>' : '') + '</p>';
     var feedle = (it.feedle && /^https:\/\//.test(it.feedle))
-      ? '<a class="av-btn av-btn--feedle" href="' + esc(it.feedle) + '" target="_blank" rel="noopener">Open on Feedle ↗</a>' : '';
-
+      ? '<a class="av-consult" href="' + esc(it.feedle) + '" target="_blank" rel="noopener" style="background:transparent;color:var(--amber-gold-2);border-style:dashed">Feedle ↗</a>' : '';
     return '<article class="av-card" data-code="' + esc(it.code) + '">' +
       mediaHtml(it) +
-      '<div class="av-body">' +
-        '<div class="av-head"><h3 class="av-name">' + esc(it.code || '—') + '</h3>' + price + '</div>' +
-        '<p class="av-morph">' + morph + '</p>' +
-        '<ul class="av-meta">' + meta.join('') + '</ul>' +
-        lineageHtml(it) +
-        spotHtml(it) +
-        '<div class="av-actions">' +
-          '<a class="av-btn av-btn--ghost" href="' + detailHref(it) + '">View details / lineage</a>' +
-          '<a class="av-btn av-btn--primary" href="' + consultHref(it) + '">Enquire about this specimen</a>' +
+      '<div class="av-info">' +
+        '<h3 class="av-name"><a href="' + detailHref(it) + '" aria-label="' + esc(it.code) + ' — View details / lineage">' + esc(it.code || '—') + '</a></h3>' +
+        morph +
+        metaLine(it) +
+        lineageLine(it) +
+        spotBlock(it) +
+        '<div class="av-foot">' + price +
+          '<a class="av-consult" href="' + consultHref(it) + '" aria-label="' + esc(it.code) + ' — Enquire about this specimen">Enquire</a>' +
           feedle +
         '</div>' +
       '</div>' +
