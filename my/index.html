@@ -1,285 +1,37 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>My Collection | PRIMALMORPH SEMINARIUM</title>
-<meta name="description" content="Care records, weight, shed, mating, clutch, and hatching. QR labels and crew sharing.">
-<meta name="theme-color" content="#15221A">
-<meta name="robots" content="noindex,follow">
-<link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png?v=6">
-<link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png?v=6">
-<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=6">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="My Collection">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/my.css?v=20261220e">
-<link rel="stylesheet" href="../assets/seminarium.css?v=20261220d">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRIMALMORPH SEMINARIUM — moved</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://primalmorph.github.io/my/">
+<meta http-equiv="refresh" content="0; url=https://primalmorph.github.io/my/">
+<style>
+  html,body{height:100%;margin:0;background:#0A100C;color:#F4EDDF}
+  body{display:grid;place-items:center;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",sans-serif;text-align:center;padding:24px}
+  .m{font-weight:900;letter-spacing:.22em;color:#B8501C;font-size:1.1rem}
+  p{color:#9C9283;font-size:.85rem;line-height:1.7;margin:.75rem 0 0}
+  a{color:#F4EDDF}
+</style>
+<script>
+(function () {
+  var rest = location.pathname.replace(/^\/primalmorph/, '') || '/';
+  window.location.replace('https://primalmorph.github.io' + rest + location.search + location.hash);
+})();
+</script>
 </head>
-<body class="p-my" id="top">
-<script src="../assets/i18n.js?v=20261220b"></script>
-
-<header class="my-head">
-  <div class="wrap">
-    <a class="brand" href="../" aria-label="PRIMALMORPH home">
-      <img class="gk" src="../assets/lockup-seal.png" alt="PRIMAL MORPH · THE SEMINARIUM">
-      <span class="div" aria-hidden="true"></span>
-      <span class="t">MY</span>
-    </a>
-    <div class="head-actions">
-      <a class="head-link" href="../g/">Specimen QR</a>
-      <div class="user-chip" id="userChip" hidden>
-        <span class="av" id="userAv">·</span>
-        <span class="nm" id="userName">—</span>
-      </div>
-    </div>
-  </div>
-</header>
-
-<div class="banner" id="cfgBanner" hidden>
-  <div class="wrap">
-    <span class="ic">🔧</span>
-    <div id="cfgBannerText">
-      <b>Google sign-in is not connected.</b> The layout can be previewed. To enable sign-in,
-      add an OAuth client ID to <code>config.js</code>.
-    </div>
-  </div>
+<body>
+<div>
+  <div class="m">PRIMALMORPH</div>
+  <p>Moved to<br><a id="go" href="https://primalmorph.github.io/my/">primalmorph.github.io/my/</a></p>
 </div>
-
-<main>
-  <!-- ================= 로그인 전 ================= -->
-  <section class="gate" id="gate">
-    <div class="wrap">
-      <div class="gate-hero">
-        <span class="eyebrow">Vestige · My Collection</span>
-        <h1>My Collection<em>.</em></h1>
-        <p>Feeding · weight · shed · clutch</p>
-      </div>
-
-      <div class="gate-body">
-        <h2>Continue with Google</h2>
-        <ul class="steps">
-          <li><span class="n">1</span><span>Records stay with <b>your Google account</b>.</span></li>
-          <li><span class="n">2</span><span>A Primalmorph code fills the record.</span></li>
-          <li><span class="n">3</span><span>Private by default. Crew sharing is opt-in.</span></li>
-        </ul>
-        <div id="gbtn"></div>
-        <p class="gate-note" id="gateNote">
-          Sign-in uses a Google <b>ID token</b>. No password reaches the Seminarium.
-        </p>
-        <div class="btn-row" style="margin-top:14px">
-          <button type="button" class="btn btn--ghost" id="demoBtn">Preview</button>
-          <button type="button" class="btn btn--ghost" id="gateRegisterBtn">Register a specimen</button>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ================= 승인 대기 ================= -->
-  <section class="gate" id="pending" hidden>
-    <div class="wrap">
-      <div class="gate-hero">
-        <span class="eyebrow">Membership · Approval</span>
-        <h1>Awaiting approval<em>.</em></h1>
-        <p>Access opens after <b>crew approval</b>. Leave your details.</p>
-      </div>
-      <div class="gate-body">
-        <h2>Request</h2>
-        <div class="field"><label for="pendName">Name</label><input class="inp" id="pendName" maxlength="40" autocomplete="name"></div>
-        <div class="field"><label for="pendPhone">Phone <span class="opt">Optional</span></label><input class="inp" id="pendPhone" inputmode="tel" maxlength="30" placeholder="010-0000-0000" autocomplete="tel"></div>
-        <div class="field"><label for="pendMemo">Note <span class="opt">Optional</span></label><textarea class="inp" id="pendMemo" maxlength="300" placeholder="Baeksuk, purchased / crew reference"></textarea></div>
-        <button type="button" class="btn btn--primary" id="pendSave" style="width:100%;margin-top:12px">Save</button>
-        <p class="msg" id="pendMsg"></p>
-        <div class="btn-row" style="margin-top:6px">
-          <button type="button" class="btn" id="pendRefresh">Check approval</button>
-          <button type="button" class="btn btn--ghost" id="pendLogout">Sign out</button>
-        </div>
-        <p class="gate-note">
-          Approved by the crew? Tap <b>Check approval</b>.<br>
-          Contact <a href="tel:01081036240" style="font-weight:800;color:var(--gray-900);border-bottom:1px solid var(--line)">010-8103-6240</a>
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= 이용 제한 ================= -->
-  <section class="gate" id="blocked" hidden>
-    <div class="wrap">
-      <div class="gate-hero">
-        <span class="eyebrow">Membership · Restricted</span>
-        <h1>Access restricted<em>.</em></h1>
-        <p>Access is paused. Contact the crew. Your specimens and records are kept.</p>
-      </div>
-      <div class="gate-body">
-        <h2>Contact</h2>
-        <p class="tiny">PRIMALMORPH SEMINARIUM</p>
-        <div class="btn-row" style="margin-top:12px">
-          <a class="btn btn--primary" href="tel:01081036240">Call 010-8103-6240</a>
-          <a class="btn btn--ghost" href="../consult/">Consult</a>
-        </div>
-        <button type="button" class="btn btn--ghost" id="blockedLogout" style="width:100%;margin-top:8px">Sign out</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= 로그인 후 ================= -->
-  <section id="app" hidden>
-    <div class="wrap">
-      <div class="app-bar">
-        <div class="who">
-          <b id="whoName">—</b>
-          <span id="whoMail">—</span>
-        </div>
-        <button type="button" class="out" id="logoutBtn">Sign out</button>
-      </div>
-
-      <nav class="tabs" id="tabs" aria-label="Collection views">
-        <button type="button" data-tab="geckos" class="on"><span class="dot"></span>Specimens</button>
-        <button type="button" data-tab="husbandry"><span class="dot"></span>Husbandry</button>
-        <button type="button" data-tab="labels"><span class="dot"></span>QR Label</button>
-        <button type="button" data-tab="settings"><span class="dot"></span>Settings</button>
-      </nav>
-
-      <!-- ---------- 내 개체 ---------- -->
-      <div id="tab-geckos">
-        <div class="stat-row" id="statRow"></div>
-        <div class="btn-row">
-          <button type="button" class="btn btn--primary" id="addGeckoBtn">＋ Register specimen</button>
-        </div>
-        <div class="cards" id="geckoList"></div>
-        <div class="empty" id="geckoEmpty" hidden>
-          <b>No specimens yet.</b>
-          Link a Primalmorph <b>specimen code</b> or register your own.
-        </div>
-      </div>
-
-      <!-- ---------- 개체 상세 ---------- -->
-      <div id="tab-gecko" hidden>
-        <button type="button" class="back" id="backBtn">← Specimens</button>
-        <div id="detail"></div>
-        <div class="sec">
-          <div class="sec-h"><h2><span class="idx" translate="no">LOG</span> Care record</h2><span class="hint" id="recCount"></span></div>
-          <div class="chips" id="recTypes"></div>
-          <div id="recFields"></div>
-          <div class="field">
-            <label for="recDate">Date</label>
-            <input class="inp" type="date" id="recDate">
-          </div>
-          <button type="button" class="btn btn--primary" id="recSave" style="width:100%;margin-top:12px">Save record</button>
-          <p class="msg" id="recMsg"></p>
-        </div>
-        <div class="sec">
-          <div class="sec-h"><h2><span class="idx" translate="no">TIMELINE</span> Timeline</h2><span class="hint" id="tlHint"></span></div>
-          <div class="tl" id="timeline"></div>
-        </div>
-      </div>
-
-      <!-- ---------- 허스번드리 ---------- -->
-      <div id="tab-husbandry" hidden>
-        <div class="sec" id="hwCareSec" style="margin-top:0">
-          <div class="sec-h"><h2><span translate="no">케어노트 · CARE NOTE</span></h2><span class="hint" id="hwCareHint"></span></div>
-          <div id="hwCare"></div>
-        </div>
-        <div class="sec" style="margin-top:12px">
-          <div class="sec-h"><h2><span class="idx" translate="no">BREEDING</span> Calendar</h2><span class="hint" id="hwHint"></span></div>
-          <div id="husbandry"></div>
-        </div>
-        <p class="tiny" style="margin-top:10px">
-          Laying window <b>21–45 days</b> after mating; hatch <b>60 days</b> after laying (55–75 at 25℃). Records stay private unless crew sharing is on.
-        </p>
-      </div>
-
-      <!-- ---------- QR 라벨 ---------- -->
-      <div id="tab-labels" hidden>
-        <div class="sec" style="margin-top:0">
-          <div class="sec-h"><h2><span class="idx" translate="no">SIZE</span> Size</h2><span class="hint">Nemonic 203dpi</span></div>
-          <div class="lbl-sizes" id="lbSizes"></div>
-          <div class="lbl-custom" id="lbCustom" hidden>
-            <label>W (mm)<input class="inp" id="lbW" type="number" min="20" max="210" step="1" value="60"></label>
-            <label>H (mm)<input class="inp" id="lbH" type="number" min="10" max="297" step="1" value="40"></label>
-          </div>
-        </div>
-        <div class="sec">
-          <div class="sec-h"><h2><span class="idx" translate="no">PICK</span> Specimens</h2><span class="hint" id="lbCount"></span></div>
-          <div id="lbList"></div>
-        </div>
-        <div class="sec">
-          <div class="sec-h"><h2><span class="idx" translate="no">PREVIEW</span> Preview</h2></div>
-          <div id="lbPreview"></div>
-          <div class="lbl-acts">
-            <button class="btn btn--primary" id="lbPrint" type="button">🖨️ Print</button>
-            <button class="btn btn--ghost" id="lbPng" type="button">Save PNG</button>
-          </div>
-          <p class="tiny" style="margin-top:10px">A Primalmorph QR opens the specimen profile. A private specimen opens your collection — only you can see it.</p>
-        </div>
-      </div>
-
-      <!-- ---------- 설정 ---------- -->
-      <div id="tab-settings" hidden>
-        <div class="sec" style="margin-top:0">
-          <div class="sec-h"><h2><span class="idx" translate="no">PROFILE</span> Profile</h2><span class="hint">Used for crew contact</span></div>
-          <div class="field"><label for="setName">Name</label><input class="inp" id="setName" maxlength="40" autocomplete="name"></div>
-          <div class="field"><label for="setPhone">Phone <span class="opt">Optional</span></label><input class="inp" id="setPhone" inputmode="tel" maxlength="30" placeholder="010-0000-0000" autocomplete="tel"></div>
-          <button type="button" class="btn btn--primary" id="setSave" style="width:100%;margin-top:12px">Save</button>
-          <p class="msg" id="setMsg"></p>
-        </div>
-        <div class="sec">
-          <div class="sec-h"><h2><span class="idx" translate="no">PRIVACY</span> How records are kept</h2></div>
-          <ul class="tiny" style="display:grid;gap:7px">
-            <li>· Records sit with <b>your Google account</b>. No other client sees them.</li>
-            <li>· Private specimens stay <b>private</b>. Crew sharing is opt-in, for consult and boarding.</li>
-            <li>· A linked Primalmorph specimen is <b>shared by default</b>. You can turn it off.</li>
-            <li>· Signing out clears the token on this device.</li>
-          </ul>
-        </div>
-        <div class="sec">
-          <div class="sec-h"><h2><span class="idx" translate="no">ACCOUNT</span> Account</h2></div>
-          <p class="tiny" id="setAccount">—</p>
-          <div class="btn-row" style="margin-top:12px">
-            <button type="button" class="btn btn--ghost" id="logoutBtn2">Sign out</button>
-            <a class="btn btn--ghost" href="../consult/">Consult</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer class="my-foot">
-  <div class="wrap">
-    <div class="brandline">
-      <img src="../assets/lockup-seal.png" alt="PRIMAL MORPH · THE SEMINARIUM" width="190">
-    </div>
-    <p><b>PRIMAL MORPH · THE SEMINARIUM</b> · <a href="tel:01081036240">010-8103-6240</a></p>
-    <p style="margin-top:6px">Collection · records are stored with your account. <a href="../g/">Specimen QR</a> · <a href="../consult/">Consult</a></p>
-  </div>
-</footer>
-
-<!-- 라벨/모달 -->
-<div id="sheet" class="sheet" hidden>
-  <div class="sheet-in" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
-    <div class="sheet-h">
-      <h2 id="sheetTitle">—</h2>
-      <button type="button" class="x" id="sheetClose" aria-label="Close">✕</button>
-    </div>
-    <div id="sheetBody"></div>
-  </div>
-</div>
-
-<div class="lb-toast" id="lbToast" role="status" aria-live="polite"></div>
-<div id="printArea" class="lb-print-area" aria-hidden="true"></div>
-<style id="printStyle"></style>
-
-<script src="config.js?v=20261207b"></script>
-<script src="../crew/qr.js"></script>
-<script src="../g/label.js?v=20261207g"></script>
-<script src="dist/app.min.js?v=20261220e"></script>
+<script>
+(function () {
+  var rest = location.pathname.replace(/^\/primalmorph/, '') || '/';
+  var a = document.getElementById('go');
+  if (a) a.href = 'https://primalmorph.github.io' + rest + location.search + location.hash;
+})();
+</script>
 </body>
 </html>

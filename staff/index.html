@@ -1,35 +1,36 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Crew portal | PRIMALMORPH</title>
+<title>PRIMALMORPH SEMINARIUM — moved</title>
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="refresh" content="0; url=https://conellion.github.io/primalmorph/crew/">
-<link rel="canonical" href="https://conellion.github.io/primalmorph/crew/">
+<link rel="canonical" href="https://primalmorph.github.io/staff/">
+<meta http-equiv="refresh" content="0; url=https://primalmorph.github.io/staff/">
 <style>
-  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0B0B0B;color:#fff;
-    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",sans-serif;text-align:center;padding:24px}
-  .m{font-weight:900;letter-spacing:.18em;color:#B8501C;font-size:1.4rem}
-  p{color:#bbb;font-size:.9rem;line-height:1.7;margin:.9rem 0 0}
-  a{color:#B8501C}
+  html,body{height:100%;margin:0;background:#0A100C;color:#F4EDDF}
+  body{display:grid;place-items:center;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",sans-serif;text-align:center;padding:24px}
+  .m{font-weight:900;letter-spacing:.22em;color:#B8501C;font-size:1.1rem}
+  p{color:#9C9283;font-size:.85rem;line-height:1.7;margin:.75rem 0 0}
+  a{color:#F4EDDF}
 </style>
-<link rel="stylesheet" href="../assets/seminarium.css?v=20261220d">
-</head>
-<body class="p-staff">
-<script src="../assets/i18n.js?v=2"></script>
-  <div>
-    <div class="m">PRIMALMORPH</div>
-    <p>The crew portal has moved.<br>Redirecting.</p>
-    <p><a id="go" href="https://conellion.github.io/primalmorph/crew/">Crew portal →</a></p>
-  </div>
 <script>
 (function () {
-  var q = (window.location.search || "") + (window.location.hash || "");
-  var target = "https://conellion.github.io/primalmorph/crew/" + q;
-  var a = document.getElementById("go");
-  if (a) a.href = target;
-  window.location.replace(target);
+  var rest = location.pathname.replace(/^\/primalmorph/, '') || '/';
+  window.location.replace('https://primalmorph.github.io' + rest + location.search + location.hash);
+})();
+</script>
+</head>
+<body>
+<div>
+  <div class="m">PRIMALMORPH</div>
+  <p>Moved to<br><a id="go" href="https://primalmorph.github.io/staff/">primalmorph.github.io/staff/</a></p>
+</div>
+<script>
+(function () {
+  var rest = location.pathname.replace(/^\/primalmorph/, '') || '/';
+  var a = document.getElementById('go');
+  if (a) a.href = 'https://primalmorph.github.io' + rest + location.search + location.hash;
 })();
 </script>
 </body>
