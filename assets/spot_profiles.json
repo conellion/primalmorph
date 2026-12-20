@@ -29,6 +29,27 @@
    "paleline_label": "페일라인(확정)",
    "analyzed_at": "2026-12-18",
    "reliable": true,
+   "value_estimate": {
+    "quick_sale": [
+     1800000,
+     2500000
+    ],
+    "consumer": [
+     3000000,
+     4500000
+    ],
+    "high_end": [
+     5000000,
+     7000000
+    ],
+    "high_end_eligible": true,
+    "high_end_label": "조건부 하이엔드",
+    "current_price": null,
+    "price_judgment": "미책정 (NFS)",
+    "basis": "페일라인 확정 성체 암컷(부 백숙 순혈페일) · 5mm↑ 21개·빅스팟 5.0·커런트 17.9 · 단 총 66개·피복률 8.2%로 밀도 낮음.",
+    "updated_at": "2026-12-20",
+    "currency": "KRW"
+   },
    "size_class": "adult",
    "potential_score": null,
    "aliases": [
@@ -77,6 +98,24 @@
    "paleline_label": "",
    "analyzed_at": "2026-12-18",
    "reliable": true,
+   "value_estimate": {
+    "quick_sale": [
+     100000,
+     150000
+    ],
+    "consumer": [
+     180000,
+     300000
+    ],
+    "high_end": null,
+    "high_end_eligible": false,
+    "high_end_label": "",
+    "current_price": null,
+    "price_judgment": "미책정 (경매 낙찰)",
+    "basis": "페일라인 달마시안 해치링 암컷(잉키드 백경×율화·달주방 경매 낙찰) · 커런트 5.1·포텐셜 7.1·6g → 성장 잠재 반영.",
+    "updated_at": "2026-12-20",
+    "currency": "KRW"
+   },
    "size_class": "hatchling",
    "potential_score": 7.1,
    "aliases": [
@@ -125,6 +164,24 @@
    "paleline_label": "페일라인 가능",
    "analyzed_at": "2026-12-18",
    "reliable": true,
+   "value_estimate": {
+    "quick_sale": [
+     150000,
+     220000
+    ],
+    "consumer": [
+     250000,
+     380000
+    ],
+    "high_end": null,
+    "high_end_eligible": false,
+    "high_end_label": "",
+    "current_price": 350000,
+    "price_judgment": "소비자가 상단 적정 (현 책정 35만)",
+    "basis": "페일라인 가능 성체 수컷(부 백숙 순혈페일) · 유지율 96.2%(선명도 5.0)·3mm↑ 13개(5mm↑ 1개)·커런트 11.8.",
+    "updated_at": "2026-12-20",
+    "currency": "KRW"
+   },
    "size_class": "adult",
    "potential_score": null,
    "aliases": [
@@ -174,6 +231,24 @@
    "paleline_label": "",
    "analyzed_at": "2026-12-18",
    "reliable": true,
+   "value_estimate": {
+    "quick_sale": [
+     250000,
+     400000
+    ],
+    "consumer": [
+     500000,
+     800000
+    ],
+    "high_end": null,
+    "high_end_eligible": false,
+    "high_end_label": "",
+    "current_price": null,
+    "price_judgment": "미책정 (NFS)",
+    "basis": "BOBA Lilly Cream/Cappuccino 유체 수컷·부 슈페너(HigherExotics)·모 ZenGex 보바 1호 국내 최초 수입 릴리화이트 · 달마시안 스팟 점수(1.6) 적용 모프 아님 — 혈통·모프 가치 중심.",
+    "updated_at": "2026-12-20",
+    "currency": "KRW"
+   },
    "size_class": "juvenile",
    "potential_score": 4.3,
    "aliases": [
@@ -221,6 +296,24 @@
    "paleline_label": "논페일(표기 없음)",
    "analyzed_at": "2026-12-18",
    "reliable": true,
+   "value_estimate": {
+    "quick_sale": [
+     220000,
+     280000
+    ],
+    "consumer": [
+     350000,
+     500000
+    ],
+    "high_end": null,
+    "high_end_eligible": false,
+    "high_end_label": "",
+    "current_price": 450000,
+    "price_judgment": "소비자가 상단 적정 (현 책정 45만)",
+    "basis": "성체 암컷·아토리 삼백×현미(논페일) · 커런트 12.5·3mm↑ 13개(5mm↑ 2개)·총 112개·유지율 83.0%·밸런스 4.0.",
+    "updated_at": "2026-12-20",
+    "currency": "KRW"
+   },
    "size_class": "adult",
    "potential_score": null,
    "aliases": [
@@ -270,6 +363,27 @@
    "paleline_label": "미확인",
    "analyzed_at": "2026-12-18",
    "reliable": true,
+   "value_estimate": {
+    "quick_sale": [
+     2800000,
+     3800000
+    ],
+    "consumer": [
+     4500000,
+     6500000
+    ],
+    "high_end": [
+     7000000,
+     10000000
+    ],
+    "high_end_eligible": true,
+    "high_end_label": "조건부 하이엔드",
+    "current_price": 7000000,
+    "price_judgment": "하이엔드호가 하단 (현 책정 700만)",
+    "basis": "커런트 19.1(2위)·빅스팟 5.0·3mm↑ 71개(공동 1위)·5mm↑ 30개·밸런스 5.0 · Crestie King×Mr. Spotty 수컷(Zeus 조카).",
+    "updated_at": "2026-12-20",
+    "currency": "KRW"
+   },
    "size_class": "adult",
    "potential_score": null,
    "aliases": [
@@ -326,6 +440,27 @@
    "paleline_label": "페일라인 가능성(추정)",
    "analyzed_at": "2026-12-20",
    "reliable": true,
+   "value_estimate": {
+    "quick_sale": [
+     450000,
+     550000
+    ],
+    "consumer": [
+     800000,
+     1000000
+    ],
+    "high_end": [
+     1300000,
+     1800000
+    ],
+    "high_end_eligible": true,
+    "high_end_label": "조건부 하이엔드",
+    "current_price": 1800000,
+    "price_judgment": "하이엔드호가 상단 (호가 · 협의 전제)",
+    "basis": "레드 슈퍼달마시안 성체 암컷 · 커런트 18.9/20(전체 3위) · 칠리스팟 3mm↑ 18개·유효 발색 유지율 100%(전체 1위) · 크레뱅이 라인. 확인 부모 공란·5mm↑ 원 1개 한계로 하이엔드호가 상단은 네고 전제.",
+    "updated_at": "2026-12-20",
+    "currency": "KRW"
+   },
    "size_class": "adult",
    "potential_score": null,
    "aliases": [
@@ -377,6 +512,24 @@
    "paleline_label": "",
    "analyzed_at": "2026-12-18",
    "reliable": true,
+   "value_estimate": {
+    "quick_sale": [
+     120000,
+     200000
+    ],
+    "consumer": [
+     220000,
+     350000
+    ],
+    "high_end": null,
+    "high_end_eligible": false,
+    "high_end_label": "",
+    "current_price": null,
+    "price_judgment": "미책정 (NFS)",
+    "basis": "성체 암컷·잉키드 묵향×다홍 · 컨페티(레드)지만 유효 발색 유지율 21.2%·3mm↑ 4개 전부 오일로 스팟 약함 · 무정란 이력.",
+    "updated_at": "2026-12-20",
+    "currency": "KRW"
+   },
    "size_class": "adult",
    "potential_score": null,
    "aliases": [
@@ -424,6 +577,24 @@
    "paleline_label": "페일라인(확정)",
    "analyzed_at": "2026-12-18",
    "reliable": true,
+   "value_estimate": {
+    "quick_sale": [
+     250000,
+     320000
+    ],
+    "consumer": [
+     400000,
+     550000
+    ],
+    "high_end": null,
+    "high_end_eligible": false,
+    "high_end_label": "",
+    "current_price": 550000,
+    "price_judgment": "소비자가 상단 (현 책정 55만 · 혈통값 포함)",
+    "basis": "페일라인 확정 성체 암컷(모계 순혈페일 우유·달코롬) · 커런트 8.6·3mm↑ 11개(5mm↑ 3개)로 스팟은 적음.",
+    "updated_at": "2026-12-20",
+    "currency": "KRW"
+   },
    "size_class": "adult",
    "potential_score": null,
    "aliases": [
@@ -473,6 +644,27 @@
    "paleline_label": "미확인",
    "analyzed_at": "2026-12-18",
    "reliable": true,
+   "value_estimate": {
+    "quick_sale": [
+     2500000,
+     3200000
+    ],
+    "consumer": [
+     3800000,
+     5000000
+    ],
+    "high_end": [
+     5500000,
+     8000000
+    ],
+    "high_end_eligible": true,
+    "high_end_label": "조건부 하이엔드",
+    "current_price": 5500000,
+    "price_judgment": "하이엔드호가 하단 (현 책정 550만)",
+    "basis": "커런트 19.3 전체 1위 · Crestie King×Mr. Spotty 라인 성체 암컷 · 3mm↑ 27개·5mm↑ 7개·유지율 89.7% · 다만 페일 아님·빅스팟 수는 중위.",
+    "updated_at": "2026-12-20",
+    "currency": "KRW"
+   },
    "size_class": "adult",
    "potential_score": null,
    "aliases": [
@@ -522,6 +714,24 @@
    "paleline_label": "",
    "analyzed_at": "2026-12-18",
    "reliable": true,
+   "value_estimate": {
+    "quick_sale": [
+     350000,
+     480000
+    ],
+    "consumer": [
+     600000,
+     900000
+    ],
+    "high_end": null,
+    "high_end_eligible": false,
+    "high_end_label": "",
+    "current_price": null,
+    "price_judgment": "미책정 (NFS)",
+    "basis": "성체 암컷·잉키드 묵향(Mr. Spotty×Xia) 라인 · 커런트 13.8·3mm↑ 23개(5mm↑ 7개)·유지율 54.3%(오일 3mm↑ 7개).",
+    "updated_at": "2026-12-20",
+    "currency": "KRW"
+   },
    "size_class": "adult",
    "potential_score": null,
    "aliases": [
@@ -571,6 +781,24 @@
    "paleline_label": "페일라인(확정)",
    "analyzed_at": "2026-12-18",
    "reliable": true,
+   "value_estimate": {
+    "quick_sale": [
+     600000,
+     850000
+    ],
+    "consumer": [
+     1000000,
+     1500000
+    ],
+    "high_end": null,
+    "high_end_eligible": false,
+    "high_end_label": "",
+    "current_price": 1500000,
+    "price_judgment": "소비자가 상단 (현 책정 150만)",
+    "basis": "페일라인 확정 성체 수컷(부 티리엘 순혈페일) · 유지율 94.6%(선명도 5.0)·3mm↑ 22개(5mm↑ 2개)·커런트 15.3.",
+    "updated_at": "2026-12-20",
+    "currency": "KRW"
+   },
    "size_class": "adult",
    "potential_score": null,
    "aliases": [
@@ -622,6 +850,24 @@
    "paleline_label": "",
    "analyzed_at": "2026-12-18",
    "reliable": true,
+   "value_estimate": {
+    "quick_sale": [
+     150000,
+     220000
+    ],
+    "consumer": [
+     250000,
+     400000
+    ],
+    "high_end": null,
+    "high_end_eligible": false,
+    "high_end_label": "",
+    "current_price": null,
+    "price_judgment": "미책정 (NFS)",
+    "basis": "유체 암컷(2026-04생)·뽀삐(스팟온)×아미(달코롬) · 커런트 6.7·포텐셜 7.2·3mm↑ 3개(5mm↑ 1개) → 성장 여력 반영.",
+    "updated_at": "2026-12-20",
+    "currency": "KRW"
+   },
    "size_class": "juvenile",
    "potential_score": 7.2,
    "aliases": [
@@ -670,6 +916,24 @@
    "paleline_label": "",
    "analyzed_at": "2026-12-18",
    "reliable": true,
+   "value_estimate": {
+    "quick_sale": [
+     450000,
+     600000
+    ],
+    "consumer": [
+     700000,
+     1000000
+    ],
+    "high_end": null,
+    "high_end_eligible": false,
+    "high_end_label": "",
+    "current_price": null,
+    "price_judgment": "미책정 (NFS)",
+    "basis": "아성체·AxSpot 쟝×Spot On Geckos 한나 · 커런트 12.8·포텐셜 12.2·총 206개(오렌지 베이스 칠리 88 포함)·밀도 5.0.",
+    "updated_at": "2026-12-20",
+    "currency": "KRW"
+   },
    "size_class": "subadult",
    "potential_score": 12.2,
    "aliases": [
@@ -718,6 +982,24 @@
    "paleline_label": "",
    "analyzed_at": "2026-12-18",
    "reliable": true,
+   "value_estimate": {
+    "quick_sale": [
+     600000,
+     800000
+    ],
+    "consumer": [
+     1000000,
+     1400000
+    ],
+    "high_end": null,
+    "high_end_eligible": false,
+    "high_end_label": "",
+    "current_price": 1200000,
+    "price_judgment": "소비자가 적정 (현 책정 120만)",
+    "basis": "커런트 18.4(7위)·3mm↑ 52개·5mm↑ 25개(4위)·머리 굵은 스팟 집중 · 유효 발색 유지율 68.7%(오일 3mm↑ 14개).",
+    "updated_at": "2026-12-20",
+    "currency": "KRW"
+   },
    "size_class": "adult",
    "potential_score": null,
    "aliases": [
@@ -768,6 +1050,24 @@
    "paleline_label": "",
    "analyzed_at": "2026-12-18",
    "reliable": false,
+   "value_estimate": {
+    "quick_sale": [
+     80000,
+     120000
+    ],
+    "consumer": [
+     150000,
+     250000
+    ],
+    "high_end": null,
+    "high_end_eligible": false,
+    "high_end_label": "",
+    "current_price": 5000000,
+    "price_judgment": "테스트 등록값 (시세 아님 · 추후 삭제 예정)",
+    "basis": "트라이 모프 테스트 개체(수컷 성체 35g) — 달마시안 스팟 평가 대상 아님(참고용). 피들 트라이 11월 실거래 중앙 20만 기준.",
+    "updated_at": "2026-12-20",
+    "currency": "KRW"
+   },
    "size_class": "adult",
    "potential_score": null,
    "aliases": [
