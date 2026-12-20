@@ -42,6 +42,25 @@
   };
   function view(v) { return VIEW[v] || v; }
 
+  /* ---------------- 케어노트 (Care Note) ----------------
+     5개 항목: 피딩일정 · 피딩방법 · 주먹이 · 사료명 · 영양제
+     GAS(My.gs) 스키마를 건드리지 않고 notes 컬럼에 구조화 블록으로 저장한다.
+     예) 입양일 2026-12-01 · 부 Zeus · 모 Cuma · 케어노트 ▸ 피딩일정: 주 2~3회 ｜ 피딩방법: 자율급여 ｜ ... */
+  var CARE_FIELDS = [
+    { key: 'schedule', label: 'Feeding Schedule', ph: '2–3× a week', ko: '피딩일정',
+      presets: ['2–3× a week', 'Every other day', '3–4× a week', 'Once a week'] },
+    { key: 'method', label: 'Feeding Method', ph: 'Free-feed · Tweezers', ko: '피딩방법',
+      presets: ['Free-feed', 'Tweezers', 'Hand-feeding', 'Free-feed · Tweezers'] },
+    { key: 'staple', label: 'Staple Diet', ph: 'Superfood · Crickets', ko: '주먹이',
+      presets: ['Superfood', 'Crickets', 'Superfood · Crickets', 'Mealworms', 'Dubia'] },
+    { key: 'diet', label: 'Diet / Brand', ph: 'Pangea Insect · Repashy', ko: '사료명',
+      presets: ['Pangea Insect', 'Repashy', 'Superfood', 'Pangea Fig & Insects'] },
+    { key: 'supp', label: 'Supplements', ph: 'Calcium + D3 once a week', ko: '영양제',
+      presets: ['Calcium + D3 weekly', 'Calcium + D3 twice a week', 'Repashy Calcium Plus', 'Not needed'] }
+  ];
+  var CARE_MARK = '케어노트 ▸ ';
+  var CARE_SEP = ' ｜ ';
+
   var LAY_FROM = 21, LAY_TO = 45;         /* 메이팅 → 산란 예정창 */
   var HATCH_DUE = 60, HATCH_MIN = 55, HATCH_MAX = 75, HATCH_WARN = 70;
 
@@ -413,8 +432,93 @@
     return '•';
   }
 
+  /* ---------------- 케어노트 직렬화/파싱 ---------------- */
+  function emptyCare() {
+    var o = {};
+    CARE_FIELDS.forEach(function (f) { o[f.key] = ''; });
+    return o;
+  }
+  function parseCare(notes) {
+    var out = emptyCare();
+    var s = String(notes || '');
+    var i = s.indexOf(CARE_MARK);
+    if (i < 0) return out;
+    var body = s.slice(i + CARE_MARK.length);
+    body.split('｜').forEach(function (part) {
+      part = part.replace(/^\s+|\s+$/g, '');
+      var m = part.match(/^([^:：]+)[:：]\s*([\s\S]*)$/);
+      if (!m) return;
+      var name = m[1].replace(/\s+/g, '');
+      for (var k = 0; k < CARE_FIELDS.length; k++) {
+        if (CARE_FIELDS[k].ko === name) out[CARE_FIELDS[k].key] = m[2].trim();
+      }
+    });
+    return out;
+  }
+  function careEmpty(c) {
+    if (!c) return true;
+    for (var i = 0; i < CARE_FIELDS.length; i++) if (c[CARE_FIELDS[i].key]) return false;
+    return true;
+  }
+  function careBlock(c) {
+    if (careEmpty(c)) return '';
+    var parts = [];
+    CARE_FIELDS.forEach(function (f) {
+      var v = String(c[f.key] || '').replace(/[\r\n]+/g, ' ').replace(/[｜|]/g, '/').trim().slice(0, 48);
+      if (v) parts.push(f.ko + ': ' + v);
+    });
+    return parts.length ? CARE_MARK + parts.join(CARE_SEP) : '';
+  }
+  /* notes 에서 케어노트 블록을 떼어 낸다 — 입양일·부모·메모 파싱 전에 사용 */
+  function stripCare(notes) {
+    var s = String(notes || '');
+    var i = s.indexOf(CARE_MARK);
+    if (i < 0) return s;
+    return s.slice(0, i).replace(/\s*·\s*$/, '').trim();
+  }
+
+  /* ---------------- 프라이멀모프 브리더 케어노트 (assets/care_notes.json) ---------------- */
+  var CARE_BY_CODE = {};
+  var CARE_PROMISE = null;
+  function careOfEntry(e) {
+    var o = emptyCare();
+    if (!e) return o;
+    CARE_FIELDS.forEach(function (f) { o[f.key] = String(e[f.key] || '').trim(); });
+    return o;
+  }
+  function loadCareNotes() {
+    if (CARE_PROMISE) return CARE_PROMISE;
+    CARE_PROMISE = fetch('../assets/care_notes.json?v=20261220a')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        var codes = (j && j.codes) || {};
+        CARE_BY_CODE = {};
+        Object.keys(codes).forEach(function (id) {
+          var e = codes[id] || {};
+          var c = careOfEntry(e);
+          var keys = [id].concat(e.aliases || []);
+          keys.forEach(function (a) {
+            var k = String(a || '').trim().toUpperCase();
+            if (k) CARE_BY_CODE[k] = c;
+          });
+        });
+        return CARE_BY_CODE;
+      }).catch(function () { CARE_BY_CODE = {}; return CARE_BY_CODE; });
+    return CARE_PROMISE;
+  }
+  function careNoteFor(code) {
+    var k = String(code || '').trim().toUpperCase();
+    if (!k) return null;
+    if (CARE_BY_CODE[k]) return CARE_BY_CODE[k];
+    if (PM_ALIAS[k]) {
+      var a = CARE_BY_CODE[String(PM_ALIAS[k]).toUpperCase()];
+      if (a) return a;
+    }
+    return null;
+  }
+
   function parentsOf(g) {
-    var m = String(g.notes || '').match(/부\s*([^·]+?)\s*·\s*모\s*(.+)$/);
+    var m = stripCare(g.notes).match(/부\s*([^·]+?)\s*·\s*모\s*(.+)$/);
     if (m) return { sire: m[1].trim(), dam: m[2].trim() };
     return { sire: '', dam: '' };
   }
@@ -457,10 +561,32 @@
         '<p class="tiny" style="margin-top:6px">' + (g.share_with_crew
           ? 'The crew can see this specimen and its records.'
           : 'Private. The crew cannot see this specimen.') + '</p>' +
-      '</div>';
+      '</div>' +
+      careCardHtml(g);
 
     renderRecForm();
     renderTimeline();
+  }
+
+  /* ---------------- 케어노트 카드 ---------------- */
+  function careRowsHtml(c, onlyFilled) {
+    return CARE_FIELDS.map(function (f) {
+      var v = c[f.key] || '';
+      if (onlyFilled && !v) return '';
+      return '<div class="care-row' + (v ? '' : ' is-empty') + '">' +
+        '<span class="ck"><b>' + f.ko + '</b><small>' + f.label + '</small></span>' +
+        '<span class="cv">' + (v ? esc(v) : '—') + '</span></div>';
+    }).join('');
+  }
+  function careCardHtml(g) {
+    var c = parseCare(g.notes);
+    var has = !careEmpty(c);
+    return '<div class="sec care-card" id="careCard">' +
+      '<div class="sec-h"><h2><span class="idx" translate="no">CARE</span><span translate="no">케어노트 · CARE NOTE</span></h2>' +
+        '<button type="button" class="care-edit" data-act="edit">✏️ Edit</button></div>' +
+      '<div class="care-rows">' + careRowsHtml(c) + '</div>' +
+      (has ? '' : '<p class="tiny" style="margin-top:8px">No care note yet. Tap Edit to add feeding schedule, method, staple diet, brand and supplements.</p>') +
+    '</div>';
   }
 
   function renderTimeline() {
@@ -622,7 +748,29 @@
     return out;
   }
 
+  function renderHusbandryCare() {
+    var box = $('hwCare');
+    if (!box) return;
+    var list = S.geckos.filter(function (g) { return !careEmpty(parseCare(g.notes)); });
+    var hint = $('hwCareHint');
+    if (hint) hint.textContent = list.length ? list.length + ' / ' + S.geckos.length : '';
+    if (!list.length) {
+      box.innerHTML = '<p class="empty">No care notes yet.<br>Open a specimen and tap Edit to add a care note.</p>';
+      return;
+    }
+    box.innerHTML = list.map(function (g) {
+      var c = parseCare(g.notes);
+      return '<div class="hcare-card" data-hcare-open="' + esc(g.gecko_id) + '">' +
+        '<div class="hcare-top"><b>' + esc(g.name || 'Unnamed') + '</b>' +
+          '<span>' + esc([g.morph, sexText(g.sex)].filter(Boolean).join(' · ')) + '</span>' +
+          '<span class="hcare-go">→</span></div>' +
+        '<div class="care-rows">' + careRowsHtml(c, true) + '</div>' +
+      '</div>';
+    }).join('');
+  }
+
   function renderHusbandry() {
+    renderHusbandryCare();
     var list = S.geckos.map(breeding).filter(function (b) { return b.state; });
     $('hwHint').textContent = list.length ? list.length + ' active' : '';
     if (!list.length) {
@@ -764,11 +912,21 @@
     return m ? m[1] : '';
   }
   function noteBody(g) {
-    return String((g && g.notes) || '').replace(/입양일\s*\d{4}-\d{2}-\d{2}\s*(?:·\s*)?/, '').trim();
+    return stripCare(g && g.notes).replace(/입양일\s*\d{4}-\d{2}-\d{2}\s*(?:·\s*)?/, '').trim();
   }
-  function composeNotes(adopt, text) {
+  function composeNotes(adopt, text, care) {
     var t = String(text || '').trim();
-    return [adopt ? '입양일 ' + adopt : '', t].filter(Boolean).join(' · ');
+    var adoptPart = adopt ? '입양일 ' + adopt : '';
+    var block = careBlock(care);
+    if (!block) return [adoptPart, t].filter(Boolean).join(' · ').slice(0, 500);
+    var base = [adoptPart, t].filter(Boolean).join(' · ');
+    var room = 500 - block.length - 3;          /* GAS My.gs notes 500자 한도 */
+    if (room < 0) return block.slice(0, 500);
+    if (base.length > room) {
+      if (adoptPart && room >= adoptPart.length + 4) base = adoptPart + ' · ' + t.slice(0, room - adoptPart.length - 3).trim();
+      else base = base.slice(0, room).trim();
+    }
+    return [base, block].filter(Boolean).join(' · ');
   }
   function isoDate(v) {
     var m = String(v || '').match(/^(\d{4})[.\-\/](\d{1,2})[.\-\/](\d{1,2})/);
@@ -823,7 +981,7 @@
         throw e;
       });
     }
-    return next();
+    return loadCareNotes().then(next);
   }
 
   function askSignIn(text) {
@@ -893,6 +1051,13 @@
         return g.linked_primalmorph_id && String(g.linked_primalmorph_id).toUpperCase() === codeKey;
       });
       var sub = [d.morph, sexText(d.sex), d.borned ? 'Hatched ' + d.borned : ''].filter(Boolean).join(' · ') || '—';
+      var cn = careNoteFor(d.code);
+      d._care = cn;
+      var cnHtml = (cn && !careEmpty(cn))
+        ? '<div class="lk-care"><div class="lk-care-h" translate="no">케어노트 · CARE NOTE</div>' +
+            '<div class="care-rows">' + careRowsHtml(cn) + '</div>' +
+            '<p class="tiny" style="margin-top:6px">Breeder care note will be added as the default.</p></div>'
+        : '';
       var html = '<div class="lk-card">' +
         '<div class="lk-hero">' +
           '<div class="ph">' + (d.photo ? '<img src="' + esc(d.photo) + '" alt="" loading="lazy">' : '🦎') + '</div>' +
@@ -911,6 +1076,7 @@
           '<dt>Dam</dt><dd>' + esc(d.dam || '—') + '</dd>' +
           (d.origins ? '<dt>Origin</dt><dd>' + esc(d.origins) + '</dd>' : '') +
         '</dl>' +
+        cnHtml +
         '<p class="tiny" style="margin-top:8px">Loaded from the Primalmorph specimen list. You can edit it later.</p>' +
         (already
           ? '<p class="msg err">Already in your collection.</p>'
@@ -932,14 +1098,27 @@
       var btn = $('lnkAdd');
       btn.disabled = true;
       msg('lnkMsg2', 'Adding…');
-      api('my_link_gecko', { code: d.code }).then(function (res) {
-        S.geckos.push(res.gecko);
+      loadCareNotes().then(function () {
+        return api('my_link_gecko', { code: d.code });
+      }).then(function (res) {
+        var g = res.gecko;
+        var cn = d._care || careNoteFor(d.code);
+        /* 브리더 케어노트가 있으면 기본값으로 함께 채워 둔다 */
+        if (cn && !careEmpty(cn) && careEmpty(parseCare(g.notes))) {
+          var nextNotes = [String(g.notes || '').trim(), careBlock(cn)].filter(Boolean).join(' · ').slice(0, 500);
+          return api('my_update_gecko', { gecko_id: g.gecko_id, notes: nextNotes })
+            .then(function (u) { return (u && u.gecko) ? u.gecko : g; })
+            .catch(function () { return g; });
+        }
+        return g;
+      }).then(function (g) {
+        S.geckos.push(g);
         S.pendingReg = null;
         closeSheet();
         S.geckoId = '';
         renderAll();
         switchTab('geckos');
-        toast((res.gecko && res.gecko.name ? res.gecko.name : d.code) + ' added');
+        toast((g && g.name ? g.name : d.code) + ' added');
       }).catch(function (e) { msg('lnkMsg2', e.message, 'err'); })
         .then(function () { if ($('lnkAdd')) $('lnkAdd').disabled = false; });
     }
@@ -986,6 +1165,54 @@
     });
   }
 
+  /* ---------------- 케어노트 입력 폼 ---------------- */
+  function careInputs(c) {
+    c = c || {};
+    var h = '<div class="care-form">' +
+      '<div class="care-form-h"><span class="cf-k" translate="no">CARE NOTE</span>' +
+        '<span class="cf-s" translate="no">케어노트 · 피딩일정 · 피딩방법 · 주먹이 · 사료명 · 영양제</span></div>';
+    CARE_FIELDS.forEach(function (f) {
+      var v = c[f.key] || '';
+      h += '<div class="field care-field">' +
+        '<label for="gCare_' + f.key + '">' + esc(f.label) + ' <span class="opt">Optional</span></label>' +
+        '<input class="inp" id="gCare_' + f.key + '" maxlength="48" placeholder="' + esc(f.ph) + '" value="' + esc(v) + '" data-care="' + f.key + '">' +
+        '<div class="care-presets">' + f.presets.map(function (p) {
+          return '<button type="button" class="chip chip--sm care-preset" data-care-key="' + f.key + '" data-val="' + esc(p) + '">' + esc(p) + '</button>';
+        }).join('') + '</div>' +
+      '</div>';
+    });
+    return h + '</div>';
+  }
+  function syncCarePresets() {
+    Array.prototype.forEach.call(document.querySelectorAll('.care-preset'), function (b) {
+      var inp = $('gCare_' + b.getAttribute('data-care-key'));
+      b.classList.toggle('on', !!inp && inp.value.trim() === b.textContent.trim());
+    });
+  }
+  function bindCarePresets() {
+    CARE_FIELDS.forEach(function (f) {
+      var el = $('gCare_' + f.key);
+      if (el) el.oninput = syncCarePresets;
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.care-preset'), function (b) {
+      b.onclick = function () {
+        var inp = $('gCare_' + b.getAttribute('data-care-key'));
+        if (!inp) return;
+        inp.value = b.textContent.trim();
+        syncCarePresets();
+      };
+    });
+    syncCarePresets();
+  }
+  function readCare() {
+    var c = emptyCare();
+    CARE_FIELDS.forEach(function (f) {
+      var el = $('gCare_' + f.key);
+      c[f.key] = el ? el.value.trim() : '';
+    });
+    return c;
+  }
+
   function ownFields(d) {
     d = d || {};
     return '<div class="field"><label for="gName">Name</label><input class="inp" id="gName" maxlength="40" placeholder="백숙" value="' + esc(d.name || '') + '"></div>' +
@@ -997,6 +1224,7 @@
       '</div>' +
       '<div class="field"><label for="gWeight">Weight (g) <span class="opt">Optional</span></label><input class="inp" id="gWeight" inputmode="decimal" placeholder="38.4" value="' + esc(d.weight || '') + '"></div>' +
       photoField() +
+      careInputs(d.care) +
       '<div class="field"><label for="gNotes">Note <span class="opt">Optional</span></label><textarea class="inp" id="gNotes" maxlength="500" placeholder="Born at home · from a breeder">' + esc(d.notes || '') + '</textarea></div>';
   }
 
@@ -1019,18 +1247,20 @@
           });
         };
         bindSexChips();
+        bindCarePresets();
         $('gSave').onclick = function () {
           var name = $('gName').value.trim();
           if (!name) { msg('gMsg', 'Enter a name.', 'err'); return; }
           if (S.demo) { toast('Preview only'); return; }
           var sexEl = document.querySelector('#gSex .chip.on');
           var adopt = $('gAdopt').value, note = $('gNotes').value.trim();
+          var care = readCare();
           if (!S.token) {
             S.pendingReg = { kind: 'own', draft: {
               name: name, morph: $('gMorph').value.trim(),
               sex: sexEl ? sexEl.getAttribute('data-sex') : '',
               weight: $('gWeight').value.trim(), hatch: $('gHatch').value,
-              adopt: adopt, notes: note, photo: photo || ''
+              adopt: adopt, notes: note, care: care, photo: photo || ''
             } };
             closeSheet();
             askSignIn('Sign in with Google to save to your collection.');
@@ -1042,7 +1272,7 @@
             name: name, morph: $('gMorph').value.trim(),
             sex: sexEl ? sexEl.getAttribute('data-sex') : '',
             weight_g: $('gWeight').value.trim(), hatch_date: $('gHatch').value,
-            notes: composeNotes(adopt, note), photoData: photo || ''
+            notes: composeNotes(adopt, note, care), photoData: photo || ''
           }).then(function (res) {
             S.geckos.push(res.gecko);
             S.pendingReg = null;
@@ -1059,7 +1289,7 @@
 
   function editGeckoSheet(g) {
     openSheet('Edit specimen',
-      ownFields({ name: g.name, morph: g.morph, sex: g.sex, weight: g.weight_g, hatch: g.hatch_date, adopt: adoptedOf(g), notes: noteBody(g) }) +
+      ownFields({ name: g.name, morph: g.morph, sex: g.sex, weight: g.weight_g, hatch: g.hatch_date, adopt: adoptedOf(g), notes: noteBody(g), care: parseCare(g.notes) }) +
       '<button type="button" class="btn btn--primary" id="gSave" style="width:100%;margin-top:12px">Save</button>' +
       '<p class="msg" id="gMsg"></p>',
       function () {
@@ -1071,6 +1301,7 @@
           });
         };
         bindSexChips();
+        bindCarePresets();
         $('gSave').onclick = function () {
           if (S.demo) { toast('Preview only'); return; }
           var sexEl = document.querySelector('#gSex .chip.on');
@@ -1080,7 +1311,7 @@
             gecko_id: g.gecko_id, name: $('gName').value.trim(),
             morph: $('gMorph').value.trim(), sex: sexEl ? sexEl.getAttribute('data-sex') : '',
             weight_g: $('gWeight').value.trim(), hatch_date: $('gHatch').value,
-            notes: composeNotes($('gAdopt').value, $('gNotes').value.trim()),
+            notes: composeNotes($('gAdopt').value, $('gNotes').value.trim(), readCare()),
             photoData: photo || ''
           }).then(function (d) {
             for (var i = 0; i < S.geckos.length; i++) if (S.geckos[i].gecko_id === d.gecko.gecko_id) S.geckos[i] = d.gecko;
@@ -1095,10 +1326,10 @@
   function demoData() {
     var g1 = { gecko_id: 'demo-linked', linked_primalmorph_id: 'ALW24-0002', linked: true, share_with_crew: true,
       name: 'ALW24-0002', morph: 'Lilly White Axanthic', sex: 'female', weight_g: '52.1', hatch_date: '2024-05-01',
-      photo_url: '../assets/specimen-demo.jpg', notes: '부 Zeus · 모 Cuma', created_at: '', updated_at: '' };
+      photo_url: '../assets/specimen-demo.jpg', notes: '부 Zeus · 모 Cuma · 케어노트 ▸ 피딩일정: 주 2~3회 ｜ 피딩방법: 자율급여 · 핀셋 ｜ 주먹이: 슈퍼푸드 · 귀뚜라미 ｜ 사료명: 판게아 인섹트 ｜ 영양제: 칼슘+D3 주 1회', created_at: '', updated_at: '' };
     var g2 = { gecko_id: 'demo-own-1', linked_primalmorph_id: '', linked: false, share_with_crew: false,
       name: 'Baeksuk', morph: 'Super Dalmatian', sex: 'female', weight_g: '41.2', hatch_date: '2026-09-08',
-      photo_url: '', notes: 'Born at home', created_at: '', updated_at: '' };
+      photo_url: '', notes: '입양일 2026-11-02 · Born at home · 케어노트 ▸ 피딩일정: 주 2~3회 ｜ 피딩방법: 핀셋 ｜ 주먹이: 슈퍼푸드 ｜ 사료명: 레파시 ｜ 영양제: 칼슘+D3 주 1회', created_at: '', updated_at: '' };
     var g3 = { gecko_id: 'demo-own-2', linked_primalmorph_id: '', linked: false, share_with_crew: true,
       name: 'Sambaeksi', morph: 'Axanthic', sex: 'male', weight_g: '47.8', hatch_date: '2025-06-20',
       photo_url: '', notes: '', created_at: '', updated_at: '' };
@@ -1166,6 +1397,9 @@
       var open = e.target.closest ? e.target.closest('[data-open]') : null;
       if (open) { openGecko(open.getAttribute('data-open')); return; }
 
+      var hc = e.target.closest ? e.target.closest('[data-hcare-open]') : null;
+      if (hc) { openGecko(hc.getAttribute('data-hcare-open')); return; }
+
       var rt = e.target.closest ? e.target.closest('[data-rectype]') : null;
       if (rt) { S.recType = rt.getAttribute('data-rectype'); renderRecForm(); return; }
 
@@ -1205,6 +1439,7 @@
   /* ---------------- 시작 ---------------- */
   function boot() {
     bind();
+    loadCareNotes();
     S.gateNote = $('gateNote') ? $('gateNote').innerHTML : '';
     if (!API) showCfgBanner(true);
     var auth = loadAuth();
