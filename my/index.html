@@ -16,11 +16,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/my.css?v=20261207c">
+<link rel="stylesheet" href="assets/my.css?v=20261220a">
 <link rel="stylesheet" href="../assets/seminarium.css?v=14">
 </head>
 <body class="p-my" id="top">
-<script src="../assets/i18n.js?v=2"></script>
+<script src="../assets/i18n.js?v=20261220a"></script>
 
 <header class="my-head">
   <div class="wrap">
@@ -72,14 +72,10 @@
         </p>
         <div class="btn-row" style="margin-top:14px">
           <button type="button" class="btn btn--ghost" id="demoBtn">Preview</button>
-          <a class="btn btn--ghost" href="../g/register/">Register a specimen</a>
+          <button type="button" class="btn btn--ghost" id="gateRegisterBtn">Register a specimen</button>
         </div>
       </div>
 
-      <p class="gate-note" style="margin-top:16px">
-        PRIMALMORPH SEMINARIUM ·
-        <a href="tel:01081036240" style="font-weight:800;color:var(--gray-900);border-bottom:1px solid var(--line)">010-8103-6240</a>
-      </p>
     </div>
   </section>
 
@@ -152,8 +148,7 @@
       <div id="tab-geckos">
         <div class="stat-row" id="statRow"></div>
         <div class="btn-row">
-          <button type="button" class="btn btn--primary" id="addLinkBtn">＋ Link Primalmorph specimen</button>
-          <button type="button" class="btn" id="addOwnBtn">＋ New specimen</button>
+          <button type="button" class="btn btn--primary" id="addGeckoBtn">＋ Register specimen</button>
         </div>
         <div class="cards" id="geckoList"></div>
         <div class="empty" id="geckoEmpty" hidden>
@@ -278,6 +273,6 @@
 <script src="config.js?v=20261207b"></script>
 <script src="../crew/qr.js"></script>
 <script src="../g/label.js?v=20261207g"></script>
-<script src="dist/app.min.js?v=20261207f"></script>
+<script src="dist/app.min.js?v=20261220a"></script>
 </body>
 </html>

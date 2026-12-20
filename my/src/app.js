@@ -48,7 +48,7 @@
   var S = {
     token: '', ident: null, owner: null, geckos: [], records: [],
     demo: false, preview: '', status: '', tab: 'geckos', geckoId: '', recType: 'feeding',
-    pick: {}, busy: false, labelFocus: ''
+    pick: {}, busy: false, labelFocus: '', pendingReg: null
   };
 
   /* ---------------- 유틸 ---------------- */
@@ -213,7 +213,7 @@
     S.status = String(d.status || (S.owner && S.owner.status) || 'approved');
     S.geckos = d.geckos || [];
     S.records = d.records || [];
-    if (S.status === 'approved') { showApp(); renderAll(); }
+    if (S.status === 'approved') { showApp(); renderAll(); resumePendingReg(); }
     else if (S.status === 'blocked') showBlocked();
     else showPending();
     return S.status;
@@ -443,8 +443,9 @@
           '<dt>Sex</dt><dd>' + sexText(g.sex) + '</dd>' +
           '<dt>Weight</dt><dd>' + (g.weight_g ? esc(g.weight_g) + ' g' : '—') + '</dd>' +
           '<dt>Hatched</dt><dd>' + (g.hatch_date ? fmtDot(g.hatch_date) + ' (' + Math.max(0, daysBetween(g.hatch_date, todayISO()) || 0) + ' days)' : '—') + '</dd>' +
+          (adoptedOf(g) ? '<dt>Adopted</dt><dd>' + fmtDot(adoptedOf(g)) + '</dd>' : '') +
           (p.sire || p.dam ? '<dt>Parents</dt><dd>Sire ' + esc(p.sire || '—') + ' · Dam ' + esc(p.dam || '—') + '</dd>' : '') +
-          (g.notes && !p.sire ? '<dt>Note</dt><dd>' + esc(g.notes) + '</dd>' : '') +
+          (noteBody(g) && !p.sire ? '<dt>Note</dt><dd>' + esc(noteBody(g)) + '</dd>' : '') +
         '</dl>' +
         '<div class="btn-row" style="margin-top:12px">' +
           '<button type="button" class="btn btn--sm" data-act="label">🏷️ Label</button>' +
@@ -751,28 +752,197 @@
       });
   }
 
-  function optLinkSheet() {
-    openSheet('Link Primalmorph specimen',
-      '<p class="tiny">Enter the <b>specimen code</b> from the QR or label. Morph, sex, hatch date, and parents fill in.</p>' +
-      '<div class="field"><label for="lnkCode">Specimen code</label><input class="inp" id="lnkCode" placeholder="ALW24-0002 / DAL26-011" autocapitalize="characters"></div>' +
-      '<button type="button" class="btn btn--primary" id="lnkGo" style="width:100%;margin-top:12px">Add to collection</button>' +
-      '<p class="msg" id="lnkMsg"></p>',
+  /* ---------------- 개체 등록 (프라이멀모프 분양 / 새 개체) ---------------- */
+  var PM_ALIAS = {
+    'PM-AP': 'AP', 'PM-BAEKYUL': '백율', 'PM-BECK': 'Beck', 'PM-BOPURI': '보푸리', 'PM-DOT': '도트',
+    'PM-FLORIS': 'Floris', 'PM-HONGSAM': '홍삼이', 'PM-JANGHWA': '장화', 'PM-MILK': '밀크', 'PM-MK': 'MK',
+    'PM-NARI': '나리', 'PM-NAZARIEL': '나자리엘', 'PM-PPOMI': '뽀미', 'PM-PRIMO': '프리모', 'PM-Q': 'Q'
+  };
+
+  function adoptedOf(g) {
+    var m = String((g && g.notes) || '').match(/입양일\s*(\d{4}-\d{2}-\d{2})/);
+    return m ? m[1] : '';
+  }
+  function noteBody(g) {
+    return String((g && g.notes) || '').replace(/입양일\s*\d{4}-\d{2}-\d{2}\s*(?:·\s*)?/, '').trim();
+  }
+  function composeNotes(adopt, text) {
+    var t = String(text || '').trim();
+    return [adopt ? '입양일 ' + adopt : '', t].filter(Boolean).join(' · ');
+  }
+  function isoDate(v) {
+    var m = String(v || '').match(/^(\d{4})[.\-\/](\d{1,2})[.\-\/](\d{1,2})/);
+    if (!m) return '';
+    return m[1] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[3]).slice(-2);
+  }
+
+  function registerSheet() {
+    openSheet('Register specimen',
+      '<p class="tiny">Choose how you are adding this specimen to your collection.</p>' +
+      '<div class="reg-choices">' +
+        '<button type="button" class="reg-choice" id="regChoiceLink">' +
+          '<span class="rc-ic">🦎</span>' +
+          '<span class="rc-tx"><span class="rc-k">PRIMALMORPH</span>' +
+            '<b>Adopted from Primalmorph</b>' +
+            '<span class="rc-d">Enter the specimen code from the QR or label. Morph, sex, hatch date, parents and photo load automatically.</span>' +
+          '</span><span class="rc-go">→</span>' +
+        '</button>' +
+        '<button type="button" class="reg-choice" id="regChoiceOwn">' +
+          '<span class="rc-ic">✏️</span>' +
+          '<span class="rc-tx"><span class="rc-k">NEW</span>' +
+            '<b>New specimen (enter manually)</b>' +
+            '<span class="rc-d">A specimen from elsewhere. Enter name, morph, sex, hatch date, adoption date and photo yourself.</span>' +
+          '</span><span class="rc-go">→</span>' +
+        '</button>' +
+      '</div>' +
+      (!S.demo && !S.token ? '<p class="gate-note">Sign in with Google to save to your collection. Your details are kept while you sign in.</p>' : ''),
       function () {
-        $('lnkCode').focus();
-        $('lnkGo').onclick = function () {
-          var code = $('lnkCode').value.trim();
-          if (!code) { msg('lnkMsg', 'Enter a specimen code.', 'err'); return; }
-          this.disabled = true;
-          msg('lnkMsg', 'Checking…');
-          api('my_link_gecko', { code: code }).then(function (d) {
-            S.geckos.push(d.gecko);
-            closeSheet();
-            renderAll();
-            toast(d.gecko.name + ' added');
-          }).catch(function (e) { msg('lnkMsg', e.message, 'err'); })
-            .then(function () { $('lnkGo').disabled = false; });
-        };
+        $('regChoiceLink').onclick = function () { registerLink(); };
+        $('regChoiceOwn').onclick = function () { registerOwn(); };
       });
+  }
+
+  function lookupSpecimen(code) {
+    var raw = String(code || '').trim();
+    var list = [];
+    function add(c) {
+      c = String(c || '').trim();
+      if (c && list.indexOf(c) < 0) list.push(c);
+    }
+    add(raw);
+    var up = raw.replace(/\s+/g, '').toUpperCase();
+    add(up);
+    if (PM_ALIAS[up]) add(PM_ALIAS[up]);
+    var i = 0, last = null;
+    function next() {
+      if (i >= list.length) return Promise.reject(last || new Error('Specimen not found. Check the code.'));
+      var c = list[i++];
+      return api('public_gecko', { id: c }).catch(function (e) {
+        last = e;
+        if (/찾을 수 없|not found/i.test(String((e && e.message) || ''))) return next();
+        throw e;
+      });
+    }
+    return next();
+  }
+
+  function askSignIn(text) {
+    showGate();
+    var gn = $('gateNote');
+    if (gn) {
+      gn.className = 'gate-note';
+      gn.style.color = '';
+      gn.textContent = text || 'Sign in with Google to save to your collection.';
+    }
+    try { $('gbtn').scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+    try {
+      if (window.google && google.accounts && google.accounts.id && google.accounts.id.prompt) google.accounts.id.prompt();
+    } catch (e) {}
+    toast('Sign in with Google');
+  }
+
+  function resumePendingReg() {
+    var p = S.pendingReg;
+    if (!p || S.status !== 'approved') return;
+    S.pendingReg = null;
+    setTimeout(function () {
+      if (p.kind === 'link') registerLink({ code: p.code, lookup: p.lookup });
+      else if (p.kind === 'own') registerOwn(p.draft);
+    }, 80);
+  }
+
+  function registerLink(draft) {
+    var startCode = draft && draft.code ? draft.code : '';
+    openSheet('Register specimen',
+      '<button type="button" class="back" id="regBack">← Choose again</button>' +
+      '<p class="tiny">Enter the specimen code on the label or QR. Example: PM-HONGSAM · 홍삼이 · 7</p>' +
+      '<div class="field"><label for="lnkCode">Specimen code</label><input class="inp" id="lnkCode" value="' + esc(startCode) + '" placeholder="PM-HONGSAM · 홍삼이 · 7" autocapitalize="characters" autocomplete="off"></div>' +
+      '<button type="button" class="btn btn--primary" id="lnkGo" style="width:100%;margin-top:12px">Look up specimen</button>' +
+      '<p class="msg" id="lnkMsg"></p>' +
+      '<div id="lnkPrev"></div>',
+      function () {
+        $('regBack').onclick = registerSheet;
+        $('lnkGo').onclick = doLookup;
+        $('lnkCode').addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') { e.preventDefault(); doLookup(); }
+        });
+        if (draft && draft.lookup) renderLookup(draft.lookup);
+        else { try { $('lnkCode').focus(); } catch (e) {} }
+      });
+
+    function doLookup() {
+      var c = $('lnkCode').value.trim();
+      if (!c) { msg('lnkMsg', 'Enter a specimen code.', 'err'); return; }
+      $('lnkGo').disabled = true;
+      msg('lnkMsg', 'Looking up…');
+      $('lnkPrev').innerHTML = '';
+      lookupSpecimen(c).then(function (d) {
+        msg('lnkMsg', '');
+        renderLookup(d);
+      }).catch(function (e) {
+        var m = String((e && e.message) || '');
+        if (/찾을 수 없|not found/i.test(m)) m = 'Specimen not found. Check the code.';
+        else if (!m || !/[\uac00-\ud7a3]/.test(m)) m = 'Could not reach the server.';
+        msg('lnkMsg', m, 'err');
+      }).then(function () { if ($('lnkGo')) $('lnkGo').disabled = false; });
+    }
+
+    function renderLookup(d) {
+      var codeKey = String(d.code || '').toUpperCase();
+      var already = S.geckos.some(function (g) {
+        return g.linked_primalmorph_id && String(g.linked_primalmorph_id).toUpperCase() === codeKey;
+      });
+      var sub = [d.morph, sexText(d.sex), d.borned ? 'Hatched ' + d.borned : ''].filter(Boolean).join(' · ') || '—';
+      var html = '<div class="lk-card">' +
+        '<div class="lk-hero">' +
+          '<div class="ph">' + (d.photo ? '<img src="' + esc(d.photo) + '" alt="" loading="lazy">' : '🦎') + '</div>' +
+          '<div style="min-width:0">' +
+            '<div class="code">' + esc(d.code || '—') + '</div>' +
+            '<div class="sub">' + esc(sub) + '</div>' +
+            '<div class="bs"><span class="badge badge--link">PRIMALMORPH</span></div>' +
+          '</div>' +
+        '</div>' +
+        '<dl class="kv" style="margin-top:12px">' +
+          '<dt>Morph</dt><dd>' + esc(d.morph || '—') + '</dd>' +
+          (d.color ? '<dt>Color</dt><dd>' + esc(d.color) + '</dd>' : '') +
+          '<dt>Sex</dt><dd>' + sexText(d.sex) + '</dd>' +
+          '<dt>Hatched</dt><dd>' + esc(d.borned || '—') + '</dd>' +
+          '<dt>Sire</dt><dd>' + esc(d.sire || '—') + '</dd>' +
+          '<dt>Dam</dt><dd>' + esc(d.dam || '—') + '</dd>' +
+          (d.origins ? '<dt>Origin</dt><dd>' + esc(d.origins) + '</dd>' : '') +
+        '</dl>' +
+        '<p class="tiny" style="margin-top:8px">Loaded from the Primalmorph specimen list. You can edit it later.</p>' +
+        (already
+          ? '<p class="msg err">Already in your collection.</p>'
+          : '<button type="button" class="btn btn--primary" id="lnkAdd" style="width:100%;margin-top:12px">Add to my collection</button>' +
+            '<p class="msg" id="lnkMsg2"></p>') +
+      '</div>';
+      $('lnkPrev').innerHTML = html;
+      if (!already) $('lnkAdd').onclick = function () { addLinked(d); };
+    }
+
+    function addLinked(d) {
+      if (S.demo) { toast('Preview only'); return; }
+      if (!S.token) {
+        S.pendingReg = { kind: 'link', code: d.code, lookup: d };
+        closeSheet();
+        askSignIn('Sign in with Google to save to your collection.');
+        return;
+      }
+      var btn = $('lnkAdd');
+      btn.disabled = true;
+      msg('lnkMsg2', 'Adding…');
+      api('my_link_gecko', { code: d.code }).then(function (res) {
+        S.geckos.push(res.gecko);
+        S.pendingReg = null;
+        closeSheet();
+        S.geckoId = '';
+        renderAll();
+        switchTab('geckos');
+        toast((res.gecko && res.gecko.name ? res.gecko.name : d.code) + ' added');
+      }).catch(function (e) { msg('lnkMsg2', e.message, 'err'); })
+        .then(function () { if ($('lnkAdd')) $('lnkAdd').disabled = false; });
+    }
   }
 
   function sexChips(cur) {
@@ -807,73 +977,102 @@
     img.src = url;
   }
 
-  function ownGeckoSkin(g) {
-    var isEdit = !!g;
-    return (isEdit ? '' : '<div class="field"><label>Name</label><input class="inp" id="gName" maxlength="40" placeholder="Baeksuk"></div>') +
-      '<div class="field"><label>Morph <span class="opt">Optional</span></label><input class="inp" id="gMorph" maxlength="80" placeholder="Super Dalmatian"></div>' +
-      '<div class="field"><label>Sex</label>' + sexChips() + '</div>' +
-      '<div class="two"><div class="field"><label>Weight (g) <span class="opt">Optional</span></label><input class="inp" id="gWeight" inputmode="decimal" placeholder="38.4"></div>' +
-      '<div class="field"><label>Hatched <span class="opt">Optional</span></label><input class="inp" type="date" id="gHatch"></div></div>' +
-      photoField() +
-      '<div class="field"><label>Note <span class="opt">Optional</span></label><textarea class="inp" id="gNotes" maxlength="500" placeholder="Sire Zeus · Dam Cuma"></textarea></div>';
+  function bindSexChips() {
+    Array.prototype.forEach.call(document.querySelectorAll('#gSex [data-sex]'), function (b) {
+      b.onclick = function () {
+        Array.prototype.forEach.call(document.querySelectorAll('#gSex [data-sex]'), function (x) { x.classList.remove('on'); });
+        b.classList.add('on');
+      };
+    });
   }
 
-  function ownGeckoSheet() {
-    openSheet('New specimen',
-      '<p class="tiny">Register <b>your own</b> specimen. <b>Private</b> by default; share with crew when needed.</p>' +
-      ownGeckoSkin(null) +
-      '<button type="button" class="btn btn--primary" id="gSave" style="width:100%;margin-top:12px">Register</button>' +
+  function ownFields(d) {
+    d = d || {};
+    return '<div class="field"><label for="gName">Name</label><input class="inp" id="gName" maxlength="40" placeholder="백숙" value="' + esc(d.name || '') + '"></div>' +
+      '<div class="field"><label for="gMorph">Species / Morph <span class="opt">Optional</span></label><input class="inp" id="gMorph" maxlength="80" placeholder="Crested gecko · Super Dalmatian" value="' + esc(d.morph || '') + '"></div>' +
+      '<div class="field"><label>Sex</label>' + sexChips(d.sex || '') + '</div>' +
+      '<div class="two">' +
+        '<div class="field"><label for="gHatch">Hatched <span class="opt">Optional</span></label><input class="inp" type="date" id="gHatch" value="' + esc(isoDate(d.hatch || '')) + '"></div>' +
+        '<div class="field"><label for="gAdopt">Adopted <span class="opt">Optional</span></label><input class="inp" type="date" id="gAdopt" value="' + esc(isoDate(d.adopt || '')) + '"></div>' +
+      '</div>' +
+      '<div class="field"><label for="gWeight">Weight (g) <span class="opt">Optional</span></label><input class="inp" id="gWeight" inputmode="decimal" placeholder="38.4" value="' + esc(d.weight || '') + '"></div>' +
+      photoField() +
+      '<div class="field"><label for="gNotes">Note <span class="opt">Optional</span></label><textarea class="inp" id="gNotes" maxlength="500" placeholder="Born at home · from a breeder">' + esc(d.notes || '') + '</textarea></div>';
+  }
+
+  function registerOwn(draft) {
+    var d = draft || {};
+    openSheet('Register specimen',
+      '<button type="button" class="back" id="regBack">← Choose again</button>' +
+      '<p class="tiny">Register your own specimen. Private by default; share with crew when needed.</p>' +
+      ownFields(d) +
+      '<button type="button" class="btn btn--primary" id="gSave" style="width:100%;margin-top:12px">Add to my collection</button>' +
       '<p class="msg" id="gMsg"></p>',
       function () {
-        var photo = '';
-        $('gPhoto').onchange = function () { readPhoto(this, function (d) { photo = d; $('gPhotoPrev').innerHTML = d ? '<img src="' + d + '" style="max-width:120px;border-radius:10px">' : ''; }); };
-        document.querySelectorAll('#gSex [data-sex]').forEach(function (b) {
-          b.onclick = function () {
-            document.querySelectorAll('#gSex [data-sex]').forEach(function (x) { x.classList.remove('on'); });
-            b.classList.add('on');
-          };
-        });
+        $('regBack').onclick = registerSheet;
+        var photo = d.photo || '';
+        if (photo) $('gPhotoPrev').innerHTML = '<img src="' + photo + '" style="max-width:120px;border-radius:10px">';
+        $('gPhoto').onchange = function () {
+          readPhoto(this, function (p) {
+            photo = p;
+            $('gPhotoPrev').innerHTML = p ? '<img src="' + p + '" style="max-width:120px;border-radius:10px">' : '';
+          });
+        };
+        bindSexChips();
         $('gSave').onclick = function () {
           var name = $('gName').value.trim();
           if (!name) { msg('gMsg', 'Enter a name.', 'err'); return; }
+          if (S.demo) { toast('Preview only'); return; }
           var sexEl = document.querySelector('#gSex .chip.on');
+          var adopt = $('gAdopt').value, note = $('gNotes').value.trim();
+          if (!S.token) {
+            S.pendingReg = { kind: 'own', draft: {
+              name: name, morph: $('gMorph').value.trim(),
+              sex: sexEl ? sexEl.getAttribute('data-sex') : '',
+              weight: $('gWeight').value.trim(), hatch: $('gHatch').value,
+              adopt: adopt, notes: note, photo: photo || ''
+            } };
+            closeSheet();
+            askSignIn('Sign in with Google to save to your collection.');
+            return;
+          }
           this.disabled = true;
-          msg('gMsg', 'Registering…');
+          msg('gMsg', 'Adding…');
           api('my_save_gecko', {
             name: name, morph: $('gMorph').value.trim(),
             sex: sexEl ? sexEl.getAttribute('data-sex') : '',
             weight_g: $('gWeight').value.trim(), hatch_date: $('gHatch').value,
-            notes: $('gNotes').value.trim(), photoData: photo || ''
-          }).then(function (d) {
-            S.geckos.push(d.gecko);
-            closeSheet(); renderAll(); toast('Specimen registered');
+            notes: composeNotes(adopt, note), photoData: photo || ''
+          }).then(function (res) {
+            S.geckos.push(res.gecko);
+            S.pendingReg = null;
+            closeSheet();
+            S.geckoId = '';
+            renderAll();
+            switchTab('geckos');
+            toast('Specimen registered');
           }).catch(function (e) { msg('gMsg', e.message, 'err'); })
-            .then(function () { $('gSave').disabled = false; });
+            .then(function () { if ($('gSave')) $('gSave').disabled = false; });
         };
       });
   }
 
   function editGeckoSheet(g) {
     openSheet('Edit specimen',
-      '<div class="field"><label>Name</label><input class="inp" id="gName" maxlength="40" value="' + esc(g.name) + '"></div>' +
-      ownGeckoSkin(g) +
+      ownFields({ name: g.name, morph: g.morph, sex: g.sex, weight: g.weight_g, hatch: g.hatch_date, adopt: adoptedOf(g), notes: noteBody(g) }) +
       '<button type="button" class="btn btn--primary" id="gSave" style="width:100%;margin-top:12px">Save</button>' +
       '<p class="msg" id="gMsg"></p>',
       function () {
-        $('gMorph').value = g.morph || '';
-        $('gWeight').value = g.weight_g || '';
-        $('gHatch').value = g.hatch_date || '';
-        $('gNotes').value = g.notes || '';
         var photo = '';
-        $('gPhoto').onchange = function () { readPhoto(this, function (d) { photo = d; $('gPhotoPrev').innerHTML = d ? '<img src="' + d + '" style="max-width:120px;border-radius:10px">' : ''; }); };
-        document.querySelectorAll('#gSex [data-sex]').forEach(function (b) {
-          if (b.getAttribute('data-sex') === String(g.sex || '')) b.classList.add('on');
-          b.onclick = function () {
-            document.querySelectorAll('#gSex [data-sex]').forEach(function (x) { x.classList.remove('on'); });
-            b.classList.add('on');
-          };
-        });
+        $('gPhoto').onchange = function () {
+          readPhoto(this, function (p) {
+            photo = p;
+            $('gPhotoPrev').innerHTML = p ? '<img src="' + p + '" style="max-width:120px;border-radius:10px">' : '';
+          });
+        };
+        bindSexChips();
         $('gSave').onclick = function () {
+          if (S.demo) { toast('Preview only'); return; }
           var sexEl = document.querySelector('#gSex .chip.on');
           this.disabled = true;
           msg('gMsg', 'Saving…');
@@ -881,7 +1080,8 @@
             gecko_id: g.gecko_id, name: $('gName').value.trim(),
             morph: $('gMorph').value.trim(), sex: sexEl ? sexEl.getAttribute('data-sex') : '',
             weight_g: $('gWeight').value.trim(), hatch_date: $('gHatch').value,
-            notes: $('gNotes').value.trim(), photoData: photo || ''
+            notes: composeNotes($('gAdopt').value, $('gNotes').value.trim()),
+            photoData: photo || ''
           }).then(function (d) {
             for (var i = 0; i < S.geckos.length; i++) if (S.geckos[i].gecko_id === d.gecko.gecko_id) S.geckos[i] = d.gecko;
             closeSheet(); renderAll(); toast('Saved');
@@ -919,6 +1119,7 @@
   function startDemo() {
     var d = demoData();
     S.demo = true;
+    S.pendingReg = null;
     S.status = 'approved';
     S.owner = d.owner; S.geckos = d.geckos; S.records = d.records;
     showApp();
@@ -929,8 +1130,8 @@
   /* ---------------- 이벤트 ---------------- */
   function bind() {
     $('demoBtn').onclick = startDemo;
-    $('addLinkBtn').onclick = optLinkSheet;
-    $('addOwnBtn').onclick = ownGeckoSheet;
+    if ($('addGeckoBtn')) $('addGeckoBtn').onclick = registerSheet;
+    if ($('gateRegisterBtn')) $('gateRegisterBtn').onclick = registerSheet;
     $('backBtn').onclick = function () { S.geckoId = ''; switchTab('geckos'); };
     $('recSave').onclick = saveRecord;
     $('setSave').onclick = saveOwner;
@@ -993,7 +1194,9 @@
   function doLogout() {
     clearAuth();
     S.token = ''; S.owner = null; S.geckos = []; S.records = []; S.demo = false; S.geckoId = '';
-    S.status = ''; S.preview = '';
+    S.status = ''; S.preview = ''; S.pendingReg = null;
+    var gn = $('gateNote');
+    if (gn && S.gateNote) { gn.className = 'gate-note'; gn.innerHTML = S.gateNote; }
     try { if (window.google && google.accounts && google.accounts.id) google.accounts.id.disableAutoSelect(); } catch (e) {}
     showGate();
     toast('Signed out');
@@ -1002,6 +1205,7 @@
   /* ---------------- 시작 ---------------- */
   function boot() {
     bind();
+    S.gateNote = $('gateNote') ? $('gateNote').innerHTML : '';
     if (!API) showCfgBanner(true);
     var auth = loadAuth();
     if (CLIENT) initGoogle();
