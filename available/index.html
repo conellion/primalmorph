@@ -213,6 +213,84 @@
   .av-foot-note{margin-top:18px;text-align:center;font-size:11px;line-height:1.85;color:var(--ivory-4);word-break:keep-all}
   .av-foot-note a{color:var(--ivory-2);border-bottom:1px solid var(--line)}
 
+  /* ---------- breeder's note (card) ---------- */
+  .av-breeder{margin-top:2px;padding:9px 10px 10px;border-radius:6px;
+    border:1px solid rgba(226,168,75,.24);background:linear-gradient(160deg,rgba(226,168,75,.10),rgba(8,13,10,.30));
+    display:flex;flex-direction:column;gap:5px;min-width:0}
+  .av-breeder-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .av-breeder-k{font-family:var(--font-display);font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--amber-gold-2)}
+  .av-breeder-more{font-size:9.5px;font-weight:500;color:var(--ivory-3);white-space:nowrap}
+  .av-breeder-txt{margin:0;font-size:11px;line-height:1.65;color:var(--ivory-2);word-break:keep-all;
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .av-card:hover .av-breeder-more{color:var(--amber-gold-2)}
+  @media (max-width:700px){
+    .av-breeder{padding:8px 9px 9px}
+    .av-breeder-txt{font-size:11px;line-height:1.7}
+  }
+
+  /* ---------- specimen detail modal ---------- */
+  .av-modal[hidden]{display:none}
+  .av-modal{position:fixed;inset:0;z-index:120;display:flex;align-items:flex-end;justify-content:center;padding:0}
+  @media (min-width:721px){.av-modal{align-items:center;padding:28px}}
+  .av-modal-bg{position:absolute;inset:0;background:rgba(3,6,4,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  .av-modal-panel{position:relative;z-index:1;width:100%;max-width:620px;max-height:92vh;max-height:92dvh;overflow:hidden;
+    display:flex;flex-direction:column;border-radius:16px 16px 0 0;background:linear-gradient(180deg,#121b15,#0b120e);
+    border:1px solid rgba(226,168,75,.34);border-bottom:0;box-shadow:0 -24px 60px -20px rgba(0,0,0,.9)}
+  @media (min-width:721px){.av-modal-panel{border-radius:14px;border-bottom:1px solid rgba(226,168,75,.34);max-height:88vh}}
+  .av-modal-panel::before{content:"";position:absolute;top:0;left:18px;right:18px;height:1px;z-index:3;pointer-events:none;
+    background:linear-gradient(90deg,rgba(224,138,60,0),rgba(240,178,104,.8),rgba(224,138,60,0))}
+  .av-modal-panel:focus{outline:none}
+  .av-modal-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:none;padding:10px 10px 10px 18px;
+    border-bottom:1px solid rgba(243,235,216,.12);background:rgba(8,13,10,.94)}
+  .av-modal-bar-k{font-family:var(--font-display);font-size:10px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--amber-gold-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .av-modal-x{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid rgba(243,235,216,.3);
+    background:rgba(6,11,8,.78);color:var(--ivory);font-size:15px;line-height:1;display:grid;place-items:center;cursor:pointer}
+  .av-modal-x:hover{border-color:var(--amber-gold);color:var(--amber-gold-2)}
+  .av-modal-scroll{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+  .av-modal-photo{position:relative;aspect-ratio:4/3;background:#050806;border-bottom:1px solid rgba(243,235,216,.14);overflow:hidden;flex:none}
+  .av-modal-photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .av-modal-photo .av-ph{display:flex}
+  .av-modal-body{padding:16px 18px 20px;display:flex;flex-direction:column;gap:9px}
+  .av-modal-eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:11px;color:var(--ivory-3);margin:0;letter-spacing:.02em}
+  .av-modal-eyebrow .bdg{display:inline-flex;align-items:center;padding:2.5px 9px;border-radius:999px;background:linear-gradient(158deg,#F0A559,#D67C2C);color:#17100A;font-family:var(--font-display);font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+  .av-modal-title{margin:0;font-family:var(--font-display);font-size:30px;font-weight:500;line-height:1.1;letter-spacing:.01em;color:var(--ivory);word-break:break-word}
+  .av-modal-morph{margin:0;font-size:13px;font-weight:500;color:var(--ivory-2);line-height:1.45}
+  .av-modal-morph span{font-weight:300;color:var(--ivory-3)}
+  .av-modal-meta,.av-modal-lineage{margin:0;font-size:12px;line-height:1.55;color:var(--ivory-3)}
+  .av-modal-meta .m{color:#A9C7E8}.av-modal-meta .f{color:#E9B7C9}.av-modal-meta .u{color:var(--ivory-3)}
+  .av-modal-meta .sep{padding:0 5px;color:var(--ivory-4);font-style:normal}
+  .av-modal-lineage b{font-family:var(--font-display);font-size:9px;font-weight:600;letter-spacing:.14em;color:var(--ivory-4);margin-right:4px}
+  .av-modal-lineage .x{color:var(--amber-gold);font-weight:600;padding:0 5px}
+  .av-modal-spot{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 12px;padding:9px 11px;border-radius:7px;border:1px solid rgba(226,168,75,.24);background:rgba(226,168,75,.07);font-size:11px;color:var(--ivory-3)}
+  .av-modal-spot b{font-family:var(--font-display);font-size:14px;font-weight:600;color:var(--ivory);margin:0 1px}
+  .av-modal-spot .sc b{font-size:17px;color:var(--amber-gold-2)}
+  .av-modal-spot .sc.pot b{color:var(--sage)}
+  .av-modal-spot i{font-style:normal;font-size:9.5px;color:var(--ivory-4);margin-left:2px}
+  .av-modal-breeder{display:flex;flex-direction:column;gap:6px;padding:13px 14px 14px 16px;border-radius:8px;
+    border:1px solid rgba(226,168,75,.34);background:linear-gradient(160deg,rgba(226,168,75,.12),rgba(8,13,10,.42));
+    position:relative;overflow:hidden}
+  .av-modal-breeder::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,#F0A559,#D67C2C)}
+  .av-modal-breeder-h{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .av-modal-breeder-k{font-family:var(--font-display);font-size:10.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--amber-gold-2)}
+  .av-modal-breeder-sub{font-size:10px;color:var(--ivory-4);letter-spacing:.02em}
+  .av-modal-breeder-txt{margin:0;font-size:13px;line-height:1.85;color:var(--ivory);word-break:keep-all;white-space:pre-line}
+  .av-modal-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:4px;padding-top:13px;border-top:1px solid rgba(243,235,216,.14)}
+  .av-modal-price{font-family:var(--font-display);font-size:22px;font-weight:600;color:var(--amber-gold-2);line-height:1.2}
+  .av-modal-price.tbd{font-family:var(--font-sans);font-size:11px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:var(--ivory-3);padding:4px 9px;border:1px dashed rgba(243,235,216,.32);border-radius:999px}
+  .av-modal-acts{display:flex;flex-wrap:wrap;gap:8px}
+  .av-modal-acts a{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:42px;padding:10px 15px;border-radius:7px;font-family:var(--font-display);font-size:12.5px;font-weight:600;letter-spacing:.05em;line-height:1.2}
+  .av-modal-acts .p{background:linear-gradient(158deg,#F0A559,#D67C2C);color:#17100A;border:1px solid rgba(240,178,104,.7)}
+  .av-modal-acts .g{border:1px solid rgba(243,235,216,.3);color:var(--ivory);background:rgba(243,235,216,.04)}
+  .av-modal-acts .g:hover{background:rgba(243,235,216,.1)}
+  body.av-modal-open{overflow:hidden}
+  @media (max-width:700px){
+    .av-modal-title{font-size:26px}
+    .av-modal-body{padding:14px 15px 18px}
+    .av-modal-breeder-txt{font-size:12.5px;line-height:1.82}
+    .av-modal-acts{width:100%}
+    .av-modal-acts a{flex:1 1 auto}
+  }
+
   /* footer tweaks (same .sf block as other pages) */
   .sf .biz{font-size:11.5px;line-height:1.9}
   .sf .links{display:flex;flex-direction:column;gap:6px;font-size:12px}
@@ -220,7 +298,7 @@
 </style>
 </head>
 <body class="p-avail" id="top">
-<script src="../assets/i18n.js?v=2"></script>
+<script src="../assets/i18n.js?v=3"></script>
 
 <header class="site-head">
   <div class="wrap head-inner">
@@ -239,7 +317,7 @@
     <div class="av-wrap">
       <p class="av-eyebrow">The seminarium · Available</p>
       <h1>Available <em>specimens.</em></h1>
-      <p class="av-lead">Every specimen on this page is currently available. Browse the photo thumbnails — name, morph, sex, 20-point spot score and price — then tap a card for the full profile and lineage.</p>
+      <p class="av-lead">Every specimen on this page is currently available. Browse the photo thumbnails — name, morph, sex, 20-point spot score and price — then tap a card for the breeder's note, full profile and lineage.</p>
       <div class="av-hero-row">
         <span class="av-count"><span class="dot" aria-hidden="true"></span><span id="avCountTxt">Loading…</span></span>
         <a class="av-hero-cta" href="../consult/">1:1 Consultation →</a>
@@ -337,6 +415,16 @@
   </div>
 </footer>
 
+<!-- 개체 상세 모달 (사진·스팟 분석·브리더 코멘트·분양 상담) -->
+<div class="av-modal" id="avModal" hidden>
+  <div class="av-modal-bg" data-av-close></div>
+  <div class="av-modal-panel" role="dialog" aria-modal="true" aria-labelledby="avmTitle" tabindex="-1">
+    <div class="av-modal-bar"><span class="av-modal-bar-k" id="avmBar">개체 상세</span>
+      <button type="button" class="av-modal-x" data-av-close aria-label="Close">✕</button></div>
+    <div class="av-modal-scroll" id="avmScroll"></div>
+  </div>
+</div>
+
 <script>
 (function () {
   "use strict";
@@ -350,7 +438,7 @@
     "Available · PRIMAL MORPH": "분양가능 · PRIMAL MORPH",
     "The seminarium · Available": "세미나리움 · 분양가능",
     "specimens.": "개체.",
-    "Every specimen on this page is currently available. Browse the photo thumbnails — name, morph, sex, 20-point spot score and price — then tap a card for the full profile and lineage.": "이 페이지의 모든 개체는 지금 분양가능한 개체입니다. 사진 썸네일로 개체명·모프·성별·20점 만점 스팟 평점·분양가를 한눈에 보고, 카드를 탭하면 상세·혈통으로 바로 이동합니다.",
+    "Every specimen on this page is currently available. Browse the photo thumbnails — name, morph, sex, 20-point spot score and price — then tap a card for the breeder's note, full profile and lineage.": "이 페이지의 모든 개체는 지금 분양가능한 개체입니다. 사진 썸네일로 개체명·모프·성별·20점 만점 스팟 평점·분양가를 한눈에 보고, 카드를 탭하면 브리더 코멘트와 상세·혈통을 바로 볼 수 있습니다.",
     "1:1 Consultation →": "1:1 맞춤 분양 상담 →",
     "Search name, code, or morph": "개체명 · 개체코드 · 모프 검색",
     "All morphs": "전체 모프",
@@ -541,6 +629,33 @@
   }
 
   /* ---------------- 카드 (썸네일 중심 리스팅) ---------------- */
+  /* 트로피칼리움(TROPICALRIUM) 라벨/로고가 찍힌 사진은 /available/에 절대 노출하지 않는다.
+     육안 전수 확인(2026-12-20 · 미니앱 등록 사진 75장 · 대표 사진 15장) 기준 차단 목록.
+     해당 사진은 미니앱·크루 포털 내부 기록(assets/crew_photos/p_ph_*.jpg)에만 남긴다. */
+  var BLOCKED_PHOTO_IDS = [
+    'ph_c1811165e2b4', /* 홍삼이 라벨 */
+    'ph_0034e0c99e1f', /* 도트 라벨 */
+    'ph_d3e2032c7563', /* AP 라벨 */
+    'ph_f8253ffde041', /* MK 라벨 */
+    'ph_ebe3b4779e38', /* 밀크 라벨 */
+    'ph_309140a096d0', /* 나자리엘 라벨 */
+    'ph_745cce2a0226', /* Beck 라벨 */
+    'ph_51aa999519bb', /* Floris 라벨 */
+    'ph_361545d6a258', /* Q 라벨 */
+    'ph_84a690c00d8a'  /* 프리모 사육통 라벨 */
+  ];
+  function isBlockedPhoto(url) {
+    var s = String(url || '').toLowerCase();
+    if (!s) return false;
+    if (s.indexOf('/crew_photos/') >= 0) return true;
+    for (var i = 0; i < BLOCKED_PHOTO_IDS.length; i++) {
+      if (s.indexOf(BLOCKED_PHOTO_IDS[i]) >= 0) return true;
+    }
+    return false;
+  }
+  function cleanPhotoUrl(url) {
+    return (url && !isBlockedPhoto(url)) ? url : null;
+  }
   function scoreChip(it) {
     var p = it._spot;
     if (!p) return '';
@@ -551,9 +666,10 @@
   function mediaHtml(it) {
     var placeholder = '<div class="av-ph"><img src="../assets/emblem-original.webp" alt="" aria-hidden="true">' +
       '<span class="k">PRIMAL MORPH</span><span class="t">Photo pending</span></div>';
-    if (it.photo) {
+    var photo = cleanPhotoUrl(it.photo);
+    if (photo) {
       return '<div class="av-thumb">' +
-        '<img class="av-photo" src="' + esc(it.photo) + '" alt="' + esc(it.code) + ' specimen photo" loading="lazy" decoding="async" ' +
+        '<img class="av-photo" src="' + esc(photo) + '" alt="' + esc(it.code) + ' specimen photo" loading="lazy" decoding="async" ' +
         'onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\';">' +
         '<div class="av-ph" style="display:none"><img src="../assets/emblem-original.webp" alt="" aria-hidden="true">' +
         '<span class="k">PRIMAL MORPH</span><span class="t">Photo pending</span></div>' +
@@ -577,8 +693,33 @@
       '</p>';
     var stats = '<p class="av-stats">3mm↑ <b>' + esc(p.mm3plus != null ? p.mm3plus : '—') + '</b> · 5mm↑ <b>' + esc(p.mm5plus != null ? p.mm5plus : '—') + '</b>' +
       ' · <span>Deep ink</span> <b>' + esc(ink3) + '</b> · <span>Chili</span> <b>' + esc(chili3) + '</b> · <span>Oil</span> <b>' + esc(oil3) + '</b></p>';
-    var note = p.expert_comment ? '<p class="av-note">' + esc(p.expert_comment) + '</p>' : '';
-    return '<div class="av-spot" role="group" aria-label="Spot analysis &amp; breeder note">' + line + stats + note + '</div>';
+    return '<div class="av-spot" role="group" aria-label="Spot analysis &amp; breeder note">' + line + stats + '</div>';
+  }
+
+  /* ---------------- 브리더 코멘트 (BREEDER'S NOTE) ---------------- */
+  function curLang() {
+    try { return (window.PM_I18N && window.PM_I18N.get) ? (window.PM_I18N.get() || 'ko') : 'ko'; } catch (e) { return 'ko'; }
+  }
+  function isEn() { return curLang() === 'en'; }
+  function L(ko, en) { return isEn() ? en : ko; }
+  function breederFor(it) {
+    var p = it && it._spot;
+    if (!p) return null;
+    var ko = p.expert_comment || '';
+    var en = p.expert_comment_en || '';
+    var txt = isEn() ? (en || ko) : (ko || en);
+    if (!txt) return null;
+    var lang = (isEn() && en) ? 'en' : (ko ? 'ko' : 'en');
+    if (!isEn() && !ko && en) lang = 'en';
+    return { text: txt, lang: lang };
+  }
+  function breederBlock(it) {
+    var b = breederFor(it);
+    if (!b) return '';
+    return '<div class="av-breeder" role="group" aria-label="' + esc(L('브리더 코멘트', "Breeder's note")) + '">' +
+      '<div class="av-breeder-h"><span class="av-breeder-k">' + esc(L('브리더 코멘트', "BREEDER'S NOTE")) + '</span>' +
+      '<span class="av-breeder-more" aria-hidden="true">' + esc(L('전체 보기 →', 'Read more →')) + '</span></div>' +
+      '<p class="av-breeder-txt" lang="' + b.lang + '" translate="no">' + esc(b.text) + '</p></div>';
   }
 
   function metaLine(it) {
@@ -607,17 +748,123 @@
     return '<article class="av-card" data-code="' + esc(it.code) + '">' +
       mediaHtml(it) +
       '<div class="av-info">' +
-        '<h3 class="av-name"><a href="' + detailHref(it) + '" aria-label="' + esc(it.code) + ' — View details / lineage">' + esc(it.code || '—') + '</a></h3>' +
+        '<h3 class="av-name"><a href="' + detailHref(it) + '" aria-haspopup="dialog" aria-label="' + esc(it.code) + ' — View details / lineage">' + esc(it.code || '—') + '</a></h3>' +
         morph +
         metaLine(it) +
         lineageLine(it) +
         spotBlock(it) +
+        breederBlock(it) +
         '<div class="av-foot">' + price +
           '<a class="av-consult" href="' + consultHref(it) + '" aria-label="' + esc(it.code) + ' — Enquire about this specimen">Enquire</a>' +
           feedle +
         '</div>' +
       '</div>' +
     '</article>';
+  }
+
+  /* ---------------- 개체 상세 모달 ---------------- */
+  var modalState = { code: null, lastFocus: null };
+  function findItem(code) {
+    for (var i = 0; i < ITEMS.length; i++) if (ITEMS[i].code === code) return ITEMS[i];
+    return null;
+  }
+  function modalMeta(it) {
+    var bits = [];
+    var sk = sexKey(it.sex);
+    bits.push('<span class="' + (sk === 'male' ? 'm' : sk === 'female' ? 'f' : 'u') + '">' + esc(T(sexMark(it.sex))) + '</span>');
+    if (it.size && sizeEn(it.size)) bits.push('<span>' + esc(T(sizeEn(it.size))) + '</span>');
+    if (it.borned) bits.push('<span>' + esc(L('해칭 ', 'Hatched ')) + esc(fmtDate(it.borned)) + '</span>');
+    if (it.weight) bits.push('<span>' + esc(L('체중 ', 'Weight ')) + esc(it.weight) + 'g</span>');
+    if (it.number) bits.push('<span>' + esc(L('번호 ', 'No. ')) + esc(it.number) + '</span>');
+    return bits.join('<i class="sep" aria-hidden="true">·</i>');
+  }
+  function modalLineage(it) {
+    var sire = it.sire || '', dam = it.dam || '';
+    if (!sire && !dam) return '';
+    return '<p class="av-modal-lineage"><b>PAPA</b> ' + (sire ? esc(sire) : '—') +
+      '<span class="x">×</span><b>MAMA</b> ' + (dam ? esc(dam) : '—') + '</p>';
+  }
+  function modalSpot(it) {
+    var p = it._spot;
+    if (!p) return '';
+    var adult = isAdultProfile(p, it);
+    var cur = score20(p.current_score);
+    var pot = adult ? null : score20(p.potential_score);
+    if (cur == null && pot == null) return '';
+    var ink3 = p.deep_ink_3plus || 0;
+    var chili3 = (p.chili_3plus != null ? p.chili_3plus : (p.red_3plus || 0));
+    var oil3 = p.oil_fade_3plus || 0;
+    return '<div class="av-modal-spot" role="group" aria-label="Spot analysis &amp; breeder note">' +
+      '<span class="sc"><span>' + esc(T('Current')) + '</span> <b>' + esc(cur == null ? '—' : cur) + '</b><i>/ 20</i></span>' +
+      (pot != null ? '<span class="sc pot"><span>' + esc(T('Potential')) + '</span> <b>' + esc(pot) + '</b><i>/ 20</i></span>' : '') +
+      '<span>' + esc(L('3mm↑ ', '3mm+ ')) + '<b>' + esc(p.mm3plus != null ? p.mm3plus : '—') + '</b></span>' +
+      '<span>' + esc(L('5mm↑ ', '5mm+ ')) + '<b>' + esc(p.mm5plus != null ? p.mm5plus : '—') + '</b></span>' +
+      '<span>' + esc(T('Deep ink')) + ' <b>' + esc(ink3) + '</b></span>' +
+      '<span>' + esc(T('Chili')) + ' <b>' + esc(chili3) + '</b></span>' +
+      '<span>' + esc(T('Oil')) + ' <b>' + esc(oil3) + '</b></span>' +
+      '</div>';
+  }
+  function modalPhoto(it) {
+    var photo = cleanPhotoUrl(it.photo);
+    if (photo) {
+      return '<img src="' + esc(photo) + '" alt="' + esc(it.code) + ' specimen photo">';
+    }
+    return '<div class="av-ph"><img src="../assets/emblem-original.webp" alt="" aria-hidden="true">' +
+      '<span class="k">PRIMAL MORPH</span><span class="t">' + esc(T('Photo on request')) + '</span></div>';
+  }
+  function modalHtml(it) {
+    var b = breederFor(it);
+    var price = Number(it.price) > 0
+      ? '<span class="av-modal-price">' + esc(won(it.price)) + '</span>'
+      : '<span class="av-modal-price tbd">' + esc(T('Price on enquiry')) + '</span>';
+    var feedle = (it.feedle && /^https:\/\//.test(it.feedle))
+      ? '<a class="g" href="' + esc(it.feedle) + '" target="_blank" rel="noopener">' + esc(T('Open on Feedle ↗')) + '</a>' : '';
+    return '<div class="av-modal-photo">' + modalPhoto(it) + '</div>' +
+      '<div class="av-modal-body">' +
+        '<p class="av-modal-eyebrow"><span class="bdg">' + esc(T('Available')) + '</span>' +
+          (it.number ? '<span>' + esc(L('번호 ', 'No. ')) + esc(it.number) + '</span>' : '') +
+          (it.origins ? '<span>' + esc(L('원산 ', 'Origin ')) + esc(it.origins) + '</span>' : '') +
+        '</p>' +
+        '<h2 class="av-modal-title" id="avmTitle">' + esc(it.code || '—') + '</h2>' +
+        '<p class="av-modal-morph">' + esc(it.morph || '—') + (it.color ? ' <span>· ' + esc(it.color) + '</span>' : '') + '</p>' +
+        '<p class="av-modal-meta">' + modalMeta(it) + '</p>' +
+        modalLineage(it) +
+        modalSpot(it) +
+        (b ? '<section class="av-modal-breeder" aria-label="' + esc(L('브리더 코멘트', "Breeder's note")) + '">' +
+          '<div class="av-modal-breeder-h"><span class="av-modal-breeder-k">' + esc(L('브리더 코멘트', "BREEDER'S NOTE")) + '</span>' +
+          (b.lang === 'ko' && isEn() ? '<span class="av-modal-breeder-sub">한국어 원문 · Korean</span>' : '') +
+          '</div>' +
+          '<p class="av-modal-breeder-txt" lang="' + b.lang + '" translate="no">' + esc(b.text) + '</p></section>' : '') +
+        '<div class="av-modal-foot">' + price +
+          '<div class="av-modal-acts">' +
+            '<a class="p" href="' + consultHref(it) + '">' + esc(L('분양 상담', 'Enquire')) + '</a>' +
+            '<a class="g" href="' + detailHref(it) + '">' + esc(L('프로필·혈통 전체 보기 →', 'Full profile & lineage →')) + '</a>' +
+            feedle +
+          '</div>' +
+        '</div>' +
+      '</div>';
+  }
+  function openModal(code) {
+    var it = findItem(code);
+    if (!it) return;
+    modalState.code = code;
+    modalState.lastFocus = document.activeElement;
+    $('avmBar').textContent = L('개체 상세', 'SPECIMEN DETAIL');
+    $('avmScroll').innerHTML = modalHtml(it);
+    $('avmScroll').scrollTop = 0;
+    $('avModal').hidden = false;
+    document.body.classList.add('av-modal-open');
+    var panel = document.querySelector('#avModal .av-modal-panel');
+    if (panel) { try { panel.focus({ preventScroll: true }); } catch (e) { panel.focus(); } }
+  }
+  function closeModal() {
+    var m = $('avModal');
+    if (!m || m.hidden) return;
+    m.hidden = true;
+    document.body.classList.remove('av-modal-open');
+    var f = modalState.lastFocus;
+    modalState.code = null;
+    if (f && f.focus) { try { f.focus({ preventScroll: true }); } catch (e) {} }
   }
 
   /* ---------------- 필터 & 렌더 ---------------- */
@@ -685,7 +932,10 @@
       var items = Array.isArray(res.items) ? res.items : [];
       /* 서버(public_available)가 분양가능 상태만 내려주며, 여기서는 코드 없는 항목만 걸러낸다. */
       ITEMS = items.filter(function (it) { return it && it.code; });
-      ITEMS.forEach(function (it) { it._spot = spotProfileFor(it.code) || null; });
+      ITEMS.forEach(function (it) {
+        it.photo = cleanPhotoUrl(it.photo);
+        it._spot = spotProfileFor(it.code) || null;
+      });
 
       $('avLoading').hidden = true;
       $('avCountTxt').innerHTML = '<span>Available</span> <b>' + ITEMS.length + '</b>';
@@ -733,6 +983,49 @@
   });
   $('avReset').addEventListener('click', resetFilters);
   $('avRetry').addEventListener('click', load);
+
+  /* 카드 탭 → 상세 모달 (분양 상담·피들 버튼은 원래 링크대로 이동) */
+  $('avGrid').addEventListener('click', function (e) {
+    if (e.defaultPrevented || (e.button != null && e.button !== 0)) return;
+    var t = e.target;
+    var link = t && t.closest ? t.closest('a,button') : null;
+    if (link && link.closest && link.closest('.av-consult')) return;
+    var card = t && t.closest ? t.closest('.av-card') : null;
+    if (!card) return;
+    if (link) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+    }
+    openModal(card.getAttribute('data-code'));
+  });
+  $('avModal').addEventListener('click', function (e) {
+    if (e.target && e.target.closest && e.target.closest('[data-av-close]')) closeModal();
+  });
+  document.addEventListener('keydown', function (e) {
+    var m = $('avModal');
+    if (!m || m.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeModal(); return; }
+    if (e.key === 'Tab') {
+      var panel = m.querySelector('.av-modal-panel');
+      var f = panel ? panel.querySelectorAll('a[href],button:not([disabled])') : [];
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === panel)) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  document.addEventListener('pm:lang', function () {
+    if (loaded) render();
+    if (modalState.code && !$('avModal').hidden) {
+      var it = findItem(modalState.code);
+      if (it) {
+        var st = $('avmScroll').scrollTop;
+        $('avmBar').textContent = L('개체 상세', 'SPECIMEN DETAIL');
+        $('avmScroll').innerHTML = modalHtml(it);
+        $('avmScroll').scrollTop = st;
+      }
+    }
+  });
 
   var y = $('year'); if (y) y.textContent = String(new Date().getFullYear());
   load();

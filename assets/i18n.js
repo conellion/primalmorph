@@ -126,6 +126,7 @@
     if (!parent || !parent.closest) return false;
     if (parent.closest('.pm-lang')) return true;
     if (parent.closest('[data-pm-lang]')) return true;
+    if (parent.closest('[translate="no"],[data-pm-skip]')) return true;
     return !!parent.closest('script,style,noscript,svg,canvas,textarea');
   }
 
