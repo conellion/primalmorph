@@ -1,0 +1,193 @@
+{
+ "generated_at": "2026-12-20",
+ "note": "브리더 케어노트 5개 항목 — 피딩일정(schedule) · 피딩방법(method) · 주먹이(staple) · 사료명(diet) · 영양제(supp). /my/ 개체함 연동 기본값 · /g/ 프로필 · /available/ 모달 · /crew/ 편집에서 공용으로 쓴다.",
+ "fields": [
+  "schedule",
+  "method",
+  "staple",
+  "diet",
+  "supp"
+ ],
+ "standard_default": true,
+ "codes": {
+  "PM-AP": {
+   "aliases": [
+    "AP"
+   ],
+   "schedule": "주 2~3회",
+   "method": "자율급여 · 핀셋",
+   "staple": "슈퍼푸드 · 귀뚜라미 병행",
+   "diet": "판게아 인섹트 · 레파시",
+   "supp": "칼슘+D3 주 1회",
+   "updated_at": "2026-12-20"
+  },
+  "PM-BAEKYUL": {
+   "aliases": [
+    "백율"
+   ],
+   "schedule": "주 2~3회",
+   "method": "자율급여 · 핀셋",
+   "staple": "슈퍼푸드 · 귀뚜라미 병행",
+   "diet": "판게아 인섹트 · 레파시",
+   "supp": "칼슘+D3 주 1회",
+   "updated_at": "2026-12-20"
+  },
+  "PM-BECK": {
+   "aliases": [
+    "Beck",
+    "벡"
+   ],
+   "schedule": "주 2~3회",
+   "method": "자율급여 · 핀셋",
+   "staple": "슈퍼푸드 · 귀뚜라미 병행",
+   "diet": "판게아 인섹트 · 레파시",
+   "supp": "칼슘+D3 주 1회",
+   "updated_at": "2026-12-20"
+  },
+  "PM-BOPURI": {
+   "aliases": [
+    "보푸리"
+   ],
+   "schedule": "주 2~3회",
+   "method": "자율급여 · 핀셋",
+   "staple": "슈퍼푸드 · 귀뚜라미 병행",
+   "diet": "판게아 인섹트 · 레파시",
+   "supp": "칼슘+D3 주 1회",
+   "updated_at": "2026-12-20"
+  },
+  "PM-DOT": {
+   "aliases": [
+    "도트",
+    "DOT"
+   ],
+   "schedule": "주 2~3회",
+   "method": "자율급여 · 핀셋",
+   "staple": "슈퍼푸드 · 귀뚜라미 병행",
+   "diet": "판게아 인섹트 · 레파시",
+   "supp": "칼슘+D3 주 1회",
+   "updated_at": "2026-12-20"
+  },
+  "PM-FLORIS": {
+   "aliases": [
+    "Floris",
+    "유성"
+   ],
+   "schedule": "주 2~3회",
+   "method": "자율급여 · 핀셋",
+   "staple": "슈퍼푸드 · 귀뚜라미 병행",
+   "diet": "판게아 인섹트 · 레파시",
+   "supp": "칼슘+D3 주 1회",
+   "updated_at": "2026-12-20"
+  },
+  "PM-HONGSAM": {
+   "aliases": [
+    "홍삼이"
+   ],
+   "schedule": "주 2~3회",
+   "method": "자율급여 · 핀셋",
+   "staple": "슈퍼푸드 · 귀뚜라미 병행",
+   "diet": "판게아 인섹트 · 레파시",
+   "supp": "칼슘+D3 주 1회",
+   "updated_at": "2026-12-20"
+  },
+  "PM-JANGHWA": {
+   "aliases": [
+    "장화"
+   ],
+   "schedule": "주 2~3회",
+   "method": "자율급여 · 핀셋",
+   "staple": "슈퍼푸드 · 귀뚜라미 병행",
+   "diet": "판게아 인섹트 · 레파시",
+   "supp": "칼슘+D3 주 1회",
+   "updated_at": "2026-12-20"
+  },
+  "PM-MILK": {
+   "aliases": [
+    "밀크"
+   ],
+   "schedule": "주 2~3회",
+   "method": "자율급여 · 핀셋",
+   "staple": "슈퍼푸드 · 귀뚜라미 병행",
+   "diet": "판게아 인섹트 · 레파시",
+   "supp": "칼슘+D3 주 1회",
+   "updated_at": "2026-12-20"
+  },
+  "PM-MK": {
+   "aliases": [
+    "MK"
+   ],
+   "schedule": "주 2~3회",
+   "method": "자율급여 · 핀셋",
+   "staple": "슈퍼푸드 · 귀뚜라미 병행",
+   "diet": "판게아 인섹트 · 레파시",
+   "supp": "칼슘+D3 주 1회",
+   "updated_at": "2026-12-20"
+  },
+  "PM-NARI": {
+   "aliases": [
+    "나리"
+   ],
+   "schedule": "주 2~3회",
+   "method": "자율급여 · 핀셋",
+   "staple": "슈퍼푸드 · 귀뚜라미 병행",
+   "diet": "판게아 인섹트 · 레파시",
+   "supp": "칼슘+D3 주 1회",
+   "updated_at": "2026-12-20"
+  },
+  "PM-NAZARIEL": {
+   "aliases": [
+    "나자리엘",
+    "마카"
+   ],
+   "schedule": "주 2~3회",
+   "method": "자율급여 · 핀셋",
+   "staple": "슈퍼푸드 · 귀뚜라미 병행",
+   "diet": "판게아 인섹트 · 레파시",
+   "supp": "칼슘+D3 주 1회",
+   "updated_at": "2026-12-20"
+  },
+  "PM-PPOMI": {
+   "aliases": [
+    "뽀미"
+   ],
+   "schedule": "주 2~3회",
+   "method": "자율급여 · 핀셋",
+   "staple": "슈퍼푸드 · 귀뚜라미 병행",
+   "diet": "판게아 인섹트 · 레파시",
+   "supp": "칼슘+D3 주 1회",
+   "updated_at": "2026-12-20"
+  },
+  "PM-PRIMO": {
+   "aliases": [
+    "프리모"
+   ],
+   "schedule": "주 2~3회",
+   "method": "자율급여 · 핀셋",
+   "staple": "슈퍼푸드 · 귀뚜라미 병행",
+   "diet": "판게아 인섹트 · 레파시",
+   "supp": "칼슘+D3 주 1회",
+   "updated_at": "2026-12-20"
+  },
+  "PM-Q": {
+   "aliases": [
+    "Q",
+    "매직"
+   ],
+   "schedule": "주 2~3회",
+   "method": "자율급여 · 핀셋",
+   "staple": "슈퍼푸드 · 귀뚜라미 병행",
+   "diet": "판게아 인섹트 · 레파시",
+   "supp": "칼슘+D3 주 1회",
+   "updated_at": "2026-12-20"
+  },
+  "바보": {
+   "aliases": [],
+   "schedule": "주 2~3회",
+   "method": "자율급여 · 핀셋",
+   "staple": "슈퍼푸드 · 귀뚜라미 병행",
+   "diet": "판게아 인섹트 · 레파시",
+   "supp": "칼슘+D3 주 1회",
+   "updated_at": "2026-12-20"
+  }
+ }
+}

@@ -39,7 +39,11 @@
     foundNo: 'Not found in the crew list.',
     univLink: 'View this individual on the integrated blood map (Gecko Universe)',
     univSub: 'Whole lineage map · crowding & kinship simulation',
-    univNoNode: 'Open integrated blood map (Gecko Universe)'
+    univNoNode: 'Open integrated blood map (Gecko Universe)',
+    careTitle: '케어 노트', careSub: '고객(/g/·/available/) 공개 · 피딩 가이드',
+    careSave: '케어노트 저장', careSaved: '저장됨',
+    careLocalNote: '이 브라우저에 바로 반영 · 전체 고객 반영은 assets/care_notes.json 확정',
+    carePh: ['주 2~3회', '자율급여 · 핀셋', '슈퍼푸드 · 귀뚜라미 병행', '판게아 인섹트 · 레파시', '칼슘+D3 주 1회']
   } : {
     photos: '실물 사진', photosSub: function (n) { return '총 ' + n + '장 · 탭해서 크게 보기'; },
     photoAlt: '개체 사진', photoOf: function (i, n) { return (i + 1) + ' / ' + n; },
@@ -73,7 +77,11 @@
     foundNo: '크루 목록에서 해당 개체를 찾지 못했습니다.',
     univLink: '통합 가계도(게코 유니버스)에서 이 개체 중심으로 보기',
     univSub: '전체 혈통 맵 · 근친 시뮬레이션 · 성단별 개체 보기',
-    univNoNode: '통합 가계도(게코 유니버스) 열기'
+    univNoNode: '통합 가계도(게코 유니버스) 열기',
+    careTitle: '케어 노트', careSub: '고객(/g/·/available/) 공개 · 피딩 가이드',
+    careSave: '케어노트 저장', careSaved: '저장됨',
+    careLocalNote: '이 브라우저에 바로 반영 · 전체 고객 반영은 assets/care_notes.json 확정',
+    carePh: ['주 2~3회', '자율급여 · 핀셋', '슈퍼푸드 · 귀뚜라미 병행', '판게아 인섹트 · 레파시', '칼슘+D3 주 1회']
   };
 
   var TIER_EN = [
@@ -339,6 +347,98 @@
       var inner = isEn ? '3mm+ <b>' + c3 + '</b> · 5mm+ <b>' + c5 + '</b>' : '3mm↑ <b>' + c3 + '</b> · 5mm↑ <b>' + c5 + '</b>';
       return '<div class="gx-cls"><span class="dot" style="background:' + color + '"></span><span class="nm">' + esc(name) + '</span><span class="q">' + inner + '</span></div>';
     }
+  }
+
+  /* ---------- 케어 노트 (CARE NOTE) ---------- */
+  var GCARE_FIELDS = [
+    ['schedule', '피딩일정', 'Feeding Schedule'],
+    ['method', '피딩방법', 'Feeding Method'],
+    ['staple', '주먹이', 'Staple Diet'],
+    ['diet', '사료명', 'Diet / Brand'],
+    ['supp', '영양제', 'Supplements']
+  ];
+  var GCARE_MAP = {};
+  function gcareOver() {
+    try { return JSON.parse(localStorage.getItem('pm_care_notes_v1') || '{}') || {}; } catch (e) { return {}; }
+  }
+  function buildCrewCare(doc) {
+    var codes = (doc && doc.codes) || {};
+    var over = gcareOver();
+    var map = {};
+    Object.keys(codes).forEach(function (id) {
+      var e = codes[id] || {};
+      var note = {};
+      GCARE_FIELDS.forEach(function (f) { note[f[0]] = String(e[f[0]] || '').trim(); });
+      [id].concat(e.aliases || []).forEach(function (a) {
+        var k = String(a || '').trim().toUpperCase();
+        if (k) map[k] = { canon: id, note: note };
+      });
+    });
+    Object.keys(over).forEach(function (id) {
+      var k = String(id || '').trim().toUpperCase();
+      var o = over[id] || {};
+      if (map[k]) {
+        GCARE_FIELDS.forEach(function (f) { if (o[f[0]] != null) map[k].note[f[0]] = String(o[f[0]]).trim(); });
+        /* 같은 note 객체를 공유하는 별칭도 함께 반영된다 */
+      } else {
+        var note = {};
+        GCARE_FIELDS.forEach(function (f) { note[f[0]] = String(o[f[0]] || '').trim(); });
+        map[k] = { canon: id, note: note };
+      }
+    });
+    GCARE_MAP = map;
+  }
+  function crewCareFor(it) {
+    if (!it) return null;
+    var cands = [];
+    if (it.name) cands.push(it.name);
+    if (it.code) cands.push(it.code);
+    for (var i = 0; i < cands.length; i++) {
+      var k = String(cands[i]).trim().toUpperCase();
+      if (k && GCARE_MAP[k]) return GCARE_MAP[k];
+    }
+    return null;
+  }
+  function saveCrewCare(canon, note) {
+    var over = gcareOver();
+    over[canon] = note;
+    try { localStorage.setItem('pm_care_notes_v1', JSON.stringify(over)); } catch (e) {}
+    var hit = false;
+    Object.keys(GCARE_MAP).forEach(function (k) {
+      if (GCARE_MAP[k].canon === canon) {
+        GCARE_FIELDS.forEach(function (f) { GCARE_MAP[k].note[f[0]] = note[f[0]] || ''; });
+        hit = true;
+      }
+    });
+    if (!hit) GCARE_MAP[String(canon).trim().toUpperCase()] = { canon: canon, note: note };
+  }
+  function renderCare(it) {
+    var box = document.getElementById('edCare');
+    if (!box) return;
+    var hit = crewCareFor(it);
+    var note = (hit && hit.note) || {};
+    box.hidden = false;
+    box.innerHTML =
+      '<div class="gx-h"><b>' + esc(L.careTitle) + '</b><span>' + esc(L.careSub) + '</span><span class="tag">CARE</span></div>' +
+      '<div class="gx-care-grid">' +
+        GCARE_FIELDS.map(function (f, i) {
+          return '<label class="gx-care-f"><span class="k"><b>' + f[1] + '</b><small>' + f[2] + '</small></span>' +
+            '<input type="text" class="gx-care-inp" data-care-key="' + f[0] + '" maxlength="48" value="' + esc(note[f[0]] || '') + '" placeholder="' + esc(L.carePh[i] || '') + '"></label>';
+        }).join('') +
+      '</div>' +
+      '<div class="gx-care-foot"><button type="button" class="gx-care-save" id="gxCareSave">' + esc(L.careSave) + '</button>' +
+        '<span class="gx-care-msg" id="gxCareMsg">' + esc(L.careLocalNote) + '</span></div>';
+    var btn = document.getElementById('gxCareSave');
+    if (btn) btn.addEventListener('click', function () {
+      var next = {};
+      GCARE_FIELDS.forEach(function (f) {
+        var el = box.querySelector('[data-care-key="' + f[0] + '"]');
+        next[f[0]] = el ? el.value.trim() : '';
+      });
+      saveCrewCare(hit ? hit.canon : (it.name || it.code || ''), next);
+      var msg = document.getElementById('gxCareMsg');
+      if (msg) { msg.textContent = L.careSaved + ' · ' + L.careLocalNote; msg.classList.add('ok'); }
+    });
   }
 
   /* ---------- 부모 정보 ---------- */
@@ -724,12 +824,13 @@
       } else { back.hidden = true; back.innerHTML = ''; }
     }
     if (!GX.ready) { // 데이터 로드 전 — 로드되면 다시 그림
-      var boxes = ['edPhotos', 'edSpot', 'edParents', 'edLineage'];
+      var boxes = ['edPhotos', 'edSpot', 'edParents', 'edLineage', 'edCare'];
       boxes.forEach(function (id) { var b = document.getElementById(id); if (b) { b.hidden = true; } });
       return;
     }
     renderPhotos(it);
     renderSpot(it);
+    renderCare(it);
     // 부모 정보가 있으면 기본정보 kv의 부개체·모개체 중복 행은 숨긴다
     if (document.getElementById('edParents')) {
       var hasParents = (parentInfo(it, 'sire').node || parentInfo(it, 'sire').text || parentInfo(it, 'dam').node || parentInfo(it, 'dam').text);
@@ -778,7 +879,8 @@
     if (dEl) dEl.addEventListener('click', onParentsClick);
     Promise.all([
       fetch('../assets/crew_data.json?v=20261220d').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
-      fetch('../assets/spot_profiles.json?v=20261220d').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+      fetch('../assets/spot_profiles.json?v=20261220d').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+      fetch('../assets/care_notes.json?v=20261220a').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
     ]).then(function (arr) {
       GX.data = arr[0];
       if (GX.data) {
@@ -786,6 +888,7 @@
       }
       if (GX.data && GX.data.universe && window.CrewLineage) window.CrewLineage.init(GX.data.universe);
       indexSpots(arr[1]);
+      buildCrewCare(arr[2]);
       GX.ready = true;
       if (typeof state !== 'undefined' && state.editing && document.getElementById('sheet').classList.contains('on')) {
         onSheet(state.editing);

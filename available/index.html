@@ -334,6 +334,21 @@
   .av-modal-breeder-k{font-family:var(--font-num);font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--amber-gold-2)}
   .av-modal-breeder-sub{font-size:10px;color:var(--ivory-4);letter-spacing:.01em}
   .av-modal-breeder-txt{margin:0;font-size:13px;line-height:1.85;color:var(--ivory);word-break:keep-all;white-space:pre-line}
+  /* 케어 노트 */
+  .av-modal-care{display:flex;flex-direction:column;gap:8px;padding:13px 14px 14px;border-radius:12px;
+    border:1px solid rgba(244,237,221,.16);background:rgba(244,237,221,.045)}
+  .av-modal-care-h{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .av-modal-care-k{font-family:var(--font-num);font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--sage,#9DBE9B)}
+  .av-modal-care-sub{font-size:10px;color:var(--ivory-4);letter-spacing:.02em}
+  .av-modal-care-rows{display:grid;gap:0}
+  .av-modal-care-row{display:grid;grid-template-columns:112px minmax(0,1fr);gap:10px;align-items:baseline;padding:8px 0;border-top:1px solid rgba(244,237,221,.10)}
+  .av-modal-care-row:first-child{border-top:0;padding-top:0}
+  .av-modal-care-row:last-child{padding-bottom:0}
+  .av-modal-care-row .k{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+  .av-modal-care-row .k b{font-size:11.5px;font-weight:700;color:var(--ivory);letter-spacing:-.01em}
+  .av-modal-care-row .k small{font-family:var(--font-num);font-size:8.5px;font-weight:600;letter-spacing:.07em;color:var(--ivory-4);text-transform:uppercase;margin-top:2px}
+  .av-modal-care-row .v{font-size:12.5px;font-weight:500;color:var(--ivory-2);line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+  @media (max-width:380px){.av-modal-care-row{grid-template-columns:98px minmax(0,1fr);gap:8px}}
   .av-modal-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:4px;padding-top:14px;border-top:1px solid rgba(244,237,221,.10)}
   .av-modal-price{font-family:var(--font-num);font-size:22px;font-weight:700;letter-spacing:-.01em;color:var(--amber-gold-2);line-height:1.2;font-variant-numeric:tabular-nums}
   .av-modal-price.tbd{font-family:var(--font-num);font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ivory-3);padding:5px 10px;border:1px dashed rgba(244,237,221,.28);border-radius:999px}
@@ -653,6 +668,73 @@
       if (k && SPOT_BY_CODE[k]) return SPOT_BY_CODE[k];
     }
     return null;
+  }
+
+  /* ---------------- 케어 노트 (assets/care_notes.json + 크루 편집 로컬 덮어쓰기) ---------------- */
+  var CARE_FIELDS = [
+    ['schedule', '피딩일정', 'Feeding Schedule'],
+    ['method', '피딩방법', 'Feeding Method'],
+    ['staple', '주먹이', 'Staple Diet'],
+    ['diet', '사료명', 'Diet / Brand'],
+    ['supp', '영양제', 'Supplements']
+  ];
+  var CARE_MAP = {}, CARE_READY = null;
+  function loadCareNotes() {
+    if (CARE_READY) return CARE_READY;
+    CARE_READY = fetch('../assets/care_notes.json?v=20261220a').then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        var codes = (j && j.codes) || {};
+        var over = {};
+        try { over = JSON.parse(localStorage.getItem('pm_care_notes_v1') || '{}') || {}; } catch (e) { over = {}; }
+        var map = {};
+        Object.keys(codes).forEach(function (id) {
+          var e = codes[id] || {};
+          var c = {};
+          CARE_FIELDS.forEach(function (f) { c[f[0]] = String(e[f[0]] || '').trim(); });
+          [id].concat(e.aliases || []).forEach(function (a) {
+            var k = String(a || '').trim().toUpperCase();
+            if (k) map[k] = c;
+          });
+        });
+        Object.keys(over).forEach(function (id) {
+          var k0 = String(id).trim().toUpperCase();
+          var o = over[id] || {};
+          if (map[k0]) {
+            var target = map[k0];
+            CARE_FIELDS.forEach(function (f) { if (o[f[0]] != null) target[f[0]] = String(o[f[0]]).trim(); });
+          } else {
+            var c2 = {};
+            CARE_FIELDS.forEach(function (f) { c2[f[0]] = String(o[f[0]] || '').trim(); });
+            map[k0] = c2;
+          }
+        });
+        CARE_MAP = map;
+        return CARE_MAP;
+      }).catch(function () { CARE_MAP = {}; return CARE_MAP; });
+    return CARE_READY;
+  }
+  function careNoteForCode(code) {
+    var k = String(code || '').trim().toUpperCase();
+    return k ? (CARE_MAP[k] || null) : null;
+  }
+  function careHas(c) {
+    if (!c) return false;
+    for (var i = 0; i < CARE_FIELDS.length; i++) if (c[CARE_FIELDS[i][0]]) return true;
+    return false;
+  }
+  function modalCare(it) {
+    var c = careNoteForCode(it && it.code);
+    if (!careHas(c)) return '';
+    var rows = CARE_FIELDS.map(function (f) {
+      var v = c[f[0]] || '';
+      if (!v) return '';
+      return '<div class="av-modal-care-row"><span class="k"><b>' + f[1] + '</b><small>' + f[2] + '</small></span>' +
+        '<span class="v">' + esc(v) + '</span></div>';
+    }).join('');
+    return '<section class="av-modal-care" aria-label="' + esc(L('케어 노트', 'Care note')) + '" translate="no">' +
+      '<div class="av-modal-care-h"><span class="av-modal-care-k">' + esc(L('케어 노트', 'CARE NOTE')) + '</span>' +
+        '<span class="av-modal-care-sub">' + esc(L('피딩 가이드', 'Feeding guide')) + '</span></div>' +
+      '<div class="av-modal-care-rows">' + rows + '</div></section>';
   }
   /* 성체는 포텐셜 평가 항목을 절대 표시하지 않는다. (해칭·유체·아성체만) */
   function isAdultProfile(profile, item) {
@@ -996,6 +1078,7 @@
         '<p class="av-modal-meta">' + modalMeta(it) + '</p>' +
         modalLineage(it) +
         modalSpot(it) +
+        modalCare(it) +
         (b ? '<section class="av-modal-breeder" aria-label="' + esc(L('브리더 코멘트', "Breeder's note")) + '">' +
           '<div class="av-modal-breeder-h"><span class="av-modal-breeder-k">' + esc(L('브리더 코멘트', "BREEDER'S NOTE")) + '</span>' +
           (b.lang === 'ko' && isEn() ? '<span class="av-modal-breeder-sub">한국어 원문 · Korean</span>' : '') +
@@ -1092,7 +1175,7 @@
     $('avResult').hidden = true;
     $('avFilterBar').hidden = true;
     try {
-      var pair = await Promise.all([call({ action: 'public_available' }), loadSpotProfiles()]);
+      var pair = await Promise.all([call({ action: 'public_available' }), loadSpotProfiles(), loadCareNotes()]);
       var res = pair[0];
       if (!res || !res.ok) throw new Error((res && res.error) || 'Could not load available specimens.');
       var items = Array.isArray(res.items) ? res.items : [];

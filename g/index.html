@@ -103,6 +103,17 @@
   .g-thumb.on{border-color:var(--black);box-shadow:0 0 0 2px rgba(11,11,11,.15)}
   .g-breeder-note{background:var(--paper-soft);border:1.5px solid var(--black);border-radius:10px;padding:14px 15px;font-size:13.5px;line-height:1.85;color:var(--gray-900);word-break:keep-all}
   .g-breeder-note .bn-h{display:block;font-family:var(--font-display);font-size:10px;font-weight:900;letter-spacing:.18em;color:var(--lime-deep);margin-bottom:5px}
+
+  /* 케어 노트 (CARE NOTE) */
+  .g-care-en{font-family:var(--font-display);font-size:10px;font-weight:900;letter-spacing:.16em;color:var(--gray-400);margin-left:2px}
+  .g-care{border:1.5px solid var(--line);border-radius:10px;background:var(--paper-soft);padding:4px 14px}
+  .g-care-row{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;align-items:baseline;padding:10px 0;border-top:1px solid var(--line-soft)}
+  .g-care-row:first-child{border-top:0}
+  .g-care-row .k{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+  .g-care-row .k b{font-size:12px;font-weight:800;color:var(--gray-900);letter-spacing:-.01em}
+  .g-care-row .k small{font-family:var(--font-display);font-size:9px;font-weight:900;letter-spacing:.08em;color:var(--gray-400);text-transform:uppercase;margin-top:3px}
+  .g-care-row .v{font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+  @media(max-width:380px){.g-care-row{grid-template-columns:100px minmax(0,1fr);gap:8px}}
   .g-spot-foot{font-size:10.5px;color:var(--gray-600);line-height:1.6;margin-top:9px;word-break:keep-all}
 
   .g-photo{position:relative;border-radius:10px;overflow:hidden;border:1.5px solid var(--black);background:var(--paper-soft);aspect-ratio:4/3}
@@ -375,9 +386,17 @@
           <div class="parents" id="gParents"></div>
         </section>
 
+        <section class="g-sec" id="gCareSec" hidden>
+          <div class="g-sec-h">
+            <h2><span class="idx">05</span> <span class="g-care-title" translate="no">케어 노트</span> <span class="g-care-en" translate="no">CARE NOTE</span></h2>
+            <span class="hint">Feeding guide</span>
+          </div>
+          <div id="gCare"></div>
+        </section>
+
         <section class="g-sec" id="gSpotSec" hidden>
           <div class="g-sec-h">
-            <h2><span class="idx">05</span> Spot analysis &amp; breeder note</h2>
+            <h2><span class="idx">06</span> Spot analysis &amp; breeder note</h2>
             <span class="hint" id="gSpotHint"></span>
           </div>
           <div id="gSpot"></div>
@@ -432,6 +451,14 @@
           </div>
           <a class="care-call" id="careConsult" href="../consult/">Health · boarding →</a>
         </div>
+
+        <section class="g-sec" id="gCareLogSec" hidden style="margin-top:14px">
+          <div class="g-sec-h">
+            <h2><span class="idx">CARE</span> <span class="g-care-title" translate="no">케어 노트</span> <span class="g-care-en" translate="no">CARE NOTE</span></h2>
+            <span class="hint">Feeding guide</span>
+          </div>
+          <div id="gCareLog"></div>
+        </section>
 
         <div id="careAlert" class="care-alert" hidden></div>
         <div class="care-stats" id="careStats"></div>
@@ -633,6 +660,80 @@
   function spotProfileFor(code) {
     if (!code) return null;
     return SPOT_BY_CODE[String(code).toUpperCase()] || null;
+  }
+
+  /* ---------------- 케어 노트 (CARE NOTE) — assets/care_notes.json (+ 크루 편집 로컬 덮어쓰기) ---------------- */
+  var CARE_FIELDS = [
+    ['schedule', '피딩일정', 'Feeding Schedule'],
+    ['method', '피딩방법', 'Feeding Method'],
+    ['staple', '주먹이', 'Staple Diet'],
+    ['diet', '사료명', 'Diet / Brand'],
+    ['supp', '영양제', 'Supplements']
+  ];
+  var CARE_MAP = {}, CARE_READY = null;
+  function loadCareNotes() {
+    if (CARE_READY) return CARE_READY;
+    CARE_READY = fetch('../assets/care_notes.json?v=20261220a').then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        var codes = (j && j.codes) || {};
+        var over = {};
+        try { over = JSON.parse(localStorage.getItem('pm_care_notes_v1') || '{}') || {}; } catch (e) { over = {}; }
+        var map = {};
+        Object.keys(codes).forEach(function (id) {
+          var e = codes[id] || {};
+          var c = {};
+          CARE_FIELDS.forEach(function (f) { c[f[0]] = String(e[f[0]] || '').trim(); });
+          [id].concat(e.aliases || []).forEach(function (a) {
+            var k = String(a || '').trim().toUpperCase();
+            if (k) map[k] = c;
+          });
+        });
+        Object.keys(over).forEach(function (id) {
+          var k0 = String(id).trim().toUpperCase();
+          var o = over[id] || {};
+          if (map[k0]) {
+            var target = map[k0];
+            CARE_FIELDS.forEach(function (f) { if (o[f[0]] != null) target[f[0]] = String(o[f[0]]).trim(); });
+          } else {
+            var c = {};
+            CARE_FIELDS.forEach(function (f) { c[f[0]] = String(o[f[0]] || '').trim(); });
+            map[k0] = c;
+          }
+        });
+        CARE_MAP = map;
+        return CARE_MAP;
+      }).catch(function () { CARE_MAP = {}; return CARE_MAP; });
+    return CARE_READY;
+  }
+  function careNoteForCode(code) {
+    var k = String(code || '').trim().toUpperCase();
+    return k ? (CARE_MAP[k] || null) : null;
+  }
+  function careHas(c) {
+    if (!c) return false;
+    for (var i = 0; i < CARE_FIELDS.length; i++) if (c[CARE_FIELDS[i][0]]) return true;
+    return false;
+  }
+  function careRowsHtml(c) {
+    return '<div class="g-care" translate="no">' + CARE_FIELDS.map(function (f) {
+      var v = c[f[0]] || '';
+      if (!v) return '';
+      return '<div class="g-care-row"><span class="k"><b>' + f[1] + '</b><small>' + f[2] + '</small></span>' +
+        '<span class="v">' + esc(v) + '</span></div>';
+    }).join('') + '</div>';
+  }
+  function renderCareSection(code) {
+    var c = careNoteForCode(code);
+    var ok = careHas(c);
+    var titles = document.querySelectorAll('.g-care-title');
+    for (var i = 0; i < titles.length; i++) titles[i].textContent = gIsEn() ? 'Care Note' : '케어 노트';
+    [['gCareSec', 'gCare'], ['gCareLogSec', 'gCareLog']].forEach(function (pair) {
+      var sec = $(pair[0]), box = $(pair[1]);
+      if (!sec || !box) return;
+      if (!ok) { sec.hidden = true; box.innerHTML = ''; return; }
+      box.innerHTML = careRowsHtml(c);
+      sec.hidden = false;
+    });
   }
   function f1(v) { return (v == null || v === '' || isNaN(v)) ? '—' : Number(v).toFixed(1); }
   /* 고객용 브리더 코멘트: ?lang=en 등 영문 모드에서는 expert_comment_en 을 우선 표시 */
@@ -895,6 +996,7 @@
 
     var ps = p.parents || {};
     $('gParents').innerHTML = parentCard('PAPA', p.sire, ps.sire) + parentCard('MAMA', p.dam, ps.dam);
+    renderCareSection(p.code || CODE);
     renderSpotSection(p.code || CODE);
 
     var acts = [];
@@ -957,6 +1059,8 @@
     $('gPhotoWrap').innerHTML = photoBlock({ photo: p.photo, code: p.name });
     $('gParents').innerHTML = parentCard('PAPA', p.sire, null) + parentCard('MAMA', p.dam, null);
     if ($('gSpotSec')) { $('gSpotSec').hidden = true; }
+    if ($('gCareSec')) { $('gCareSec').hidden = true; }
+    if ($('gCareLogSec')) { $('gCareLogSec').hidden = true; }
 
     $('gActions').innerHTML =
       '<button type="button" class="g-btn g-btn--primary" data-goto="care">Open Care Log →</button>' +
@@ -1174,7 +1278,7 @@
   /* ---------------- 부팅 ---------------- */
   (async function boot() {
     try {
-      await loadSpotProfiles();
+      await Promise.all([loadSpotProfiles(), loadCareNotes()]);
       var res;
       if (state.type === 'c') {
         res = await jsonp({ action: 'get_custom_gecko', cid: CID });
@@ -1217,6 +1321,7 @@
 
   document.addEventListener('pm:lang', function () {
     if (LAST_SPOT_CODE) renderSpotSection(LAST_SPOT_CODE);
+    if (state.type !== 'c' && state.pub) renderCareSection(state.pub.code || CODE);
     if (state.pub) $('gPhotoWrap').innerHTML = photoBlock(state.pub);
   });
   document.addEventListener('click', function (e) {

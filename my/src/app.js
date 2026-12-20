@@ -502,6 +502,20 @@
             if (k) CARE_BY_CODE[k] = c;
           });
         });
+        /* 크루 포털에서 이 브라우저에 저장한 덮어쓰기(pm_care_notes_v1)도 반영 */
+        var over = {};
+        try { over = JSON.parse(localStorage.getItem('pm_care_notes_v1') || '{}') || {}; } catch (e) { over = {}; }
+        Object.keys(over).forEach(function (id) {
+          var k = String(id || '').trim().toUpperCase();
+          var o = over[id] || {};
+          if (CARE_BY_CODE[k]) {
+            CARE_FIELDS.forEach(function (f) { if (o[f.key] != null) CARE_BY_CODE[k][f.key] = String(o[f.key]).trim(); });
+          } else {
+            var c2 = emptyCare();
+            CARE_FIELDS.forEach(function (f) { c2[f.key] = String(o[f.key] || '').trim(); });
+            CARE_BY_CODE[k] = c2;
+          }
+        });
         return CARE_BY_CODE;
       }).catch(function () { CARE_BY_CODE = {}; return CARE_BY_CODE; });
     return CARE_PROMISE;
@@ -570,21 +584,21 @@
 
   /* ---------------- 케어노트 카드 ---------------- */
   function careRowsHtml(c, onlyFilled) {
-    return CARE_FIELDS.map(function (f) {
+    return '<div class="care-rows" translate="no">' + CARE_FIELDS.map(function (f) {
       var v = c[f.key] || '';
       if (onlyFilled && !v) return '';
       return '<div class="care-row' + (v ? '' : ' is-empty') + '">' +
         '<span class="ck"><b>' + f.ko + '</b><small>' + f.label + '</small></span>' +
         '<span class="cv">' + (v ? esc(v) : '—') + '</span></div>';
-    }).join('');
+    }).join('') + '</div>';
   }
   function careCardHtml(g) {
     var c = parseCare(g.notes);
     var has = !careEmpty(c);
     return '<div class="sec care-card" id="careCard">' +
-      '<div class="sec-h"><h2><span class="idx" translate="no">CARE</span><span translate="no">케어노트 · CARE NOTE</span></h2>' +
+      '<div class="sec-h"><h2><span translate="no">케어노트 · CARE NOTE</span></h2>' +
         '<button type="button" class="care-edit" data-act="edit">✏️ Edit</button></div>' +
-      '<div class="care-rows">' + careRowsHtml(c) + '</div>' +
+      careRowsHtml(c) +
       (has ? '' : '<p class="tiny" style="margin-top:8px">No care note yet. Tap Edit to add feeding schedule, method, staple diet, brand and supplements.</p>') +
     '</div>';
   }
@@ -764,7 +778,7 @@
         '<div class="hcare-top"><b>' + esc(g.name || 'Unnamed') + '</b>' +
           '<span>' + esc([g.morph, sexText(g.sex)].filter(Boolean).join(' · ')) + '</span>' +
           '<span class="hcare-go">→</span></div>' +
-        '<div class="care-rows">' + careRowsHtml(c, true) + '</div>' +
+        careRowsHtml(c, true) +
       '</div>';
     }).join('');
   }
@@ -1055,7 +1069,7 @@
       d._care = cn;
       var cnHtml = (cn && !careEmpty(cn))
         ? '<div class="lk-care"><div class="lk-care-h" translate="no">케어노트 · CARE NOTE</div>' +
-            '<div class="care-rows">' + careRowsHtml(cn) + '</div>' +
+            careRowsHtml(cn) +
             '<p class="tiny" style="margin-top:6px">Breeder care note will be added as the default.</p></div>'
         : '';
       var html = '<div class="lk-card">' +
@@ -1317,7 +1331,7 @@
             for (var i = 0; i < S.geckos.length; i++) if (S.geckos[i].gecko_id === d.gecko.gecko_id) S.geckos[i] = d.gecko;
             closeSheet(); renderAll(); toast('Saved');
           }).catch(function (e) { msg('gMsg', e.message, 'err'); })
-            .then(function () { $('gSave').disabled = false; });
+            .then(function () { if ($('gSave')) $('gSave').disabled = false; });
         };
       });
   }

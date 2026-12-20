@@ -10,13 +10,13 @@
   }
   .gx-sec{margin:0 0 14px}
   .gx-sec[hidden]{display:none}
-  #edPhotos,#edSpot,#edParents{
+  #edPhotos,#edSpot,#edParents,#edCare{
     position:relative; overflow:hidden; color:var(--gx-txt);
     background:linear-gradient(168deg,#121512 0%,#0A0C0A 100%);
     border:1px solid var(--gx-line); border-radius:16px; padding:14px 13px 13px;
     box-shadow:0 14px 30px -18px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.05);
   }
-  #edPhotos::before,#edSpot::before,#edParents::before{
+  #edPhotos::before,#edSpot::before,#edParents::before,#edCare::before{
     content:""; position:absolute; left:14px; right:14px; top:0; height:1.5px;
     background:linear-gradient(90deg,var(--gx-neon) 0%,var(--gx-neon-line) 24%,transparent 68%);
     opacity:.9; pointer-events:none;
@@ -203,3 +203,19 @@
   .cards .card .card-top{padding-right:30px}
   .cards .card .card-nm,.cards .card .card-sub,.cards .card .card-memo{min-width:0;max-width:100%;overflow-wrap:anywhere}
   .cards .card .card-foot{flex-wrap:wrap;row-gap:3px}
+
+  /* ---- 케어 노트 (CARE NOTE) ---- */
+  .gx-care-grid{display:grid;grid-template-columns:1fr;gap:7px}
+  .gx-care-f{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px;align-items:center;min-width:0}
+  .gx-care-f .k{display:flex;flex-direction:column;min-width:0;line-height:1.2}
+  .gx-care-f .k b{font-size:11px;font-weight:800;color:var(--gx-txt);letter-spacing:-.01em}
+  .gx-care-f .k small{font-family:var(--font-display);font-size:8px;font-weight:800;letter-spacing:.06em;color:var(--gx-dim);text-transform:uppercase;margin-top:2px}
+  .gx-care-inp{width:100%;min-width:0;height:38px;padding:0 10px;border-radius:9px;border:1px solid var(--gx-line2);
+    background:var(--gx-dark);color:var(--gx-txt);font-family:inherit;font-size:12.5px;font-weight:600;outline:none}
+  .gx-care-inp::placeholder{color:var(--gx-dim);font-weight:500}
+  .gx-care-inp:focus{border-color:var(--gx-neon);box-shadow:0 0 0 2px var(--gx-neon-soft)}
+  .gx-care-foot{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:10px}
+  .gx-care-save{flex:none;height:34px;padding:0 13px;border-radius:999px;border:1px solid var(--gx-neon-line);
+    background:var(--gx-neon);color:#081008;font-family:inherit;font-size:11.5px;font-weight:900;cursor:pointer}
+  .gx-care-msg{font-size:9.5px;font-weight:600;color:var(--gx-mut);line-height:1.5;flex:1;min-width:120px;word-break:keep-all}
+  .gx-care-msg.ok{color:var(--gx-neon-ink)}

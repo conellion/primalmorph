@@ -333,9 +333,8 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.55}
 .care-presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .chip--sm{padding:6px 11px;min-height:32px;font-size:11.5px}
 .care-preset.on{background:var(--lime);border-color:var(--lime-deep);color:#0B0B0B}
-.lk-care{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--paper-soft)}
-.lk-care-h{font-family:var(--font-display);font-size:10px;font-weight:700;letter-spacing:.14em;color:var(--lime-deep);margin-bottom:8px}
-.hcare-card{border:1px solid var(--line);border-radius:12px;padding:12px;background:#FCFCFA;cursor:pointer}
+.lk-care{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--paper-soft)}.lk-care-h{font-family:var(--font-display);font-size:10px;font-weight:700;letter-spacing:.14em;color:var(--lime-deep);margin-bottom:8px}
+.hcare-card{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--paper-soft);cursor:pointer}
 .hcare-card+.hcare-card{margin-top:8px}
 .hcare-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:8px}
 .hcare-top b{font-family:var(--font-display);font-size:15px;font-weight:600;letter-spacing:-.01em}
