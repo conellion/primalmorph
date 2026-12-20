@@ -437,7 +437,7 @@
         '</div>' +
       '</div>' +
       '<div class="sec">' +
-        '<div class="sec-h"><h2><span class="idx">INFO</span> Record</h2><span class="hint">' + (recs.length ? recs.length + ' records' : 'No records') + '</span></div>' +
+        '<div class="sec-h"><h2><span class="idx" translate="no">INFO</span> Record</h2><span class="hint">' + (recs.length ? recs.length + ' records' : 'No records') + '</span></div>' +
         '<dl class="kv">' +
           '<dt>Morph</dt><dd>' + esc(g.morph || '—') + '</dd>' +
           '<dt>Sex</dt><dd>' + sexText(g.sex) + '</dd>' +

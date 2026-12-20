@@ -18,24 +18,26 @@
 <meta name="apple-mobile-web-app-title" content="PRIMAL MORPH">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/seminarium.css?v=14">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/seminarium.css?v=20261220d">
 <style>
   /* index — locked (coming soon) card */
   .p-home .card--wide{grid-column:1/-1}
   .p-home .card--soon{cursor:default;opacity:.78}
-  .p-home .card--soon:hover{transform:none;border-color:rgba(243,235,216,.13);box-shadow:var(--glass-shadow)}
+  .p-home .card--soon:hover{transform:none;border-color:var(--gold-line);box-shadow:var(--glass-shadow)}
   .p-home .card--soon:hover::after{opacity:0}
   .p-home .card--soon h3{color:var(--ivory-3)}
-  .p-home .card--soon .d{color:rgba(243,235,216,.48)}
-  .p-home .card--soon .go{margin-top:16px}
+  .p-home .card--soon .d{color:var(--ivory-4)}
+  .p-home .card--soon .go{margin-top:18px}
   .p-home .card--soon .soon-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;
-    font-family:var(--font-display);font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
-    background:rgba(224,138,60,.16);border:1px solid rgba(240,178,104,.5);color:var(--amber-2)}
-  .p-home .card--soon .soon-badge::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--amber-2)}
-  .p-home .card--soon .soon-ko{font-family:var(--font-sans);font-size:11px;letter-spacing:.06em;color:var(--ivory-4)}
+    font-family:var(--font-num);font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+    background:rgba(218,165,90,.12);border:1px solid var(--gold-line-2);color:var(--gold-2)}
+  .p-home .card--soon .soon-badge::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold-2)}
+  .p-home .card--soon .soon-ko{font-family:var(--font-sans);font-size:11px;letter-spacing:0;color:var(--ivory-4)}
   .p-home .sh nav[aria-label], .p-home .sh nav{flex-wrap:wrap}
-  @media (max-width:1040px){ .p-home .sh nav{gap:15px;font-size:10.5px;letter-spacing:.16em} }
+  @media (max-width:1040px){ .p-home .sh nav{gap:15px;font-size:10.5px;letter-spacing:.12em} }
 </style>
 </head>
 <body class="p-home">

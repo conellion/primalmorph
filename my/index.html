@@ -15,9 +15,12 @@
 <meta name="apple-mobile-web-app-title" content="My Collection">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/my.css?v=20261220a">
-<link rel="stylesheet" href="../assets/seminarium.css?v=14">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/my.css?v=20261220d">
+<link rel="stylesheet" href="../assets/seminarium.css?v=20261220d">
 </head>
 <body class="p-my" id="top">
 <script src="../assets/i18n.js?v=20261220a"></script>
@@ -162,7 +165,7 @@
         <button type="button" class="back" id="backBtn">← Specimens</button>
         <div id="detail"></div>
         <div class="sec">
-          <div class="sec-h"><h2><span class="idx">LOG</span> Care record</h2><span class="hint" id="recCount"></span></div>
+          <div class="sec-h"><h2><span class="idx" translate="no">LOG</span> Care record</h2><span class="hint" id="recCount"></span></div>
           <div class="chips" id="recTypes"></div>
           <div id="recFields"></div>
           <div class="field">
@@ -173,7 +176,7 @@
           <p class="msg" id="recMsg"></p>
         </div>
         <div class="sec">
-          <div class="sec-h"><h2><span class="idx">TIMELINE</span> Timeline</h2><span class="hint" id="tlHint"></span></div>
+          <div class="sec-h"><h2><span class="idx" translate="no">TIMELINE</span> Timeline</h2><span class="hint" id="tlHint"></span></div>
           <div class="tl" id="timeline"></div>
         </div>
       </div>
@@ -181,7 +184,7 @@
       <!-- ---------- 허스번드리 ---------- -->
       <div id="tab-husbandry" hidden>
         <div class="sec" style="margin-top:0">
-          <div class="sec-h"><h2><span class="idx">BREEDING</span> Calendar</h2><span class="hint" id="hwHint"></span></div>
+          <div class="sec-h"><h2><span class="idx" translate="no">BREEDING</span> Calendar</h2><span class="hint" id="hwHint"></span></div>
           <div id="husbandry"></div>
         </div>
         <p class="tiny" style="margin-top:10px">
@@ -192,7 +195,7 @@
       <!-- ---------- QR 라벨 ---------- -->
       <div id="tab-labels" hidden>
         <div class="sec" style="margin-top:0">
-          <div class="sec-h"><h2><span class="idx">SIZE</span> Size</h2><span class="hint">Nemonic 203dpi</span></div>
+          <div class="sec-h"><h2><span class="idx" translate="no">SIZE</span> Size</h2><span class="hint">Nemonic 203dpi</span></div>
           <div class="lbl-sizes" id="lbSizes"></div>
           <div class="lbl-custom" id="lbCustom" hidden>
             <label>W (mm)<input class="inp" id="lbW" type="number" min="20" max="210" step="1" value="60"></label>
@@ -200,11 +203,11 @@
           </div>
         </div>
         <div class="sec">
-          <div class="sec-h"><h2><span class="idx">PICK</span> Specimens</h2><span class="hint" id="lbCount"></span></div>
+          <div class="sec-h"><h2><span class="idx" translate="no">PICK</span> Specimens</h2><span class="hint" id="lbCount"></span></div>
           <div id="lbList"></div>
         </div>
         <div class="sec">
-          <div class="sec-h"><h2><span class="idx">PREVIEW</span> Preview</h2></div>
+          <div class="sec-h"><h2><span class="idx" translate="no">PREVIEW</span> Preview</h2></div>
           <div id="lbPreview"></div>
           <div class="lbl-acts">
             <button class="btn btn--primary" id="lbPrint" type="button">🖨️ Print</button>
@@ -217,14 +220,14 @@
       <!-- ---------- 설정 ---------- -->
       <div id="tab-settings" hidden>
         <div class="sec" style="margin-top:0">
-          <div class="sec-h"><h2><span class="idx">PROFILE</span> Profile</h2><span class="hint">Used for crew contact</span></div>
+          <div class="sec-h"><h2><span class="idx" translate="no">PROFILE</span> Profile</h2><span class="hint">Used for crew contact</span></div>
           <div class="field"><label for="setName">Name</label><input class="inp" id="setName" maxlength="40" autocomplete="name"></div>
           <div class="field"><label for="setPhone">Phone <span class="opt">Optional</span></label><input class="inp" id="setPhone" inputmode="tel" maxlength="30" placeholder="010-0000-0000" autocomplete="tel"></div>
           <button type="button" class="btn btn--primary" id="setSave" style="width:100%;margin-top:12px">Save</button>
           <p class="msg" id="setMsg"></p>
         </div>
         <div class="sec">
-          <div class="sec-h"><h2><span class="idx">PRIVACY</span> How records are kept</h2></div>
+          <div class="sec-h"><h2><span class="idx" translate="no">PRIVACY</span> How records are kept</h2></div>
           <ul class="tiny" style="display:grid;gap:7px">
             <li>· Records sit with <b>your Google account</b>. No other client sees them.</li>
             <li>· Private specimens stay <b>private</b>. Crew sharing is opt-in, for consult and boarding.</li>
@@ -233,7 +236,7 @@
           </ul>
         </div>
         <div class="sec">
-          <div class="sec-h"><h2><span class="idx">ACCOUNT</span> Account</h2></div>
+          <div class="sec-h"><h2><span class="idx" translate="no">ACCOUNT</span> Account</h2></div>
           <p class="tiny" id="setAccount">—</p>
           <div class="btn-row" style="margin-top:12px">
             <button type="button" class="btn btn--ghost" id="logoutBtn2">Sign out</button>
@@ -273,6 +276,6 @@
 <script src="config.js?v=20261207b"></script>
 <script src="../crew/qr.js"></script>
 <script src="../g/label.js?v=20261207g"></script>
-<script src="dist/app.min.js?v=20261220a"></script>
+<script src="dist/app.min.js?v=20261220d"></script>
 </body>
 </html>
