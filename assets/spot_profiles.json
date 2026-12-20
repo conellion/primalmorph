@@ -29,27 +29,6 @@
    "paleline_label": "페일라인(확정)",
    "analyzed_at": "2026-12-18",
    "reliable": true,
-   "value_estimate": {
-    "quick_sale": [
-     1800000,
-     2500000
-    ],
-    "consumer": [
-     3000000,
-     4500000
-    ],
-    "high_end": [
-     5000000,
-     7000000
-    ],
-    "high_end_eligible": true,
-    "high_end_label": "조건부 하이엔드",
-    "current_price": null,
-    "price_judgment": "미책정 (NFS)",
-    "basis": "페일라인 확정 성체 암컷(부 백숙 순혈페일) · 5mm↑ 21개·빅스팟 5.0·커런트 17.9 · 단 총 66개·피복률 8.2%로 밀도 낮음.",
-    "updated_at": "2026-12-20",
-    "currency": "KRW"
-   },
    "size_class": "adult",
    "potential_score": null,
    "aliases": [
@@ -58,9 +37,7 @@
    ],
    "expert_comment": "페일 옐로우와 크림이 은은하게 배어 있는 밝은 베이스 위로, 짙은 딥잉크 스팟이 또렷하게 박혀 있는 페일라인 슈퍼달마시안입니다. 3mm가 넘는 딥잉크 스팟이 33개, 그중 5mm 이상의 굵은 잉크도 20개에 달할 만큼 밀도가 높고, 머리와 꼬리 양쪽에 고르게 나뉜 분포가 안정적인 밸런스를 이룹니다. 순혈페일 부계 백숙의 혈통을 이어받아, 성체가 된 지금도 맑은 베이스와 굵은 잉크의 조화가 돋보이는 개체입니다.",
    "expert_comment_en": "A paleline Super Dalmatian with a soft pale-yellow and cream base, punctuated by crisp deep-ink spots. With 33 deep-ink spots over 3mm — 20 of them 5mm or larger — the density is impressive, and the even spread from head to tail gives the whole body a balanced rhythm. Carrying the lineage of the pure-pale sire Baeksuk, this adult female shows a lovely harmony of bright base and bold ink.",
-   "internal_comment": "총 66개 스팟 중 3mm 이상 진한 잉크가 33개(5mm 이상 20개)로, 조밀한 표본에 비해 굵은 잉크 비중이 높습니다. 유효 발색 유지율 72.7%·체표 피복률 8.2%이며 머리 11·등 9·꼬리 16개로 머리와 꼬리 양쪽에 스팟이 나뉘어 분포 밸런스가 양호합니다. 아토리 백숙(오레오×시아 순혈페일) × 로코(부 삼백) 조합의 페일라인 확정 개체로, 2024-05-23 해칭한 페일 옐로우·크림 베이스 암컷입니다. 커런트 17.9점(20점 만점)으로 현재 발현이 뛰어나며, 페일라인 혈통에 굵은 잉크를 얹은 점이 가장 큰 강점입니다(다만 Cuma와 부계 반형매·모계 사촌 관계로 교배는 피해야 합니다).",
    "expert_comment_at": "2026-12-20",
-   "internal_comment_at": "2026-12-20",
    "ratings": {
     "big_spot": 5.0,
     "density": 3.0,
@@ -98,24 +75,6 @@
    "paleline_label": "",
    "analyzed_at": "2026-12-18",
    "reliable": true,
-   "value_estimate": {
-    "quick_sale": [
-     100000,
-     150000
-    ],
-    "consumer": [
-     180000,
-     300000
-    ],
-    "high_end": null,
-    "high_end_eligible": false,
-    "high_end_label": "",
-    "current_price": null,
-    "price_judgment": "미책정 (경매 낙찰)",
-    "basis": "페일라인 달마시안 해치링 암컷(잉키드 백경×율화·달주방 경매 낙찰) · 커런트 5.1·포텐셜 7.1·6g → 성장 잠재 반영.",
-    "updated_at": "2026-12-20",
-    "currency": "KRW"
-   },
    "size_class": "hatchling",
    "potential_score": 7.1,
    "aliases": [
@@ -124,9 +83,7 @@
    ],
    "expert_comment": "차분한 탠 컬러의 베이스에 작은 스팟이 하나둘 올라오기 시작한 페일라인 달마시안입니다. 7월 말 해칭한 어린 베이비로, 순혈페일 부계 백경의 혈통을 이어받아 앞으로의 잉크 발현이 기대되는 성장주입니다. 지금은 옆구리를 중심으로 잔잔한 스팟이 자리 잡는 단계라, 자라며 완성될 모습을 함께 지켜볼 수 있는 개체입니다.",
    "expert_comment_en": "A paleline Dalmatian on a calm tan base, where tiny spots are just beginning to rise. Hatched in late July as a young baby, she carries the lineage of the pure-pale sire Baekgyeong, and her ink is expected to develop beautifully as she grows. Right now the soft spots are settling along her flanks — a lovely specimen to watch come into her own.",
-   "internal_comment": "2026-07-28 해칭한 6g 베이비로, 사진 분석에서 3mm 이상 스팟은 1개(칠리스팟)뿐이고 딥잉크는 아직 잡히지 않고 있습니다. 체표 피복률 4.9%로 측복부·사지 쪽에만 스팟이 보이며, 어린 해치링 체급에서 나온 현재 수치(커런트 5.1점·포텐셜 7.1점, 20점 만점)는 성장에 따라 크게 달라질 수 있습니다. 잉키드 이희주님의 백경(순혈페일 메인, 바나나×마릴린) × 율화(망고×애플) 조합으로, 페일라인 달마시안이지만 밝은 베이스는 아니라는 점이 브리더 설명으로 확인됩니다. 달주방 [24회차] 경매로 낙찰된 암컷으로 등록된 개체이며, 아직 발현 초기여서 앞으로의 잉크스팟 성장을 지켜봐야 합니다.",
    "expert_comment_at": "2026-12-20",
-   "internal_comment_at": "2026-12-20",
    "ratings": {
     "big_spot": 1.0,
     "density": 2.0,
@@ -164,24 +121,6 @@
    "paleline_label": "페일라인 가능",
    "analyzed_at": "2026-12-18",
    "reliable": true,
-   "value_estimate": {
-    "quick_sale": [
-     150000,
-     220000
-    ],
-    "consumer": [
-     250000,
-     380000
-    ],
-    "high_end": null,
-    "high_end_eligible": false,
-    "high_end_label": "",
-    "current_price": 350000,
-    "price_judgment": "소비자가 상단 적정 (현 책정 35만)",
-    "basis": "페일라인 가능 성체 수컷(부 백숙 순혈페일) · 유지율 96.2%(선명도 5.0)·3mm↑ 13개(5mm↑ 1개)·커런트 11.8.",
-    "updated_at": "2026-12-20",
-    "currency": "KRW"
-   },
    "size_class": "adult",
    "potential_score": null,
    "aliases": [
@@ -191,9 +130,7 @@
    ],
    "expert_comment": "크림과 옐로우가 부드럽게 어우러진 베이스 위에, 짙고 균일한 딥잉크 스팟이 또렷하게 박혀 있는 슈퍼달마시안입니다. 스팟 수는 많지 않지만 3mm가 넘는 13개 모두가 흐림 없이 선명하게 유지되어, 단정하고 고급스러운 인상을 줍니다. 순혈페일 부계 백숙의 혈통을 이은 성체 수컷으로, 머리와 목을 중심으로 차분하게 완성된 개체입니다.",
    "expert_comment_en": "A Super Dalmatian with a soft cream-and-yellow base, marked by deep, even ink spots that stand out cleanly. The spot count is modest, yet all 13 spots over 3mm hold their ink without fading, giving him a neat, refined look. An adult male carrying the lineage of the pure-pale sire Baeksuk, he is quietly finished with the pattern centered along his head and neck.",
-   "internal_comment": "총 53개 스팟 중 3mm 이상 13개가 전부 진한 잉크이고 유효 발색 유지율 96.2%입니다. 5mm 이상은 1개뿐이며 머리 5·목·어깨 3·등 4·측복부·사지 1개로 머리·목 쪽에 몰려 있고 꼬리에는 스팟이 없어 분포는 보통 수준입니다. 아토리 백숙(순혈페일) × 키엘(부 삼백×얼룩) 조합으로 페일라인 가능성이 있는 2024-05-15 해칭 수컷이며, 한글명은 벡입니다. 커런트 11.8점(20점 만점)으로 스팟 수는 많지 않지만, 잉크 하나하나가 짙고 균일하게 유지되는 점과 페일라인 혈통이 강점입니다(Cuma와 부계 반형매·모계 사촌이므로 교배는 피해야 합니다).",
    "expert_comment_at": "2026-12-20",
-   "internal_comment_at": "2026-12-20",
    "ratings": {
     "big_spot": 2.5,
     "density": 3.0,
@@ -231,24 +168,6 @@
    "paleline_label": "",
    "analyzed_at": "2026-12-18",
    "reliable": true,
-   "value_estimate": {
-    "quick_sale": [
-     250000,
-     400000
-    ],
-    "consumer": [
-     500000,
-     800000
-    ],
-    "high_end": null,
-    "high_end_eligible": false,
-    "high_end_label": "",
-    "current_price": null,
-    "price_judgment": "미책정 (NFS)",
-    "basis": "BOBA Lilly Cream/Cappuccino 유체 수컷·부 슈페너(HigherExotics)·모 ZenGex 보바 1호 국내 최초 수입 릴리화이트 · 달마시안 스팟 점수(1.6) 적용 모프 아님 — 혈통·모프 가치 중심.",
-    "updated_at": "2026-12-20",
-    "currency": "KRW"
-   },
    "size_class": "juvenile",
    "potential_score": 4.3,
    "aliases": [
@@ -257,9 +176,7 @@
    ],
    "expert_comment": "크림 빛 베이스 위로 보바 비딩이 차곡차곡 내려앉는 BOBA Lilly 라인의 유체 수컷입니다. 아직 어린 단계라 머리 쪽에 작은 스팟이 먼저 드러나고 있지만, 레드·브라운 계열의 스팟이 앞으로 어떻게 퍼질지 기대가 큰 혈통입니다. 부 슈페너와 모 릴리화이트의 조합으로 태어나, 자라면서 완성될 독특한 패턴이 매력적인 개체입니다.",
    "expert_comment_en": "A young male of the BOBA Lilly line, with BOBA beading settling across a creamy base. Still early in his growth, small spots are showing first around the head, while the red and brown spotting he carries promises much more to come. Born from the pairing of Sphyner and Lily White, he is an intriguing specimen whose one-of-a-kind pattern will unfold with age.",
-   "internal_comment": "총 38개의 스팟이 있지만 대부분 3mm 미만이고, 3mm 이상 스팟 3개는 모두 오일·흐림 계열이라 달마시안 잉크스팟 기준에서는 아직 수치가 낮습니다. 머리 쪽에만 3개가 몰려 있고 꼬리·측복부에는 스팟이 없는 유체(juvenile) 단계입니다. HigherExotics 슈페너(카푸치노) × 릴리화이트(북미 ZenGex 보바 라인 국내 최초 수입, 45g) 조합의 BOBA Lilly로, 퓨카(Pwykka: 칼빈클라임×아즈라엘) BOBA 혈통을 이어받은 상급 개체입니다. 커런트 1.6점·포텐셜 4.3점(20점 만점)은 유체 기준 수치이며, 보바 비딩과 레드·브라운 스팟이 앞으로 어떻게 커질지가 관전 포인트입니다.",
    "expert_comment_at": "2026-12-20",
-   "internal_comment_at": "2026-12-20",
    "ratings": {
     "big_spot": 0.5,
     "density": 2.0,
@@ -296,24 +213,6 @@
    "paleline_label": "논페일(표기 없음)",
    "analyzed_at": "2026-12-18",
    "reliable": true,
-   "value_estimate": {
-    "quick_sale": [
-     220000,
-     280000
-    ],
-    "consumer": [
-     350000,
-     500000
-    ],
-    "high_end": null,
-    "high_end_eligible": false,
-    "high_end_label": "",
-    "current_price": 450000,
-    "price_judgment": "소비자가 상단 적정 (현 책정 45만)",
-    "basis": "성체 암컷·아토리 삼백×현미(논페일) · 커런트 12.5·3mm↑ 13개(5mm↑ 2개)·총 112개·유지율 83.0%·밸런스 4.0.",
-    "updated_at": "2026-12-20",
-    "currency": "KRW"
-   },
    "size_class": "adult",
    "potential_score": null,
    "aliases": [
@@ -323,9 +222,7 @@
    ],
    "expert_comment": "크림과 화이트 베이스 위로 잔점이 촘촘히 깔리고, 그 사이로 짙은 딥잉크 스팟이 또렷하게 포인트를 주는 슈퍼달마시안입니다. 머리부터 옆구리까지 스팟이 고르게 퍼져 어느 각도에서 봐도 균형 잡힌 인상을 주며, 스팟 하나하나가 흐려지지 않고 짙게 유지됩니다. 부 삼백과 모 현미의 조합에서 태어난 성체 암컷으로, 깔끔한 스팟 밸런스가 매력입니다.",
    "expert_comment_en": "A Super Dalmatian with fine speckling densely scattered across a cream-and-white base, accented by crisp deep-ink spots. The pattern spreads evenly from head to flank for a balanced look from every angle, and each spot holds its dark, clear tone. An adult female from the pairing of Sambaek and Hyunmi, she charms with her clean, well-balanced spotting.",
-   "internal_comment": "총 112개 스팟 중 3mm 이상 13개(딥잉크 11개·칠리스팟 2개, 5mm 이상 2개)이고, 유효 발색 유지율 83.0%입니다. 머리 5·목·어깨 2·등 3·측복부·사지 3개로 꼬리 스팟 없이 전신에 고르게 퍼진 분포(밸런스 양호)입니다. 아토리 삼백(유럽 수입, GeckoRs Laciaty의 아들·Evan 부개체) × 현미 조합의 2022-10-31 해칭 암성체이며, 페일 표기는 없는 논페일 라인입니다. 커런트 12.5점(20점 만점)으로 스팟 수는 적지만 잉크 유지력이 높고, Cuma의 외조부 삼백의 혈연(도트는 쿠마의 이복형제)으로서 라인 가치가 있습니다.",
    "expert_comment_at": "2026-12-20",
-   "internal_comment_at": "2026-12-20",
    "ratings": {
     "big_spot": 3.0,
     "density": 4.0,
@@ -363,27 +260,6 @@
    "paleline_label": "미확인",
    "analyzed_at": "2026-12-18",
    "reliable": true,
-   "value_estimate": {
-    "quick_sale": [
-     2800000,
-     3800000
-    ],
-    "consumer": [
-     4500000,
-     6500000
-    ],
-    "high_end": [
-     7000000,
-     10000000
-    ],
-    "high_end_eligible": true,
-    "high_end_label": "조건부 하이엔드",
-    "current_price": 7000000,
-    "price_judgment": "하이엔드호가 하단 (현 책정 700만)",
-    "basis": "커런트 19.1(2위)·빅스팟 5.0·3mm↑ 71개(공동 1위)·5mm↑ 30개·밸런스 5.0 · Crestie King×Mr. Spotty 수컷(Zeus 조카).",
-    "updated_at": "2026-12-20",
-    "currency": "KRW"
-   },
    "size_class": "adult",
    "potential_score": null,
    "aliases": [
@@ -393,9 +269,7 @@
    ],
    "expert_comment": "크림과 옐로우 베이스 가득, 3mm가 넘는 딥잉크 스팟이 60개 넘게 풍성하게 터진 슈퍼달마시안입니다. 5mm 이상의 굵은 잉크도 27개나 되고, 머리부터 꼬리까지 여백 없이 이어지는 전신 밸런스가 압도적이며, 잉크 하나하나가 짙고 선명하게 유지되는 것이 완성형 성체의 품격을 보여 줍니다. 부 문과 모 아이스 사이에서 태어난 성체 수컷으로, Mr. Spotty·Crestie King 라인의 안정된 혈통과 뛰어난 발현을 함께 갖춘 개체입니다.",
    "expert_comment_en": "A Super Dalmatian bursting with deep-ink spots over a cream-and-yellow base — more than 60 over 3mm, with 27 bold spots at 5mm or larger. The pattern runs from head to tail with almost no bare space, an overwhelming full-body balance where every spot stays dark and clear, showing the polish of a finished adult. Born from Moon and Ice, this adult male carries the steady Mr. Spotty and Crestie King lines alongside striking expression.",
-   "internal_comment": "총 129개 스팟 중 3mm 이상 진한 잉크가 67개(5mm 이상 27개)로, 개체 수·굵은 잉크 수 모두 전체 상위권입니다. 유효 발색 유지율 80.6%·체표 피복률 20.9%에 머리 27·등 14·측복부·사지 15·꼬리 13개로 머리부터 꼬리까지 전신 균형이 매우 좋은 분포입니다. 젤리엄마(@jjellyumma)의 문(Moon, Crestie King Bullseye×Penelope 잉크블롯 달마시안) × 아이스(Ice, Mr. Spotty × Venus — 게코도니아 Zeus와 동배) 조합으로 해칭일 미기재, 원명 유성이며, 완전한 Crestie King × Mr. Spotty 정통 해외 잉크라인입니다. 커런트 19.1점(20점 만점)으로 현재 스팟 발현만 보면 전체 최상위권이며, Zeus의 직계 조카인 만큼 Zeus 직계 자손 암컷과는 근친을 피하고 ATHUR·Helene·백숙·티리엘·우유 라인 암컷과의 아웃크로스에 최적인 수컷입니다.",
    "expert_comment_at": "2026-12-20",
-   "internal_comment_at": "2026-12-20",
    "ratings": {
     "big_spot": 5.0,
     "density": 4.5,
@@ -440,27 +314,6 @@
    "paleline_label": "페일라인 가능성(추정)",
    "analyzed_at": "2026-12-20",
    "reliable": true,
-   "value_estimate": {
-    "quick_sale": [
-     450000,
-     550000
-    ],
-    "consumer": [
-     800000,
-     1000000
-    ],
-    "high_end": [
-     1300000,
-     1800000
-    ],
-    "high_end_eligible": true,
-    "high_end_label": "조건부 하이엔드",
-    "current_price": 1800000,
-    "price_judgment": "하이엔드호가 상단 (호가 · 협의 전제)",
-    "basis": "레드 슈퍼달마시안 성체 암컷 · 커런트 18.9/20(전체 3위) · 칠리스팟 3mm↑ 18개·유효 발색 유지율 100%(전체 1위) · 크레뱅이 라인. 확인 부모 공란·5mm↑ 원 1개 한계로 하이엔드호가 상단은 네고 전제.",
-    "updated_at": "2026-12-20",
-    "currency": "KRW"
-   },
    "size_class": "adult",
    "potential_score": null,
    "aliases": [
@@ -469,9 +322,7 @@
    ],
    "expert_comment": "화이트와 크림 베이스 위로 따뜻한 레드 칠리스팟이 머리부터 꼬리 끝까지 빈틈없이 올라온 레드 슈퍼달마시안입니다. 잔점까지 헤아리면 170개가 넘는 레드 스팟이 전신을 채우고, 3mm 이상 굵은 스팟도 18개에 가장 큰 스팟은 6.9mm에 이릅니다. 사진 여섯 장 어느 각도에서 봐도 레드 스팟이 촘촘하게 퍼진 레드 컨페티 룩이 돋보이며, 붉은 빛이 흐려지지 않고 선명하게 유지된 성체 암컷으로 희소성이 높은 레드 슈퍼달마시안의 매력을 담은 개체입니다.",
    "expert_comment_en": "A Red Super Dalmatian covered from head to tail in warm red chili spots over a white-and-cream base. Counting even the tiniest dots, well over 170 red spots fill her body, with 18 bold spots over 3mm and the largest reaching about 6.9mm. The pattern reads as a dense red-confetti look from every one of her six photos, and the vivid red stays sharp throughout — an adult female carrying the rare appeal of a Red Super Dalmatian.",
-   "internal_comment": "2026-01-13 해칭한 성체 암컷(레드 슈퍼달마시안 · 크레뱅이 레드슈달 라인). 2026-12-20 레드 채널(Lab a*≥7) 정밀 재측정으로 대표 사진(실물1, 좌측면) 기준 총 173개 스팟 확인 — 레드 칠리스팟 155개 + 딥잉크(흑갈색) 18개, 오일·흐림 0개. 기존 53개(칠리 45·오일 8)는 ① 명도(V) 기반 적색 임계값(H≤14·S≥95·V≥90)이 저채도·암적색 칠리스팟과 잔점을 대량 누락하고 ② 체표 마스크가 뒷다리·발 전체를 제외했으며 ③ 눈(5.1mm)·발가락 틈 그림자 등이 오일로 잘못 잡힌 결과였습니다. 재측정 기준 3mm↑ 18개(칠리 17·5mm↑ 1, 최대 6.86mm — 백부 중앙의 세로로 긴 빅스팟), 체표 피복률 7.54%·3mm↑ 피복률 3.09%, 전신 밸런스 0.881(유효 스팟 분포 머리 35·목·어깨 21·등 50·측복부·사지 55·꼬리 12 / 3mm↑는 머리 3·목·어깨 2·등 10·측복부·사지 3), 유효 발색 유지율 100.0%(검출 스팟 전량이 레드 칠리·딥잉크로 흐림 없음). 레드 베이스 대비 보정(유효 크기 ×1.15) 적용 시 3mm↑ 21개(5mm↑ 3개). 다각도 교차검증(실물 2~6, 동일 레드 채널): 실물2(좌측 전신+꼬리 전체) 꼬리 구간 레드 15개로 실물1 프레임에 잘린 꼬리 끝 약 7개(모두 3mm 미만) 추가 확인 → 좌측면 전신 약 180개, 실물3(등면 근접) 160개, 실물4(우측 등면) 130개, 실물5 124개, 실물6 142개 수준으로 전신 밀집 확인. 레드컨페티/레드슈달 희소 가중(×1.5) 반영 커런트 18.9점(20점 만점, 100점 환산 94.4)이며, 별점은 빅스팟 4.0·밀도 4.0·선명도 5.0·밸런스 4.5(빅스팟은 레드 베이스 대비 보정 유효 크기 기준). 성체이므로 포텐셜 미표시. 크레뱅이 레드슈달 라인(레드/화이트포트홀, MILE·CHICHI·THINGAMAJIG 계열)으로, 해칭 시기로 볼 때 잉키드 페일라인 Yeli × 크레뱅이 수컷(Jackson/CHICHI) 자손일 가능성이 있는 '페일라인+레드스팟' 후보로 추정되며 정확한 부모는 크레뱅이 확인이 필요합니다. 체표 피복률 7.5%의 잔점 위주 개체이나 레드 라인의 귀한 브리딩 자원입니다.",
    "expert_comment_at": "2026-12-20",
-   "internal_comment_at": "2026-12-20",
    "ratings": {
     "big_spot": 4.0,
     "density": 4.0,
@@ -512,24 +363,6 @@
    "paleline_label": "",
    "analyzed_at": "2026-12-18",
    "reliable": true,
-   "value_estimate": {
-    "quick_sale": [
-     120000,
-     200000
-    ],
-    "consumer": [
-     220000,
-     350000
-    ],
-    "high_end": null,
-    "high_end_eligible": false,
-    "high_end_label": "",
-    "current_price": null,
-    "price_judgment": "미책정 (NFS)",
-    "basis": "성체 암컷·잉키드 묵향×다홍 · 컨페티(레드)지만 유효 발색 유지율 21.2%·3mm↑ 4개 전부 오일로 스팟 약함 · 무정란 이력.",
-    "updated_at": "2026-12-20",
-    "currency": "KRW"
-   },
    "size_class": "adult",
    "potential_score": null,
    "aliases": [
@@ -538,9 +371,7 @@
    ],
    "expert_comment": "차분한 레드·로즈 톤의 베이스 위에 레드와 잉크, 오일 스팟이 한데 어우러진 컨페티 달마시안입니다. 스팟의 크기보다 베이스의 발색이 주인공인 개체로, 붉고 따뜻한 컬러가 한층 깊고 풍부한 인상을 줍니다. 부 묵향과 모 다홍의 조합에서 태어난 성체 암컷으로, 산란까지 경험해 레드·컨페티 계열의 다음 세대를 이어 갈 수 있는 귀한 개체입니다.",
    "expert_comment_en": "A Confetti Dalmatian blending red, ink and oil spots over a calm red-rose base. Here the base color is the star more than the spots, with a warm red depth that gives her a rich, layered look. Born from Mukhyang and Dahong, this adult female has already laid and is ready to carry the red and confetti line into the next generation.",
-   "internal_comment": "총 52개의 스팟 중 3mm 이상은 4개(5mm 이상 2개)로 모두 오일·흐림 계열이고 진한 잉크는 없습니다. 머리 1·등 1·측복부·사지 2개로 스팟 수는 적지만, 레드 베이스 위에 레드·오일·잉크 스팟이 섞인 컨페티 달마시안으로 스팟 자체보다 베이스 발색이 주인공인 개체입니다. 잉키드 이희주님의 묵향(묵화×매화, Spot On Geckos francesca 라인) × 다홍(원명 빵빵) 조합으로 2025-07-14 해칭, 42g 성체 암컷이며 무정란 산란 이력이 있어 다음 시즌 바로 투입이 가능합니다. 달마시안 잉크 점수(커런트 3.3점, 20점 만점 · 유효 발색 유지율 21.2%)는 낮지만, 레드·컨페티 계열 브리딩용 암컷으로서의 가치가 분명한 개체입니다.",
    "expert_comment_at": "2026-12-20",
-   "internal_comment_at": "2026-12-20",
    "ratings": {
     "big_spot": 1.5,
     "density": 2.5,
@@ -577,24 +408,6 @@
    "paleline_label": "페일라인(확정)",
    "analyzed_at": "2026-12-18",
    "reliable": true,
-   "value_estimate": {
-    "quick_sale": [
-     250000,
-     320000
-    ],
-    "consumer": [
-     400000,
-     550000
-    ],
-    "high_end": null,
-    "high_end_eligible": false,
-    "high_end_label": "",
-    "current_price": 550000,
-    "price_judgment": "소비자가 상단 (현 책정 55만 · 혈통값 포함)",
-    "basis": "페일라인 확정 성체 암컷(모계 순혈페일 우유·달코롬) · 커런트 8.6·3mm↑ 11개(5mm↑ 3개)로 스팟은 적음.",
-    "updated_at": "2026-12-20",
-    "currency": "KRW"
-   },
    "size_class": "adult",
    "potential_score": null,
    "aliases": [
@@ -603,9 +416,7 @@
    ],
    "expert_comment": "화이트와 페일 크림의 부드러운 베이스 위로, 짙은 딥잉크 스팟이 등 라인을 따라 또렷하게 자리한 슈퍼달마시안입니다. 5mm 이상의 굵은 잉크도 3개 올라와 있고, 등 쪽에 단정하게 모인 스팟이 깔끔한 인상을 줍니다. 순혈페일 모계 우유의 혈통을 이어받은 페일라인 암성체로, 은은한 밀크빛 컬러가 매력입니다.",
    "expert_comment_en": "A Super Dalmatian with deep ink spots set cleanly along the back over a soft white-and-pale-cream base. Three bold spots reach 5mm or more, and the tidy grouping down her back gives her a neat, elegant look. A paleline female carrying the lineage of the pure-pale dam Wooyu, she is charming in her subtle milk-toned color.",
-   "internal_comment": "총 74개 스팟 중 3mm 이상 11개(진한 잉크 7개·오일·흐림 4개, 5mm 이상 3개)이고, 유효 발색 유지율 68.9%·체표 피복률 7.8%로 등 6개를 중심으로 분포해 있습니다. 달코롬 잉키(대표 수컷 슈달) × 우유(순혈페일) 조합의 2024-06-27 해칭 암성체로, 모계가 순혈페일이라 페일라인이 확정되는 혈통입니다. 커런트 8.6점(20점 만점)으로 현재 잉크 발현은 중간 수준이지만, 잉키×우유 조합이 잉키드 페일 라인과 겹치는 페일라인 축으로서 브리딩 가치가 있습니다. 참고로 아토리 수컷 우유(티리엘×오리온)와는 이름만 같은 다른 개체입니다.",
    "expert_comment_at": "2026-12-20",
-   "internal_comment_at": "2026-12-20",
    "ratings": {
     "big_spot": 3.0,
     "density": 3.0,
@@ -644,27 +455,6 @@
    "paleline_label": "미확인",
    "analyzed_at": "2026-12-18",
    "reliable": true,
-   "value_estimate": {
-    "quick_sale": [
-     2500000,
-     3200000
-    ],
-    "consumer": [
-     3800000,
-     5000000
-    ],
-    "high_end": [
-     5500000,
-     8000000
-    ],
-    "high_end_eligible": true,
-    "high_end_label": "조건부 하이엔드",
-    "current_price": 5500000,
-    "price_judgment": "하이엔드호가 하단 (현 책정 550만)",
-    "basis": "커런트 19.3 전체 1위 · Crestie King×Mr. Spotty 라인 성체 암컷 · 3mm↑ 27개·5mm↑ 7개·유지율 89.7% · 다만 페일 아님·빅스팟 수는 중위.",
-    "updated_at": "2026-12-20",
-    "currency": "KRW"
-   },
    "size_class": "adult",
    "potential_score": null,
    "aliases": [
@@ -673,9 +463,7 @@
    ],
    "expert_comment": "크림과 옐로우 베이스 위에 3mm가 넘는 딥잉크 스팟이 26개, 5mm 이상의 굵은 스팟도 7개나 자리한 슈퍼달마시안입니다. 스팟이 흐려짐 없이 짙게 유지되어 질과 양을 모두 갖췄고, 머리부터 꼬리까지 여백 없이 고르게 퍼진 분포가 완성도 높은 성체의 인상을 줍니다. 부 문과 모 킹 사이에서 태어난 성체 암컷으로, Crestie King과 Mr. Spotty 라인의 안정된 혈통을 이어받은 개체입니다.",
    "expert_comment_en": "A Super Dalmatian with 26 deep-ink spots over 3mm and seven bold spots over 5mm across a cream-and-yellow base. The ink stays dark and clear, so she has both quality and quantity, while the even spread from head to tail leaves almost no bare space — the look of a highly finished adult. Born from Moon and King, this adult female carries the steady bloodline of the Crestie King and Mr. Spotty lines.",
-   "internal_comment": "총 126개 스팟 중 3mm 이상 진한 잉크가 26개(5mm 이상 7개)이고 유효 발색 유지율 89.7%·체표 피복률 20.5%로, 질과 양을 모두 갖췄습니다. 머리 3·목·어깨 2·등 12·측복부·사지 6·꼬리 4개로 전신 균형이 양호하고 여백이 거의 없습니다. 젤리엄마(@jjellyumma)의 문(Moon, Crestie King Bullseye×Penelope 잉크블롯 달마시안) × 킹(King, Mango×Apple — Mango가 Mr.Spotty×Dottir) 조합으로, 페일라인이 아닌 Crestie King × Mr.Spotty 정통 잉크라인입니다. 커런트 19.3점(20점 만점)으로 스팟 발현이 최상위권이며, 우리 아토리·백숙·삼백·티리엘 페일라인 계열과 피가 전혀 겹치지 않는 아웃크로스 매칭 자원으로서 가치가 큰 성체 암컷입니다.",
    "expert_comment_at": "2026-12-20",
-   "internal_comment_at": "2026-12-20",
    "ratings": {
     "big_spot": 4.0,
     "density": 4.5,
@@ -714,24 +502,6 @@
    "paleline_label": "",
    "analyzed_at": "2026-12-18",
    "reliable": true,
-   "value_estimate": {
-    "quick_sale": [
-     350000,
-     480000
-    ],
-    "consumer": [
-     600000,
-     900000
-    ],
-    "high_end": null,
-    "high_end_eligible": false,
-    "high_end_label": "",
-    "current_price": null,
-    "price_judgment": "미책정 (NFS)",
-    "basis": "성체 암컷·잉키드 묵향(Mr. Spotty×Xia) 라인 · 커런트 13.8·3mm↑ 23개(5mm↑ 7개)·유지율 54.3%(오일 3mm↑ 7개).",
-    "updated_at": "2026-12-20",
-    "currency": "KRW"
-   },
    "size_class": "adult",
    "potential_score": null,
    "aliases": [
@@ -740,9 +510,7 @@
    ],
    "expert_comment": "진한 옐로우 베이스가 먼저 눈에 들어오는 슈퍼달마시안으로, 딥잉크 스팟이 등과 옆구리를 따라 촘촘하게 퍼져 있습니다. 5mm 이상의 굵은 스팟도 7개나 자리해 풍성한 볼륨감이 살아 있고, 잉크와 오일이 어우러져 부드럽고 자연스러운 깊이감을 만듭니다. 부 묵향과 모 담화의 조합에서 태어난 성체 암컷으로, 진한 옐로우 컬러의 매력을 그대로 간직한 개체입니다.",
    "expert_comment_en": "A Super Dalmatian whose deep yellow base catches the eye first, with deep-ink spots spread thickly along the back and flanks. Seven bold spots over 5mm add generous volume, while ink and oil mingle for a soft, natural depth. Born from Mukhyang and Damhwa, this adult female keeps the full warmth of her deep yellow color.",
-   "internal_comment": "총 94개 스팟 중 3mm 이상 23개(딥잉크 15개·칠리스팟 1개·오일·흐림 7개, 5mm 이상 7개)이고, 유효 발색 유지율 54.3%·체표 피복률 17.7%입니다. 머리 3·목·어깨 2·등 11·측복부·사지 6·꼬리 1개로 등 쪽 중심의 고른 분포를 보입니다. 잉키드 이희주님의 묵향(묵화×매화) × 담화(순혈페일 계열) 조합으로 2025년 9월 해칭, 45g 성체 암컷이며, 장화와는 부계 이복자매입니다. 커런트 13.8점(20점 만점)으로 오일·흐림 비중이 있는 만큼 잉크 위주의 안정 발현은 아쉽지만, 진한 옐로우 베이스와 잉크·오일이 섞인 라인을 이어 주는 암컷으로서 가치가 있습니다.",
    "expert_comment_at": "2026-12-20",
-   "internal_comment_at": "2026-12-20",
    "ratings": {
     "big_spot": 4.5,
     "density": 4.0,
@@ -781,24 +549,6 @@
    "paleline_label": "페일라인(확정)",
    "analyzed_at": "2026-12-18",
    "reliable": true,
-   "value_estimate": {
-    "quick_sale": [
-     600000,
-     850000
-    ],
-    "consumer": [
-     1000000,
-     1500000
-    ],
-    "high_end": null,
-    "high_end_eligible": false,
-    "high_end_label": "",
-    "current_price": 1500000,
-    "price_judgment": "소비자가 상단 (현 책정 150만)",
-    "basis": "페일라인 확정 성체 수컷(부 티리엘 순혈페일) · 유지율 94.6%(선명도 5.0)·3mm↑ 22개(5mm↑ 2개)·커런트 15.3.",
-    "updated_at": "2026-12-20",
-    "currency": "KRW"
-   },
    "size_class": "adult",
    "potential_score": null,
    "aliases": [
@@ -808,9 +558,7 @@
    ],
    "expert_comment": "화이트와 페일 크림이 은은하게 감도는 밝은 베이스 위로, 3mm가 넘는 딥잉크 스팟이 21개나 또렷하게 올라온 페일라인 슈퍼달마시안입니다. 스팟 대부분이 흐림 없이 짙게 유지될 만큼 잉크의 선명도가 뛰어나고, 등 쪽을 중심으로 균형 있게 퍼져 전체적으로 단정하고 고급스러운 인상을 줍니다. 순혈페일 부계 티리엘의 혈통을 이어받은 성체 수컷으로, 페일라인 특유의 밝고 맑은 컬러가 큰 매력입니다.",
    "expert_comment_en": "A paleline Super Dalmatian with a bright white-and-pale-cream base and 21 crisp deep-ink spots over 3mm. Nearly every spot holds its ink without fading, and the balanced spread centered on the back gives him a composed, refined presence. An adult male carrying the lineage of the pure-pale sire Tiriel, he charms with the bright, clear tone of the paleline.",
-   "internal_comment": "총 92개 스팟 중 3mm 이상 22개(진한 잉크 21개, 5mm 이상 2개)이고 유효 발색 유지율 94.6%·체표 피복률 12.4%로, 잉크 하나하나의 유지력이 매우 뛰어납니다. 머리 4·목·어깨 3·등 11·측복부·사지 3·꼬리 1개로 등 쪽에 집중된 분포이지만 전신 밸런스는 양호합니다. 렙티하우스의 티리엘(2022-06-24생, '순혈페일옐로우 브리더 수컷') × N 조합으로 2024-02-05 해칭한 페일라인 슈퍼달마시안 수컷이며, 원명은 마카입니다. 커런트 15.3점(20점 만점)으로, 확정된 순혈페일 부계에 95%에 가까운 유효 발색 유지력을 갖춘 페일라인 수컷으로서 브리딩 가치가 높습니다.",
    "expert_comment_at": "2026-12-20",
-   "internal_comment_at": "2026-12-20",
    "ratings": {
     "big_spot": 3.0,
     "density": 3.5,
@@ -850,24 +598,6 @@
    "paleline_label": "",
    "analyzed_at": "2026-12-18",
    "reliable": true,
-   "value_estimate": {
-    "quick_sale": [
-     150000,
-     220000
-    ],
-    "consumer": [
-     250000,
-     400000
-    ],
-    "high_end": null,
-    "high_end_eligible": false,
-    "high_end_label": "",
-    "current_price": null,
-    "price_judgment": "미책정 (NFS)",
-    "basis": "유체 암컷(2026-04생)·뽀삐(스팟온)×아미(달코롬) · 커런트 6.7·포텐셜 7.2·3mm↑ 3개(5mm↑ 1개) → 성장 여력 반영.",
-    "updated_at": "2026-12-20",
-    "currency": "KRW"
-   },
    "size_class": "juvenile",
    "potential_score": 7.2,
    "aliases": [
@@ -876,9 +606,7 @@
    ],
    "expert_comment": "진한 옐로우 베이스 위로 머리 쪽부터 짙은 잉크 스팟이 또렷하게 돋아나기 시작한 유체 암컷입니다. 아직 어린 단계지만 5mm가 넘는 굵은 스팟이 먼저 자리 잡아, 앞으로 꼬리와 옆구리로 이어질 스팟의 성장이 기대됩니다. 부 뽀삐와 모 아미의 조합에서 태어난 개체로, 선명한 옐로우 컬러가 자라면서 더욱 돋보일 잠재력을 지녔습니다.",
    "expert_comment_en": "A juvenile female on a deep yellow base, with dark ink spots beginning to rise clearly from the head. Still young, she has already set a bold spot over 5mm, and more are expected to follow down her flanks and tail as she grows. Born from Ppobbi and Ami, she holds a vivid yellow color with plenty of room to shine.",
-   "internal_comment": "2026-04-06 해칭한 13.8g 유체 암컷으로, 총 48개 중 3mm 이상은 3개(진한 잉크 2개·오일 1개, 5mm 이상 1개)입니다. 머리 쪽에 2개가 몰리고 꼬리·측복부에는 아직 스팟이 없어 유체 초기 분포입니다. 달코롬 크레의 뽀삐(스팟온 라인) × 아미(달코롬 크레 해칭) 조합으로, 진한 옐로우 베이스에 잉크·오일 스팟이 돋는 라인입니다. 커런트 6.7점·포텐셜 7.2점(20점 만점)은 성장 여력을 반영한 유체 수치이며, 체표 피복률 12.0%와 유효 발색 유지율 70.8%를 보면 앞으로 잉크 스팟이 더 올라올 여지가 있습니다.",
    "expert_comment_at": "2026-12-20",
-   "internal_comment_at": "2026-12-20",
    "ratings": {
     "big_spot": 1.5,
     "density": 3.0,
@@ -916,24 +644,6 @@
    "paleline_label": "",
    "analyzed_at": "2026-12-18",
    "reliable": true,
-   "value_estimate": {
-    "quick_sale": [
-     450000,
-     600000
-    ],
-    "consumer": [
-     700000,
-     1000000
-    ],
-    "high_end": null,
-    "high_end_eligible": false,
-    "high_end_label": "",
-    "current_price": null,
-    "price_judgment": "미책정 (NFS)",
-    "basis": "아성체·AxSpot 쟝×Spot On Geckos 한나 · 커런트 12.8·포텐셜 12.2·총 206개(오렌지 베이스 칠리 88 포함)·밀도 5.0.",
-    "updated_at": "2026-12-20",
-    "currency": "KRW"
-   },
    "size_class": "subadult",
    "potential_score": 12.2,
    "aliases": [
@@ -942,9 +652,7 @@
    ],
    "expert_comment": "옐로우·골드 베이스 위에 잔스팟이 촘촘하게 깔리고, 3mm 이상의 딥잉크와 칠리 스팟이 꼬리와 등을 중심으로 또렷하게 올라온 슈퍼달마시안입니다. 특히 붉은 칠리스팟이 풍부하게 깔려 잔점 하나하나가 붉고 고운 윤기를 더하며, 아성체답게 앞으로의 성장 여력이 큰 개체입니다. 부 쟝과 모 한나의 조합에서 태어나, 성장하면서 더욱 짙어질 스팟 발현이 기대됩니다.",
    "expert_comment_en": "A Super Dalmatian with fine speckling densely layered over a yellow-gold base, accented by deep-ink and chili spots over 3mm rising clearly along the tail and back. Rich red chili spots give each small speck a warm glow, and as a subadult he still has real room to grow. Born from Jang and Hanna, his spotting is only expected to deepen with age.",
-   "internal_comment": "아성체 기준 총 206개의 스팟이 잡혔지만 그중 189개가 3mm 미만이고, 3mm 이상은 17개(딥잉크 7개·칠리스팟 5개·오일·흐림 5개, 5mm 이상 5개)이며 유효 발색 유지율은 82.5%(딥잉크 82·칠리스팟 88 vs 오일·흐림 36)입니다. 등 5·측복부·사지 3·꼬리 8개 쪽에 3mm↑ 스팟이 분포하고 머리·목에는 드물며, 큰 검정 스팟이 밀집한다는 육안 인상과 달리 사진 분석에서는 3mm 미만 잔점(특히 칠리스팟 88개)이 대부분입니다. AxSpot의 쟝(함쇼 도입) × 한나(캐나다 Spot On Geckos, Berlin×Mouse 라인) 조합으로 2025-10-12 라벨 확인 개체이며, 모계가 슈퍼닷의 Cecilia Heart와 같은 브리더 라인이라 교배 시 중복 주의가 필요합니다. 커런트 12.8점·포텐셜 12.2점(20점 만점)으로 아성체 성장 여력과 체급 대비 잉크·칠리 밀도가 강점이며, 성체 도달 시 스팟 변화를 지켜볼 가치가 큰 개체입니다.",
    "expert_comment_at": "2026-12-20",
-   "internal_comment_at": "2026-12-20",
    "ratings": {
     "big_spot": 4.0,
     "density": 5.0,
@@ -982,24 +690,6 @@
    "paleline_label": "",
    "analyzed_at": "2026-12-18",
    "reliable": true,
-   "value_estimate": {
-    "quick_sale": [
-     600000,
-     800000
-    ],
-    "consumer": [
-     1000000,
-     1400000
-    ],
-    "high_end": null,
-    "high_end_eligible": false,
-    "high_end_label": "",
-    "current_price": 1200000,
-    "price_judgment": "소비자가 적정 (현 책정 120만)",
-    "basis": "커런트 18.4(7위)·3mm↑ 52개·5mm↑ 25개(4위)·머리 굵은 스팟 집중 · 유효 발색 유지율 68.7%(오일 3mm↑ 14개).",
-    "updated_at": "2026-12-20",
-    "currency": "KRW"
-   },
    "size_class": "adult",
    "potential_score": null,
    "aliases": [
@@ -1009,9 +699,7 @@
    ],
    "expert_comment": "크림과 옐로우 베이스 위로 3mm가 넘는 딥잉크 스팟이 38개, 5mm 이상의 굵은 잉크도 25개나 터진 완성형 슈퍼달마시안입니다. 특히 머리 쪽에 굵은 스팟이 집중되어 있어 마주 보는 순간 시선을 사로잡는, 헤드 스팟을 좋아하는 분께 잘 어울리는 분포입니다. 부 잉키와 모 키위의 조합에서 태어난 성체 수컷으로, 짙은 잉크의 볼륨감과 안정된 전신 밸런스를 함께 갖춘 개체입니다.",
    "expert_comment_en": "A finished Super Dalmatian with 38 deep-ink spots over 3mm and 25 bold spots over 5mm across a cream-and-yellow base. The heaviest, boldest spotting gathers on the head, a distribution that immediately catches the eye and suits anyone who loves a strong head pattern. Born from Inki and Kiwi, this adult male combines dense ink volume with a steady full-body balance.",
-   "internal_comment": "총 134개 스팟 중 3mm 이상 52개(진한 잉크 38개·오일·흐림 14개, 5mm 이상 25개)이고 유효 발색 유지율 68.7%·체표 피복률 17.2%입니다. 머리 26·등 13·측복부·사지 9·꼬리 2개로 머리에 스팟이 집중된 것이 특징이며, 머리 스팟을 선호하는 수요에 잘 맞는 분포입니다. 잉키 × 키위 조합으로 2024-05-07 해칭한 크림·옐로우 슈퍼달마시안 수컷(원명 매직)입니다. 커런트 18.4점(20점 만점)으로 현재 발현은 최상위권의 완성형 성체이고, 머리 쪽 굵은 잉크가 강점입니다.",
    "expert_comment_at": "2026-12-20",
-   "internal_comment_at": "2026-12-20",
    "ratings": {
     "big_spot": 5.0,
     "density": 4.5,
@@ -1050,24 +738,6 @@
    "paleline_label": "",
    "analyzed_at": "2026-12-18",
    "reliable": false,
-   "value_estimate": {
-    "quick_sale": [
-     80000,
-     120000
-    ],
-    "consumer": [
-     150000,
-     250000
-    ],
-    "high_end": null,
-    "high_end_eligible": false,
-    "high_end_label": "",
-    "current_price": 5000000,
-    "price_judgment": "테스트 등록값 (시세 아님 · 추후 삭제 예정)",
-    "basis": "트라이 모프 테스트 개체(수컷 성체 35g) — 달마시안 스팟 평가 대상 아님(참고용). 피들 트라이 11월 실거래 중앙 20만 기준.",
-    "updated_at": "2026-12-20",
-    "currency": "KRW"
-   },
    "size_class": "adult",
    "potential_score": null,
    "aliases": [
@@ -1075,9 +745,7 @@
    ],
    "expert_comment": "크림 베이스 위에 짙은 브라운과 따뜻한 오렌지 컬러가 어우러진 트라이 모프 성체 수컷입니다. 꼬리 쪽을 중심으로 칠리와 오일 스팟이 자연스럽게 흩어져 있고, 5mm가 넘는 굵은 스팟도 7개 올라와 작지 않은 볼륨감을 지녔습니다. 부드러운 컬러 대비가 매력적인, 달마시안과는 또 다른 결의 개체입니다.",
    "expert_comment_en": "A Tricolor adult male blending deep brown and warm orange over a cream base. Chili and oil spots are scattered naturally around the tail, with seven bold spots over 5mm giving him a substantial presence. A specimen with a gentle color contrast and a character all its own, distinct from the Dalmatian look.",
-   "internal_comment": "트라이 모프 테스트 개체로 달마시안 잉크스팟 평가 대상은 아니며, 참고용 수치임을 먼저 밝혀 둡니다. 총 78개 스팟 중 3mm 이상 11개(5mm 이상 7개)가 칠리스팟 5개(5mm 이상 3개)·오일·흐림 6개이고 딥잉크는 없으며, 꼬리 6개를 중심으로 머리 2·등 1·측복부·사지 2개에 분포합니다. 혈통이 미기재된 일반 트라이 성체 수컷(35g)으로, 등록상 분양가 500만 원·분양 가능 상태이지만 추후 정리가 예정된 테스트 등록입니다. 따라서 커런트 7.8점(20점 만점)도 달마시안 기준으로 해석하지 말고 참고 지표로만 봐 주세요.",
    "expert_comment_at": "2026-12-20",
-   "internal_comment_at": "2026-12-20",
    "ratings": {
     "big_spot": 3.5,
     "density": 2.5,
