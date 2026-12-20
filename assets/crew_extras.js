@@ -879,7 +879,7 @@
     if (dEl) dEl.addEventListener('click', onParentsClick);
     Promise.all([
       fetch('../assets/crew_data.json?v=20261220d').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
-      fetch('../assets/spot_profiles.json?v=20261220d').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+      fetch('../assets/spot_profiles.json?v=20261220e').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
       fetch('../assets/care_notes.json?v=20261220a').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
     ]).then(function (arr) {
       GX.data = arr[0];
